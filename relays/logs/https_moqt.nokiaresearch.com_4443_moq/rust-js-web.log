@@ -1,15 +1,22 @@
 [page] negotiated protocol: moqt-22
 [page] subscribe_namespace written: requestId=0
-[page] announced: broadcast=smoke-rust-4754-16001.hang active=true
-[page] subscribe start: id=2 broadcast=smoke-rust-4754-16001.hang track=catalog.json
+[page] announced: broadcast=smoke-rust-4052-29686.hang active=true
+[page] subscribe start: id=2 broadcast=smoke-rust-4052-29686.hang track=catalog.json
 [page] announced: broadcast=moq-test-00 active=true
 [page] announced: broadcast=video active=true
 [page] announced: broadcast=simulcast active=true
 [page] announced: broadcast=demo active=true
-[page] subscribe written: id=2 broadcast=smoke-rust-4754-16001.hang track=catalog.json
-[page] subscribe ok: id=2 broadcast=smoke-rust-4754-16001.hang track=catalog.json
-[page] received catalog hang smoke-rust-4754-16001.hang {video: Object, audio: Object, archive: Object, clock: Object}
-[page] subscribe start: id=4 broadcast=smoke-rust-4754-16001.hang track=0.avc3
-[page] subscribe written: id=4 broadcast=smoke-rust-4754-16001.hang track=0.avc3
-[page] subscribe ok: id=4 broadcast=smoke-rust-4754-16001.hang track=0.avc3
-decoded 19 frames from smoke-rust-4754-16001.hang (vite)
+[page] subscribe written: id=2 broadcast=smoke-rust-4052-29686.hang track=catalog.json
+[page] subscribe ok: id=2 broadcast=smoke-rust-4052-29686.hang track=catalog.json
+[page] received catalog hang smoke-rust-4052-29686.hang {video: Object, audio: Object, archive: Object, clock: Object}
+[page] subscribe start: id=4 broadcast=smoke-rust-4052-29686.hang track=0.avc3
+[page] subscribe written: id=4 broadcast=smoke-rust-4052-29686.hang track=0.avc3
+[page] subscribe ok: id=4 broadcast=smoke-rust-4052-29686.hang track=0.avc3
+[page] spawn error Error: object IDs must start at 0 and increment by 1, got a delta of 6
+    at e.decode (http://localhost:40557/assets/index-DYbY3AOv.js:1:177221)
+    at a (http://localhost:40557/assets/index-DYbY3AOv.js:1:225445)
+    at #f (http://localhost:40557/assets/index-DYbY3AOv.js:1:99924)
+    at bs.tryDecode (http://localhost:40557/assets/index-DYbY3AOv.js:1:99455)
+    at Sf.handleGroup (http://localhost:40557/assets/index-DYbY3AOv.js:1:225505)
+    at async #g (http://localhost:40557/assets/index-DYbY3AOv.js:1:229995)
+decoded 24 frames from smoke-rust-4052-29686.hang (vite)

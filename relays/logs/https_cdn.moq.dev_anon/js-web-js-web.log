@@ -1,13 +1,15 @@
 [page] negotiated protocol: moq-lite-06
 [page] announced: prefix=
 [page] announce: prefix=
+[page] announced: broadcast=alluno/comms/a877a31a-34ee-47d5-9d77-76277d210974/3f957309-865b-4ec1-92e7-275d1959fc02/~i16obmhehop9 active=true
+[page] announced: broadcast=alluno/host/a877a31a-34ee-47d5-9d77-76277d210974 active=true
 [page] announced: broadcast=moq-radio/test/ibomb active=true
 [page] announced: broadcast=sp-blume-town-test active=true
-[page] announced: broadcast=smoke-js-web-4052-29157.hang active=true
-[page] subscribe start: id=0 broadcast=smoke-js-web-4052-29157.hang track=catalog.json
-[page] subscribe ok: id=0 broadcast=smoke-js-web-4052-29157.hang track=catalog.json
-[page] received catalog hang smoke-js-web-4052-29157.hang {video: Object, clock: Object}
-[page] subscribe start: id=1 broadcast=smoke-js-web-4052-29157.hang track=video
-[page] subscribe ok: id=1 broadcast=smoke-js-web-4052-29157.hang track=video
-[page] subscribe update: id=1 broadcast=smoke-js-web-4052-29157.hang track=video
-decoded 5 frames from smoke-js-web-4052-29157.hang (vite)
+[page] announced: broadcast=smoke-js-web-4352-22416.hang active=true
+[page] subscribe start: id=0 broadcast=smoke-js-web-4352-22416.hang track=catalog.json
+[page] subscribe ok: id=0 broadcast=smoke-js-web-4352-22416.hang track=catalog.json
+[page] received catalog hang smoke-js-web-4352-22416.hang {video: Object, clock: Object}
+[page] subscribe start: id=1 broadcast=smoke-js-web-4352-22416.hang track=video
+[page] subscribe ok: id=1 broadcast=smoke-js-web-4352-22416.hang track=video
+[page] subscribe update: id=1 broadcast=smoke-js-web-4352-22416.hang track=video
+decoded 2 frames from smoke-js-web-4352-22416.hang (vite)

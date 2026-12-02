@@ -1,7 +1,7 @@
 [
   {
-    "generated": "2026-12-01T08:15:21Z",
-    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/46603898889",
+    "generated": "2026-12-02T08:14:44Z",
+    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/46838220470",
     "endpoints": {
       "moqt://aiomoqt-relay.marzresearch.net:4443": {
         "ok": true,
@@ -20,11 +20,11 @@
         "total": 6
       },
       "https://lminiero.it:9000": {
-        "ok": false,
+        "ok": true,
         "versions": [
           "moq-transport-22"
         ],
-        "passed": 3,
+        "passed": 6,
         "total": 6
       },
       "moqt://lminiero.it:9000": {

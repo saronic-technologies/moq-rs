@@ -1,7 +1,7 @@
 [
   {
-    "generated": "2026-12-03T08:15:51Z",
-    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/47063518614",
+    "generated": "2026-12-04T08:12:27Z",
+    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/47294366293",
     "endpoints": {
       "moqt://aiomoqt-relay.marzresearch.net:4443": {
         "ok": true,
@@ -20,11 +20,11 @@
         "total": 6
       },
       "https://lminiero.it:9000": {
-        "ok": false,
+        "ok": true,
         "versions": [
           "moq-transport-22"
         ],
-        "passed": 3,
+        "passed": 6,
         "total": 6
       },
       "moqt://lminiero.it:9000": {
@@ -120,7 +120,7 @@
         "versions": [
           "moq-transport-22"
         ],
-        "passed": 4,
+        "passed": 5,
         "total": 6
       },
       "https://relay.moqtail.dev": {
@@ -192,9 +192,11 @@
         "total": 1
       },
       "https://quichemoq.dev:443": {
-        "ok": false,
-        "versions": [],
-        "passed": 0,
+        "ok": true,
+        "versions": [
+          "moq-transport-22"
+        ],
+        "passed": 6,
         "total": 6
       },
       "moqt://moq-relay.red5.net:4433": {

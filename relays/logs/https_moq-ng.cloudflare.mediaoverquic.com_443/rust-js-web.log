@@ -1,14 +1,11 @@
 [page] negotiated protocol: moqt-22
 [page] subscribe_namespace written: requestId=0
-[page] announced: broadcast=smoke-rust-4166-12197.hang active=true
-[page] subscribe start: id=2 broadcast=smoke-rust-4166-12197.hang track=catalog.json
-[page] subscribe written: id=2 broadcast=smoke-rust-4166-12197.hang track=catalog.json
-[page] subscribe ok: id=2 broadcast=smoke-rust-4166-12197.hang track=catalog.json
-[page] received catalog hang smoke-rust-4166-12197.hang {video: Object, audio: Object, archive: Object, clock: Object}
-[page] subscribe start: id=4 broadcast=smoke-rust-4166-12197.hang track=0.avc3
-[page] subscribe written: id=4 broadcast=smoke-rust-4166-12197.hang track=0.avc3
-[page] subscribe error: id=2 broadcast=smoke-rust-4166-12197.hang track=catalog.json error=publish done: status=0x12 reason=malformed track: a copy of an object differs
-[page] error fetching catalog smoke-rust-4166-12197.hang Error: publish done: status=0x12 reason=malformed track: a copy of an object differs
-    at #x (http://localhost:42673/assets/index-DYbY3AOv.js:1:220688)
-[page] subscribe error: id=4 broadcast=smoke-rust-4166-12197.hang track=0.avc3 error=subscribe abandoned before it was accepted
-decoded 0 frames from smoke-rust-4166-12197.hang (vite)
+[page] announced: broadcast=smoke-rust-4395-15436.hang active=true
+[page] subscribe start: id=2 broadcast=smoke-rust-4395-15436.hang track=catalog.json
+[page] subscribe written: id=2 broadcast=smoke-rust-4395-15436.hang track=catalog.json
+[page] subscribe ok: id=2 broadcast=smoke-rust-4395-15436.hang track=catalog.json
+[page] received catalog hang smoke-rust-4395-15436.hang {video: Object, audio: Object, archive: Object, clock: Object}
+[page] subscribe start: id=4 broadcast=smoke-rust-4395-15436.hang track=0.avc3
+[page] subscribe written: id=4 broadcast=smoke-rust-4395-15436.hang track=0.avc3
+[page] subscribe ok: id=4 broadcast=smoke-rust-4395-15436.hang track=0.avc3
+decoded 22 frames from smoke-rust-4395-15436.hang (vite)

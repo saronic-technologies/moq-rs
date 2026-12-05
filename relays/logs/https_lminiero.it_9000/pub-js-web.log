@@ -1,5 +1,5 @@
-publishing smoke-js-web-4395-20680.hang (fake camera, vite) to https://lminiero.it:9000
+publishing smoke-js-web-4167-10090.hang (fake camera, vite) to https://lminiero.it:9000
 [page] negotiated protocol: moqt-22
 [page] subscribe_namespace written: requestId=2
-[page] publish ok: broadcast=smoke-js-web-4395-20680.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4395-20680.hang track=video
+[page] publish ok: broadcast=smoke-js-web-4167-10090.hang track=catalog.json
+[page] publish ok: broadcast=smoke-js-web-4167-10090.hang track=video

@@ -1,7 +1,7 @@
 [
   {
-    "generated": "2026-12-04T08:12:27Z",
-    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/47294366293",
+    "generated": "2026-12-05T08:14:01Z",
+    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/47497164272",
     "endpoints": {
       "moqt://aiomoqt-relay.marzresearch.net:4443": {
         "ok": true,
@@ -20,11 +20,11 @@
         "total": 6
       },
       "https://lminiero.it:9000": {
-        "ok": true,
+        "ok": false,
         "versions": [
           "moq-transport-22"
         ],
-        "passed": 6,
+        "passed": 3,
         "total": 6
       },
       "moqt://lminiero.it:9000": {
@@ -120,7 +120,7 @@
         "versions": [
           "moq-transport-22"
         ],
-        "passed": 5,
+        "passed": 4,
         "total": 6
       },
       "https://relay.moqtail.dev": {
@@ -144,19 +144,15 @@
         "total": 6
       },
       "moqt://moqt.nokiaresearch.com:4443/moq": {
-        "ok": true,
-        "versions": [
-          "moq-transport-22"
-        ],
-        "passed": 1,
+        "ok": false,
+        "versions": [],
+        "passed": 0,
         "total": 1
       },
       "https://moqt.nokiaresearch.com:4443/moq": {
-        "ok": true,
-        "versions": [
-          "moq-transport-22"
-        ],
-        "passed": 6,
+        "ok": false,
+        "versions": [],
+        "passed": 0,
         "total": 6
       },
       "https://moqx-main.ci.openmoq.org:4433/moq-relay": {
@@ -251,6 +247,14 @@
         "ok": false,
         "versions": [
           "moq-transport-22"
+        ],
+        "passed": 0,
+        "total": 6
+      },
+      "https://relay.moqt.research.skyway.io:443": {
+        "ok": false,
+        "versions": [
+          "moq-transport-18"
         ],
         "passed": 0,
         "total": 6

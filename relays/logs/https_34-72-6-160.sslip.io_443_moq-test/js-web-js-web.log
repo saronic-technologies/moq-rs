@@ -1,11 +1,11 @@
 [page] negotiated protocol: moq-lite-06
 [page] announced: prefix=
 [page] announce: prefix=
-[page] announced: broadcast=smoke-js-web-4167-10481.hang active=true
-[page] subscribe start: id=0 broadcast=smoke-js-web-4167-10481.hang track=catalog.json
-[page] subscribe ok: id=0 broadcast=smoke-js-web-4167-10481.hang track=catalog.json
-[page] received catalog hang smoke-js-web-4167-10481.hang {video: Object, clock: Object}
-[page] subscribe start: id=1 broadcast=smoke-js-web-4167-10481.hang track=video
-[page] subscribe ok: id=1 broadcast=smoke-js-web-4167-10481.hang track=video
-[page] subscribe update: id=1 broadcast=smoke-js-web-4167-10481.hang track=video
-decoded 2 frames from smoke-js-web-4167-10481.hang (vite)
+[page] announced: broadcast=smoke-js-web-4393-32086.hang active=true
+[page] subscribe start: id=0 broadcast=smoke-js-web-4393-32086.hang track=catalog.json
+[page] subscribe ok: id=0 broadcast=smoke-js-web-4393-32086.hang track=catalog.json
+[page] received catalog hang smoke-js-web-4393-32086.hang {video: Object, clock: Object}
+[page] subscribe start: id=1 broadcast=smoke-js-web-4393-32086.hang track=video
+[page] subscribe ok: id=1 broadcast=smoke-js-web-4393-32086.hang track=video
+[page] subscribe update: id=1 broadcast=smoke-js-web-4393-32086.hang track=video
+decoded 3 frames from smoke-js-web-4393-32086.hang (vite)

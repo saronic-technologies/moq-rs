@@ -1,12 +1,8 @@
-[page] negotiated protocol: moqt-16
+[page] No available adapters.
+[page] [video] rendering with Canvas2D: no adapter
+[page] negotiated protocol: moqt-18
+[page] https://fb.mvfst.net:9448 connected via WebTransport
+[page] https://fb.mvfst.net:9448 negotiated ALPN: moqt-18
+[page] peer SETUP options: vars=[] bytes=[0x7:21B]
 [page] subscribe_namespace written: requestId=0
-[page] announced: broadcast=smoke-rust-4393-29912.hang active=true
-[page] subscribe start: id=2 broadcast=smoke-rust-4393-29912.hang track=catalog.json
-[page] subscribe written: id=2 broadcast=smoke-rust-4393-29912.hang track=catalog.json
-[page] subscribe ok: id=2 broadcast=smoke-rust-4393-29912.hang track=catalog.json
-[page] received catalog hang smoke-rust-4393-29912.hang {video: Object, audio: Object, archive: Object, clock: Object}
-[page] subscribe start: id=4 broadcast=smoke-rust-4393-29912.hang track=0.avc3
-[page] subscribe written: id=4 broadcast=smoke-rust-4393-29912.hang track=0.avc3
-[page] subscribe ok: id=4 broadcast=smoke-rust-4393-29912.hang track=0.avc3
-[page] dropping a group with no head: alias=4 group=2
-decoded 1 frames from smoke-rust-4393-29912.hang (vite)
+decoded 0 frames from smoke-rust-4178-7143.hang (vite)

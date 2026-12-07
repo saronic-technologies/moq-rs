@@ -1,31 +1,12 @@
-[2m2026-12-06T08:12:28.105696Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m5197351535209585 [3mconfigured[0m[2m=[0mfalse
-[2m2026-12-06T08:12:28.113923Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
-[2m2026-12-06T08:12:28.113942Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
-[2m2026-12-06T08:12:28.119926Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
-[2m2026-12-06T08:12:28.119945Z[0m [32m INFO[0m [2mmoq_tokio::connection[0m[2m:[0m connecting [3mpeer[0m[2m=[0mhttps://34-72-6-160.sslip.io
-[2m2026-12-06T08:12:28.348696Z[0m [32m INFO[0m [2mmoq_tokio::client[0m[2m:[0m connected [3mversion[0m[2m=[0mmoq-lite-06
-[2m2026-12-06T08:12:28.348727Z[0m [32m INFO[0m [2mmoq_tokio::connection[0m[2m:[0m connected [3mpeer[0m[2m=[0mhttps://34-72-6-160.sslip.io
-[2m2026-12-06T08:12:28.417737Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0mcatalog.json [3mrequest[0m[2m=[0mTrack { broadcast: Path("smoke-rust-4393-27782.hang"), track: "catalog.json" }
-[2m2026-12-06T08:12:28.442207Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info complete [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0mcatalog.json
-[2m2026-12-06T08:12:28.461166Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0mcatalog.json [3mrequest[0m[2m=[0mTrack { broadcast: Path("smoke-rust-4393-27782.hang"), track: "catalog.json" }
-[2m2026-12-06T08:12:28.484945Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info complete [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0mcatalog.json
-[2m2026-12-06T08:12:28.485208Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0mcatalog.json [3mrequest[0m[2m=[0mSubscribe { id: 0, broadcast: Path("smoke-rust-4393-27782.hang"), track: "catalog.json", priority: 100, max_age: 0ns, start_group: None, end_group: None, start_frame: 0, end_frame: None }
-[2m2026-12-06T08:12:28.528796Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3 [3mrequest[0m[2m=[0mTrack { broadcast: Path("smoke-rust-4393-27782.hang"), track: "0.avc3" }
-[2m2026-12-06T08:12:28.552570Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info complete [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3
-[2m2026-12-06T08:12:28.574469Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3 [3mrequest[0m[2m=[0mTrack { broadcast: Path("smoke-rust-4393-27782.hang"), track: "0.avc3" }
-[2m2026-12-06T08:12:28.598166Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info complete [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3
-[2m2026-12-06T08:12:28.598384Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3 [3mrequest[0m[2m=[0mSubscribe { id: 1, broadcast: Path("smoke-rust-4393-27782.hang"), track: "0.avc3", priority: 0, max_age: 500ms, start_group: None, end_group: None, start_frame: 0, end_frame: None }
-[2m2026-12-06T08:12:28.643448Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed cancelled [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3
-[2m2026-12-06T08:12:28.673395Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3 [3mrequest[0m[2m=[0mTrack { broadcast: Path("smoke-rust-4393-27782.hang"), track: "0.avc3" }
-[2m2026-12-06T08:12:28.699027Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info complete [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3
-[2m2026-12-06T08:12:28.699235Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3 [3mrequest[0m[2m=[0mSubscribe { id: 2, broadcast: Path("smoke-rust-4393-27782.hang"), track: "0.avc3", priority: 0, max_age: 0ns, start_group: None, end_group: None, start_frame: 0, end_frame: None }
-[2m2026-12-06T08:12:28.749311Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed cancelled [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0mcatalog.json
-[2m2026-12-06T08:12:28.749358Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed cancelled [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3
-[2m2026-12-06T08:12:29.051224Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0mcatalog.json [3mrequest[0m[2m=[0mTrack { broadcast: Path("smoke-rust-4393-27782.hang"), track: "catalog.json" }
-[2m2026-12-06T08:12:29.075138Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info complete [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0mcatalog.json
-[2m2026-12-06T08:12:29.075296Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0mcatalog.json [3mrequest[0m[2m=[0mSubscribe { id: 3, broadcast: Path("smoke-rust-4393-27782.hang"), track: "catalog.json", priority: 100, max_age: 0ns, start_group: None, end_group: None, start_frame: 0, end_frame: None }
-[2m2026-12-06T08:12:29.158269Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3 [3mrequest[0m[2m=[0mTrack { broadcast: Path("smoke-rust-4393-27782.hang"), track: "0.avc3" }
-[2m2026-12-06T08:12:29.182223Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m track info complete [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3
-[2m2026-12-06T08:12:29.182711Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed started [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3 [3mrequest[0m[2m=[0mSubscribe { id: 4, broadcast: Path("smoke-rust-4393-27782.hang"), track: "0.avc3", priority: 60, max_age: 32ms, start_group: None, end_group: None, start_frame: 0, end_frame: None }
-[2m2026-12-06T08:12:29.429676Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed cancelled [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0mcatalog.json
-[2m2026-12-06T08:12:29.429727Z[0m [32m INFO[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed cancelled [3mbroadcast[0m[2m=[0msmoke-rust-4393-27782.hang [3mtrack[0m[2m=[0m0.avc3
+error: unrecognized subcommand 'avc3'
+
+Usage: moq import [FLAGS] <SUBCOMMAND>
+
+For more information, try '--help'.
+[vost#0:0/libx264 @ 0x63830474f580] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/h264 @ 0x63830474f180] Error muxing a packet
+[out#0/h264 @ 0x63830474f180] Task finished with error code: -32 (Broken pipe)
+[out#0/h264 @ 0x63830474f180] Terminating thread with return code -32 (Broken pipe)
+[out#0/h264 @ 0x63830474f180] Error writing trailer: Broken pipe
+[out#0/h264 @ 0x63830474f180] Error closing file: Broken pipe

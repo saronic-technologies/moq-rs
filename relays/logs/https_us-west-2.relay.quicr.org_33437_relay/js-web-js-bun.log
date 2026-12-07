@@ -1,17 +1,8 @@
-https://us-west-2.relay.quicr.org:33437/relay connected via WebTransport
-https://us-west-2.relay.quicr.org:33437/relay negotiated ALPN: moqt-18
+https://us-west-2.relay.quicr.org:33437 connected via WebTransport
+https://us-west-2.relay.quicr.org:33437 negotiated ALPN: moqt-18
+peer SETUP options: vars=[] bytes=[0xf1:22B]
 connected version=moq-transport-18
 subscribe_namespace written: requestId=0
-announced: broadcast=metrics/us-west-2.relay.public active=true
-announced: broadcast=smoke-js-web-4393-23493.hang active=true
-subscribe start: id=2 broadcast=smoke-js-web-4393-23493.hang track=catalog.json
-subscribe written: id=2 broadcast=smoke-js-web-4393-23493.hang track=catalog.json
-subscribe ok: id=2 broadcast=smoke-js-web-4393-23493.hang track=catalog.json
-subscribe start: id=4 broadcast=smoke-js-web-4393-23493.hang track=video
-subscribe written: id=4 broadcast=smoke-js-web-4393-23493.hang track=video
-subscribe ok: id=4 broadcast=smoke-js-web-4393-23493.hang track=video
-received 7366 bytes from smoke-js-web-4393-23493.hang
-announced: broadcast=metrics/us-west-2.relay.public active=false
-announced: broadcast=smoke-js-web-4393-23493.hang active=false
-subscribe error: id=2 broadcast=smoke-js-web-4393-23493.hang track=catalog.json error=remote error: 0 (connection error: closed)
-subscribe error: id=4 broadcast=smoke-js-web-4393-23493.hang track=video error=remote error: 0 (connection error: closed)
+announced: broadcast=smoke-js-web-4178-15699.hang active=true
+error: Subscription priority and order are unsupported; set them on each range
+announced: broadcast=smoke-js-web-4178-15699.hang active=false

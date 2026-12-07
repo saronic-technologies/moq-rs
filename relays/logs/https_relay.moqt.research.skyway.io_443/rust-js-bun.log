@@ -1,5 +1,11 @@
-https://relay.moqt.research.skyway.io/ connected via WebTransport
-https://relay.moqt.research.skyway.io/ negotiated ALPN: moqt-18
+https://relay.moqt.research.skyway.io:443 WebTransport not open after 500ms; dialing a second
+https://relay.moqt.research.skyway.io:443 connected via WebTransport
+https://relay.moqt.research.skyway.io:443 negotiated ALPN: moqt-18
+peer SETUP options: vars=[] bytes=[0x7:8B, 0x1fff:0B]
 connected version=moq-transport-18
 subscribe_namespace written: requestId=0
+subscribe_namespace error: SubscribeNamespace rejected: typeId=0x5
+broadcast discovery failed; broadcasts resolve on request only. warn: SubscribeNamespace rejected: typeId=0x5
+      at <anonymous> (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/ietf/subscriber.js:466:31)
+
 error: timed out waiting for data

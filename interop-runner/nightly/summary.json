@@ -42,7 +42,9 @@
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
-      "negotiated_versions": []
+      "negotiated_versions": [
+        "draft-18"
+      ]
     },
     {
       "client": "moq-wasm",
@@ -469,5 +471,5 @@
     }
   ],
   "target_version": "draft-18",
-  "timestamp": "2026-12-06T08:21:29Z"
+  "timestamp": "2026-12-07T08:22:29Z"
 }

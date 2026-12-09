@@ -3,10 +3,10 @@ https://fb.mvfst.net:9448 negotiated ALPN: moqt-18
 peer SETUP options: vars=[] bytes=[0x7:21B]
 connected version=moq-transport-18
 subscribe_namespace written: requestId=0
-announced: broadcast=smoke-js-web-4178-13897.hang active=true
+announced: broadcast=smoke-js-web-4347-29453.hang active=true
 error: Subscription priority and order are unsupported; set them on each range
 subscribe_namespace error: remote error: 386759528
-announced: broadcast=smoke-js-web-4178-13897.hang active=false
+announced: broadcast=smoke-js-web-4347-29453.hang active=false
 broadcast discovery failed; broadcasts resolve on request only. Stream: remote error: 386759528
  code: 0,
 

@@ -1,7 +1,7 @@
 https://cdn.moq.dev:443 connected via WebTransport
 https://cdn.moq.dev:443 negotiated ALPN: moq-lite-06
 connected version=moq-lite-06
-announced: prefix=smoke-rust-4178-9159.hang
+announced: prefix=smoke-rust-4347-1930.hang
 announce: prefix=
 error: timed out waiting for data
 broadcast discovery failed; broadcasts resolve on request only. WebTransportError {

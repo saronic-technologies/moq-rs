@@ -1,12 +1,12 @@
 https://aiomoqt-relay.marzresearch.net:4443 connected via WebTransport
 https://aiomoqt-relay.marzresearch.net:4443 negotiated ALPN: moqt-22
-peer SETUP options: vars=[0x6=16] bytes=[0x7:31B]
+peer SETUP options: vars=[0x6=16] bytes=[0x7:17B, 0xa11c1d:16B]
 connected version=moq-transport-22
 subscribe_namespace written: requestId=0
-announced: broadcast=smoke-js-web-4178-27946.hang active=true
+announced: broadcast=smoke-js-web-4347-29216.hang active=true
 error: Subscription priority and order are unsupported; set them on each range
 subscribe_namespace error: connection error: closed (source=session)
-announced: broadcast=smoke-js-web-4178-27946.hang active=false
+announced: broadcast=smoke-js-web-4347-29216.hang active=false
 broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
   source: "session",
   streamErrorCode: null,

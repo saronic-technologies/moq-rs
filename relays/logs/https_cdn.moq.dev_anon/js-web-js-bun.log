@@ -1,9 +1,9 @@
 https://cdn.moq.dev:443 connected via WebTransport
 https://cdn.moq.dev:443 negotiated ALPN: moq-lite-06
 connected version=moq-lite-06
-announced: prefix=smoke-js-web-4178-15968.hang
+announced: prefix=smoke-js-web-4347-19097.hang
 announce: prefix=
-announced: broadcast=smoke-js-web-4178-15968.hang active=true identity=255feacd4d9d4af46d5d5ef906415b3d
+announced: broadcast=smoke-js-web-4347-19097.hang active=true identity=f6bb7fcc94fbf2286d4662b6b6b0e1a1
 error: Subscription priority and order are unsupported; set them on each range
 broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
   source: "session",

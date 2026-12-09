@@ -1,7 +1,7 @@
 https://34-72-6-160.sslip.io:443 connected via WebTransport
 https://34-72-6-160.sslip.io:443 negotiated ALPN: moq-lite-06
 connected version=moq-lite-06
-announced: prefix=smoke-rust-4178-13046.hang
+announced: prefix=smoke-rust-4347-26669.hang
 announce: prefix=
 error: timed out waiting for data
 broadcast discovery failed; broadcasts resolve on request only. WebTransportError {

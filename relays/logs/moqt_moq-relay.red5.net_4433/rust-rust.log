@@ -1,9 +1,6 @@
-[2m2026-12-09T08:24:45.024867Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m7165326524113908
-[2m2026-12-09T08:24:45.029293Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
-[2m2026-12-09T08:24:45.029309Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
-[2m2026-12-09T08:24:45.029525Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
-[2m2026-12-09T08:24:45.029624Z[0m [32m INFO[0m [2mmoq_net::reconnect[0m[2m:[0m connecting [3mpeer[0m[2m=[0mmoqt://moq-relay.red5.net:4433
-[2m2026-12-09T08:24:45.029902Z[0m [32m INFO[0m [2mmoq[0m[2m:[0m publisher identity [3midentity[0m[2m=[0mde79558348feaa843886a539ab2022d2
-[2m2026-12-09T08:24:45.131317Z[0m [32m INFO[0m [2mmoq_tokio::client[0m[2m:[0m connected [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
-[2m2026-12-09T08:24:45.131342Z[0m [32m INFO[0m [2mmoq_tokio::connection[0m[2m:[0m connected [3mpeer[0m[2m=[0mmoqt://moq-relay.red5.net:4433 [3mtransport[0m[2m=[0mquic
-[2m2026-12-09T08:25:15.020516Z[0m [33m WARN[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+[2m2026-12-10T08:24:41.149943Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m5651254147310015
+[2m2026-12-10T08:24:41.153554Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
+[2m2026-12-10T08:24:41.153568Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
+[2m2026-12-10T08:24:41.153751Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
+[2m2026-12-10T08:24:41.153809Z[0m [32m INFO[0m [2mmoq[0m[2m:[0m publisher identity [3midentity[0m[2m=[0m6ea44e0518eb35d01bea2c9d0a4af05e
+[2m2026-12-10T08:24:41.153840Z[0m [32m INFO[0m [2mmoq_net::reconnect[0m[2m:[0m connecting [3mpeer[0m[2m=[0mmoqt://moq-relay.red5.net:4433

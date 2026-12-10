@@ -3,6 +3,6 @@
 [page] negotiated protocol: moq-lite-06
 [page] https://cdn.moq.dev:443 connected via WebTransport
 [page] https://cdn.moq.dev:443 negotiated ALPN: moq-lite-06
-[page] announced: prefix=smoke-rust-4347-1930.hang
+[page] announced: prefix=smoke-rust-4369-31019.hang
 [page] announce: prefix=
-decoded 0 frames from smoke-rust-4347-1930.hang (vite)
+decoded 0 frames from smoke-rust-4369-31019.hang (vite)

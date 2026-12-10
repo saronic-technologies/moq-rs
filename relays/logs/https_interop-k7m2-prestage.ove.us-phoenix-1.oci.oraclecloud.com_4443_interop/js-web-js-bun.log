@@ -3,10 +3,10 @@ https://interop-k7m2-prestage.ove.us-phoenix-1.oci.oraclecloud.com:4443 negotiat
 peer SETUP options: vars=[] bytes=[]
 connected version=moq-transport-22
 subscribe_namespace written: requestId=0
-announced: broadcast=smoke-js-web-4347-21405.hang active=true
+announced: broadcast=smoke-js-web-4369-29869.hang active=true
 error: Subscription priority and order are unsupported; set them on each range
 subscribe_namespace error: connection error: closed (source=session)
-announced: broadcast=smoke-js-web-4347-21405.hang active=false
+announced: broadcast=smoke-js-web-4369-29869.hang active=false
 broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
   source: "session",
   streamErrorCode: null,

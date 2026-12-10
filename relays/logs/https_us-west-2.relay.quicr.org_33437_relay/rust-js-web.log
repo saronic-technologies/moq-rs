@@ -5,4 +5,4 @@
 [page] https://us-west-2.relay.quicr.org:33437 negotiated ALPN: moqt-18
 [page] peer SETUP options: vars=[] bytes=[0xf1:22B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4347-15208.hang (vite)
+decoded 0 frames from smoke-rust-4369-23035.hang (vite)

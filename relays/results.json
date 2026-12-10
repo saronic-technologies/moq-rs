@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-09T08:30:54Z",
-  "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/48257604409",
+  "generated": "2026-12-10T08:30:51Z",
+  "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/48501309322",
   "registry": "https://raw.githubusercontent.com/englishm/moq-interop-runner/main/implementations.json",
   "pairs": [
     "rust → rust",
@@ -781,7 +781,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: Failed to establish a connection to https://moqt.nokiaresearch.com:4443/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4002201us. Timeout:4s num_undecryptable_packets: 0 {}).",
+          "reason": "not connected: Failed to establish a connection to https://moqt.nokiaresearch.com:4443/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001380us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_moqt.nokiaresearch.com_4443_moq/rust-js-web.log",
           "pub_log": "https_moqt.nokiaresearch.com_4443_moq/pub-rust.log"
         },
@@ -805,7 +805,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: Failed to establish a connection to https://moqt.nokiaresearch.com:4443/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001495us. Timeout:4s num_undecryptable_packets: 0 {}).",
+          "reason": "not connected: Failed to establish a connection to https://moqt.nokiaresearch.com:4443/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001565us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_moqt.nokiaresearch.com_4443_moq/js-web-js-web.log",
           "pub_log": "https_moqt.nokiaresearch.com_4443_moq/pub-js-web.log"
         },
@@ -948,7 +948,7 @@
           "status": "FAIL",
           "pub_version": "moq-transport-18",
           "sub_version": "moq-transport-18",
-          "reason": "SUBSCRIBE_OK for video, no objects",
+          "reason": "SUBSCRIBE_OK for video, only headless groups",
           "sub_log": "https_fb.mvfst.net_9448_moq-relay/js-web-js-web.log",
           "pub_log": "https_fb.mvfst.net_9448_moq-relay/pub-js-web.log"
         },
@@ -1051,15 +1051,13 @@
       "transport": "QUIC",
       "required": false,
       "ok": false,
-      "versions": [
-        "moq-transport-22"
-      ],
+      "versions": [],
       "cells": {
         "rust → rust": {
           "status": "FAIL",
           "pub_version": "",
-          "sub_version": "moq-transport-22",
-          "reason": "connected, nothing subscribed: session error err=no error",
+          "sub_version": "",
+          "reason": "not connected",
           "sub_log": "moqt_moq-relay.red5.net_4433/rust-rust.log",
           "pub_log": "moqt_moq-relay.red5.net_4433/pub-rust.log"
         }
@@ -1072,55 +1070,53 @@
       "transport": "WebTransport",
       "required": false,
       "ok": false,
-      "versions": [
-        "moq-transport-22"
-      ],
+      "versions": [],
       "cells": {
         "rust → rust": {
           "status": "FAIL",
           "pub_version": "",
-          "sub_version": "moq-transport-22",
-          "reason": "connected, nothing subscribed: session error err=protocol violation",
+          "sub_version": "",
+          "reason": "not connected",
           "sub_log": "https_moq-relay.red5.net_4433_moq/rust-rust.log",
           "pub_log": "https_moq-relay.red5.net_4433_moq/pub-rust.log"
         },
         "rust → js-web": {
           "status": "FAIL",
           "pub_version": "",
-          "sub_version": "moq-transport-22",
-          "reason": "connected, nothing subscribed",
+          "sub_version": "",
+          "reason": "not connected: Failed to establish a connection to https://moq-relay.red5.net:4433/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001346us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_moq-relay.red5.net_4433_moq/rust-js-web.log",
           "pub_log": "https_moq-relay.red5.net_4433_moq/pub-rust.log"
         },
         "rust → js-bun": {
           "status": "FAIL",
           "pub_version": "",
-          "sub_version": "moq-transport-22",
-          "reason": "connected, nothing subscribed: error: timed out waiting for data",
+          "sub_version": "",
+          "reason": "not connected: error: timed out waiting for data",
           "sub_log": "https_moq-relay.red5.net_4433_moq/rust-js-bun.log",
           "pub_log": "https_moq-relay.red5.net_4433_moq/pub-rust.log"
         },
         "js-web → rust": {
           "status": "FAIL",
-          "pub_version": "moq-transport-22",
-          "sub_version": "moq-transport-22",
-          "reason": "connected, nothing subscribed: session error err=protocol violation",
+          "pub_version": "",
+          "sub_version": "",
+          "reason": "not connected",
           "sub_log": "https_moq-relay.red5.net_4433_moq/js-web-rust.log",
           "pub_log": "https_moq-relay.red5.net_4433_moq/pub-js-web.log"
         },
         "js-web → js-web": {
           "status": "FAIL",
-          "pub_version": "moq-transport-22",
-          "sub_version": "moq-transport-22",
-          "reason": "SUBSCRIBE_OK for catalog.json, only headless groups",
+          "pub_version": "",
+          "sub_version": "",
+          "reason": "not connected: Failed to establish a connection to https://moq-relay.red5.net:4433/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001396us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_moq-relay.red5.net_4433_moq/js-web-js-web.log",
           "pub_log": "https_moq-relay.red5.net_4433_moq/pub-js-web.log"
         },
         "js-web → js-bun": {
           "status": "FAIL",
-          "pub_version": "moq-transport-22",
-          "sub_version": "moq-transport-22",
-          "reason": "connected, nothing subscribed: error: Subscription priority and order are unsupported; set them on each range",
+          "pub_version": "",
+          "sub_version": "",
+          "reason": "not connected: error: timed out waiting for data",
           "sub_log": "https_moq-relay.red5.net_4433_moq/js-web-js-bun.log",
           "pub_log": "https_moq-relay.red5.net_4433_moq/pub-js-web.log"
         }
@@ -1297,7 +1293,7 @@
           "status": "FAIL",
           "pub_version": "moq-transport-22",
           "sub_version": "moq-transport-22",
-          "reason": "no SUBSCRIBE_OK for catalog.json: subscribe error: id=2 broadcast=smoke-js-web-4347-21405.hang track=catalog.json error=SUBSCRIBE error: not_supported (code=3) ",
+          "reason": "no SUBSCRIBE_OK for catalog.json: subscribe error: id=2 broadcast=smoke-js-web-4369-29869.hang track=catalog.json error=SUBSCRIBE error: not_supported (code=3) ",
           "sub_log": "https_interop-k7m2-prestage.ove.us-phoenix-1.oci.oraclecloud.com_4443_interop/js-web-js-web.log",
           "pub_log": "https_interop-k7m2-prestage.ove.us-phoenix-1.oci.oraclecloud.com_4443_interop/pub-js-web.log"
         },

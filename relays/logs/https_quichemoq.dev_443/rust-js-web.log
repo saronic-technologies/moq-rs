@@ -5,4 +5,4 @@
 [page] https://quichemoq.dev:443 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[] bytes=[0x7:27B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4347-2172.hang (vite)
+decoded 0 frames from smoke-rust-4369-29427.hang (vite)

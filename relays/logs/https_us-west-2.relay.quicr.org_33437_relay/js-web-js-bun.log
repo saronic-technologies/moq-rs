@@ -3,6 +3,6 @@ https://us-west-2.relay.quicr.org:33437 negotiated ALPN: moqt-18
 peer SETUP options: vars=[] bytes=[0xf1:22B]
 connected version=moq-transport-18
 subscribe_namespace written: requestId=0
-announced: broadcast=smoke-js-web-4347-24352.hang active=true
+announced: broadcast=smoke-js-web-4369-18989.hang active=true
 error: Subscription priority and order are unsupported; set them on each range
-announced: broadcast=smoke-js-web-4347-24352.hang active=false
+announced: broadcast=smoke-js-web-4369-18989.hang active=false

@@ -5,4 +5,4 @@
 [page] https://moq-ng.cloudflare.mediaoverquic.com:443 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[0x4=4096, 0x8=16] bytes=[0x7:29B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4347-25697.hang (vite)
+decoded 0 frames from smoke-rust-4369-27173.hang (vite)

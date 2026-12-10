@@ -5,4 +5,4 @@
 [page] https://draft-18-interop.cloudflare.mediaoverquic.com:443 negotiated ALPN: moqt-18
 [page] peer SETUP options: vars=[] bytes=[]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4347-32054.hang (vite)
+decoded 0 frames from smoke-rust-4369-24102.hang (vite)

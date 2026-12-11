@@ -5,16 +5,16 @@
 [page] https://relay.moqtail.dev:443 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[0x6=32, 0x8=0, 0x40b54=980118522272201067, 0x40b56=1] bytes=[0x7:22B]
 [page] announced: broadcast=moqtail/ch05 active=true
-[page] announced: broadcast=moqtail/ch00 active=true
-[page] subscribe_namespace written: requestId=0
 [page] announced: broadcast=moqtail/ch06 active=true
-[page] announced: broadcast=moqtail/ch07_all active=true
-[page] announced: broadcast=moqtail/ch02 active=true
-[page] announced: broadcast=moqtail/ch00_all active=true
-[page] announced: broadcast=moqtail/ch07 active=true
-[page] announced: broadcast=moqtail/ch04 active=true
-[page] announced: broadcast=moqtail/testsrc active=true
+[page] subscribe_namespace written: requestId=0
 [page] announced: broadcast=moqtail/ch07_vod active=true
+[page] announced: broadcast=moqtail/ch07_all active=true
+[page] announced: broadcast=moqtail/ch04 active=true
+[page] announced: broadcast=moqtail/ch07 active=true
+[page] announced: broadcast=moqtail/testsrc active=true
+[page] announced: broadcast=moqtail/ch00 active=true
+[page] announced: broadcast=moqtail/ch00_all active=true
+[page] announced: broadcast=moqtail/ch02 active=true
 [page] announced: broadcast=moqtail/ch03 active=true
 [page] announced: broadcast=moqtail/ch01 active=true
-decoded 0 frames from smoke-rust-4369-31320.hang (vite)
+decoded 0 frames from smoke-rust-4356-3671.hang (vite)

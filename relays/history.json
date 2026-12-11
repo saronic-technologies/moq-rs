@@ -1,7 +1,7 @@
 [
   {
-    "generated": "2026-12-10T08:30:51Z",
-    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/48501309322",
+    "generated": "2026-12-11T08:30:24Z",
+    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/48741652142",
     "endpoints": {
       "moqt://aiomoqt-relay.marzresearch.net:4443": {
         "ok": false,
@@ -185,9 +185,7 @@
       },
       "https://quichemoq.dev:443": {
         "ok": false,
-        "versions": [
-          "moq-transport-22"
-        ],
+        "versions": [],
         "passed": 0,
         "total": 6
       },

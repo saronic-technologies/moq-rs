@@ -5,4 +5,4 @@
 [page] https://interop-k7m2-prestage.ove.us-phoenix-1.oci.oraclecloud.com:4443 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[] bytes=[]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4369-22804.hang (vite)
+decoded 0 frames from smoke-rust-4356-14390.hang (vite)

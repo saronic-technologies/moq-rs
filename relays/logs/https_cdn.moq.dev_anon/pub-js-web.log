@@ -1,17 +1,17 @@
-publishing smoke-js-web-4369-26165.hang (fake camera, vite) to https://cdn.moq.dev/anon
+publishing smoke-js-web-4356-13396.hang (fake camera, vite) to https://cdn.moq.dev/anon
+[page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
 [page] negotiated protocol: moq-lite-06
 [page] https://cdn.moq.dev:443 connected via WebTransport
 [page] https://cdn.moq.dev:443 negotiated ALPN: moq-lite-06
 [page] announce: prefix=
-[page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
-[page] announce: broadcast=smoke-js-web-4369-26165.hang active=true identity=fae0f1fe2b34d3b9121fe97bb0152777
-[page] track info: broadcast=smoke-js-web-4369-26165.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4369-26165.hang track=catalog.json
-[page] track info: broadcast=smoke-js-web-4369-26165.hang track=audio
-[page] track info: broadcast=smoke-js-web-4369-26165.hang track=video
-[page] publish ok: broadcast=smoke-js-web-4369-26165.hang track=audio
-[page] publish ok: broadcast=smoke-js-web-4369-26165.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4369-26165.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4369-26165.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4369-26165.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4369-26165.hang track=video
+[page] announce: broadcast=smoke-js-web-4356-13396.hang active=true identity=8464261283beb0633a55efff9b8d9717
+[page] track info: broadcast=smoke-js-web-4356-13396.hang track=catalog.json
+[page] publish ok: broadcast=smoke-js-web-4356-13396.hang track=catalog.json
+[page] track info: broadcast=smoke-js-web-4356-13396.hang track=video
+[page] track info: broadcast=smoke-js-web-4356-13396.hang track=audio
+[page] publish ok: broadcast=smoke-js-web-4356-13396.hang track=video
+[page] publish ok: broadcast=smoke-js-web-4356-13396.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-4356-13396.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-4356-13396.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-4356-13396.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-4356-13396.hang track=video

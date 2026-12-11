@@ -6,4 +6,4 @@
 [page] https://lminiero.it:9000 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[0x6=10, 0x8=1] bytes=[0x7:18B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4369-24304.hang (vite)
+decoded 0 frames from smoke-rust-4356-8998.hang (vite)

@@ -1,7 +1,7 @@
 https://cdn.moq.dev:443 connected via WebTransport
 https://cdn.moq.dev:443 negotiated ALPN: moq-lite-06
 connected version=moq-lite-06
-announced: prefix=smoke-js-web-4369-26165.hang
+announced: prefix=smoke-js-web-4356-13396.hang
 announce: prefix=
-announced: broadcast=smoke-js-web-4369-26165.hang active=true identity=38a99d4828e6dd9cdfa9517ebb6f11d4
+announced: broadcast=smoke-js-web-4356-13396.hang active=true identity=8fd2b3e16dbaaeeec737fafcfe561dc2
 error: Subscription priority and order are unsupported; set them on each range

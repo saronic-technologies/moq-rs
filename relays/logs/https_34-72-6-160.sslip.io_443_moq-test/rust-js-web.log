@@ -3,6 +3,6 @@
 [page] negotiated protocol: moq-lite-06
 [page] https://34-72-6-160.sslip.io:443 connected via WebTransport
 [page] https://34-72-6-160.sslip.io:443 negotiated ALPN: moq-lite-06
-[page] announced: prefix=smoke-rust-4356-670.hang
+[page] announced: prefix=smoke-rust-4357-1134.hang
 [page] announce: prefix=
-decoded 0 frames from smoke-rust-4356-670.hang (vite)
+decoded 0 frames from smoke-rust-4357-1134.hang (vite)

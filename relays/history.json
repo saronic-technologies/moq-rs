@@ -1,7 +1,7 @@
 [
   {
-    "generated": "2026-12-12T08:30:29Z",
-    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/48950311042",
+    "generated": "2026-12-13T08:30:31Z",
+    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/49085140033",
     "endpoints": {
       "moqt://aiomoqt-relay.marzresearch.net:4443": {
         "ok": false,
@@ -62,7 +62,8 @@
       "https://cdn.moq.dev/anon": {
         "ok": false,
         "versions": [
-          "moq-lite-06"
+          "moq-lite-06",
+          "moq-lite-07"
         ],
         "passed": 1,
         "total": 6
@@ -70,7 +71,7 @@
       "wss://cdn.moq.dev/anon": {
         "ok": false,
         "versions": [
-          "moq-lite-06"
+          "moq-lite-07"
         ],
         "passed": 0,
         "total": 1

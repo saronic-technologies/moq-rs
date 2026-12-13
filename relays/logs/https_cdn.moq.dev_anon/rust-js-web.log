@@ -1,8 +1,7 @@
 [page] No available adapters.
 [page] [video] rendering with Canvas2D: no adapter
-[page] negotiated protocol: moq-lite-06
+[page] negotiated protocol: moq-lite-07
 [page] https://cdn.moq.dev:443 connected via WebTransport
-[page] https://cdn.moq.dev:443 negotiated ALPN: moq-lite-06
-[page] announced: prefix=smoke-rust-4357-27718.hang
-[page] announce: prefix=
-decoded 0 frames from smoke-rust-4357-27718.hang (vite)
+[page] https://cdn.moq.dev:443 negotiated ALPN: moq-lite-07
+[page] announced: remove= add=smoke-rust-4564-32326.hang
+decoded 0 frames from smoke-rust-4564-32326.hang (vite)

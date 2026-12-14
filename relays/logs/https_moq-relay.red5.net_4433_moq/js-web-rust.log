@@ -1,6 +1,6 @@
-[2m2026-12-13T08:25:22.284655Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m7663474608816498
-[2m2026-12-13T08:25:22.287804Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
-[2m2026-12-13T08:25:22.287819Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
-[2m2026-12-13T08:25:22.288081Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
-[2m2026-12-13T08:25:22.288185Z[0m [32m INFO[0m [2mmoq_net::reconnect[0m[2m:[0m connecting [3mpeer[0m[2m=[0mhttps://moq-relay.red5.net:4433
-[2m2026-12-13T08:25:22.288451Z[0m [32m INFO[0m [2mmoq[0m[2m:[0m publisher identity [3midentity[0m[2m=[0mc7478b290554e292bbf1bda702db0707
+[2m2026-12-14T08:26:31.567631Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m5329337344053570
+[2m2026-12-14T08:26:31.571322Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
+[2m2026-12-14T08:26:31.571352Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
+[2m2026-12-14T08:26:31.571578Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
+[2m2026-12-14T08:26:31.571675Z[0m [32m INFO[0m [2mmoq[0m[2m:[0m publisher identity [3midentity[0m[2m=[0m0aa32eae57fd12993a43da0bcb2db48f
+[2m2026-12-14T08:26:31.571691Z[0m [32m INFO[0m [2mmoq_net::reconnect[0m[2m:[0m connecting [3mpeer[0m[2m=[0mhttps://moq-relay.red5.net:4433

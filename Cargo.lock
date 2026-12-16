@@ -7406,7 +7406,7 @@ dependencies = [
 [[package]]
 name = "quinn"
 version = "0.11.12"
-source = "git+https://github.com/saronic-technologies/quinn?rev=7a7963d15d3b7940916a580377e4705be4c198d2#7a7963d15d3b7940916a580377e4705be4c198d2"
+source = "git+https://github.com/saronic-technologies/quinn?rev=4a665b34b9a05d98cc81d422c8b0619323df772c#4a665b34b9a05d98cc81d422c8b0619323df772c"
 dependencies = [
  "bytes",
  "cfg_aliases",
@@ -7425,7 +7425,7 @@ dependencies = [
 [[package]]
 name = "quinn-proto"
 version = "0.11.18"
-source = "git+https://github.com/saronic-technologies/quinn?rev=7a7963d15d3b7940916a580377e4705be4c198d2#7a7963d15d3b7940916a580377e4705be4c198d2"
+source = "git+https://github.com/saronic-technologies/quinn?rev=4a665b34b9a05d98cc81d422c8b0619323df772c#4a665b34b9a05d98cc81d422c8b0619323df772c"
 dependencies = [
  "aws-lc-rs",
  "bytes",
@@ -7450,7 +7450,7 @@ dependencies = [
 [[package]]
 name = "quinn-udp"
 version = "0.5.15"
-source = "git+https://github.com/saronic-technologies/quinn?rev=7a7963d15d3b7940916a580377e4705be4c198d2#7a7963d15d3b7940916a580377e4705be4c198d2"
+source = "git+https://github.com/saronic-technologies/quinn?rev=4a665b34b9a05d98cc81d422c8b0619323df772c#4a665b34b9a05d98cc81d422c8b0619323df772c"
 dependencies = [
  "cfg_aliases",
  "libc",

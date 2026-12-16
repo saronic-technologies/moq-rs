@@ -91,6 +91,18 @@ struct TrackEntry {
 	timescale: Option<Timescale>,
 }
 
+// Cancellation can interrupt setup or the active subscription at any await.
+struct Registration {
+	id: u64,
+	entries: Lock<HashMap<u64, TrackEntry>>,
+}
+
+impl Drop for Registration {
+	fn drop(&mut self) {
+		self.entries.lock().remove(&self.id);
+	}
+}
+
 // Owns the active subscriptions for exactly as long as `Subscriber::run`.
 // The driver future can be dropped at any await, so cleanup cannot depend on
 // reaching a normal return path.
@@ -932,6 +944,50 @@ mod tests {
 		}
 	}
 
+	fn test_track(session: SinkSession, version: Version) -> (TrackServe<SinkSession>, TaskSet) {
+		let (tasks, task_set) = TaskSet::new();
+		let subscriber = Subscriber::new(SubscriberConfig {
+			session,
+			origin: origin::Info::new(crate::Origin::new(1).unwrap()).produce(),
+			recv_bandwidth: None,
+			version,
+			peer_setup: Default::default(),
+			cost: None,
+			peer_origin: None,
+			tasks,
+		});
+		let serve = TrackServe {
+			subscriber,
+			path: Path::new("room/host").to_owned(),
+			name: "catalog.json".to_string(),
+		};
+		(serve, task_set)
+	}
+
+	#[tokio::test]
+	async fn cancelling_subscribe_releases_registration_during_write_or_response() {
+		for allow_write in [false, true] {
+			let gate = kio::Producer::new(allow_write);
+			let session = SinkSession::gated_bi(gate.consume());
+			let (serve, _tasks) = test_track(session.clone(), Version::Lite04);
+			let mut broadcast = crate::broadcast::Info::new().produce();
+			let mut producer = broadcast.create_track("catalog.json", None).unwrap();
+			let mut sub = Sub::None;
+			let mut establish = Box::pin(serve.establish(
+				&mut producer,
+				&mut sub,
+				Subscription::default(),
+				Some(Timescale::default()),
+			));
+			assert!(futures::poll!(establish.as_mut()).is_pending());
+			assert_eq!(session.log.bi_opens(), 1);
+			assert_eq!(!session.log.writes.lock().unwrap().is_empty(), allow_write);
+			assert_eq!(serve.subscriber.subscribes.lock().len(), 1);
+			drop(establish);
+			assert!(serve.subscriber.subscribes.lock().is_empty());
+		}
+	}
+
 	/// `establish` puts exactly one SUBSCRIBE on the wire, and the id is registered
 	/// before any of it reaches the transport.
 	///
@@ -946,29 +1002,12 @@ mod tests {
 		let gate = kio::Producer::new(false);
 		let session = SinkSession::gated_bi(gate.consume());
 
-		let origin = origin::Info::new(crate::Origin::new(1).unwrap()).produce();
-		let (tasks, _task_set) = TaskSet::new();
-		let subscriber = Subscriber::new(SubscriberConfig {
-			session: session.clone(),
-			origin,
-			recv_bandwidth: None,
-			version: VERSION,
-			peer_setup: Default::default(),
-			cost: None,
-			peer_origin: None,
-			tasks,
-		});
-		let subscribes = subscriber.subscribes.clone();
-		let serve = TrackServe {
-			subscriber,
-			path: Path::new("room/host").to_owned(),
-			name: "catalog.json".to_string(),
-		};
-
+		let (serve, _tasks) = test_track(session.clone(), VERSION);
+		let subscribes = serve.subscriber.subscribes.clone();
 		let mut broadcast = crate::broadcast::Info::new().produce();
 		let mut producer = broadcast.create_track("catalog.json", None).unwrap();
 		let mut sub = Sub::None;
-		let mut establish = std::pin::pin!(serve.establish(
+		let mut establish = Box::pin(serve.establish(
 			&mut producer,
 			&mut sub,
 			Subscription::default(),
@@ -1001,6 +1040,9 @@ mod tests {
 		assert_eq!(msg.id, 0);
 		assert_eq!(msg.track, "catalog.json");
 		assert!(wire.is_empty(), "a second SUBSCRIBE trailed the first");
+		assert!(subscribes.lock().contains_key(&msg.id));
+		drop(sub);
+		assert!(subscribes.lock().is_empty());
 	}
 
 	/// A second announce for a live path is a protocol error whatever its hops say. It
@@ -1399,7 +1441,7 @@ mod tests {
 /// echoed in every SUBSCRIBE_UPDATE.
 struct SubStream<S: web_transport_trait::Session> {
 	stream: Stream<S, Version>,
-	id: u64,
+	_registration: Registration,
 	/// Original SUBSCRIBE params, echoed in every SUBSCRIBE_UPDATE; refreshed as the
 	/// downstream aggregate changes.
 	ordered: bool,
@@ -1707,8 +1749,7 @@ impl<S: web_transport_trait::Session> TrackServe<S> {
 			}
 		};
 
-		if let Sub::Active(active) = &mut sub {
-			self.subscriber.subscribes.lock().remove(&active.id);
+		if let Sub::Active(mut active) = sub {
 			let _ = active.stream.writer.finish();
 		}
 
@@ -1805,7 +1846,6 @@ impl<S: web_transport_trait::Session> TrackServe<S> {
 				// reads, and the upstream counts it as a live viewer of the broadcast.
 				// A returning subscriber re-establishes from the current demand.
 				if let Sub::Active(active) = sub {
-					self.subscriber.subscribes.lock().remove(&active.id);
 					let _ = active.stream.writer.finish();
 					tracing::info!(track = %self.name, "subscribe canceled (idle)");
 					*sub = Sub::None;
@@ -1864,13 +1904,11 @@ impl<S: web_transport_trait::Session> TrackServe<S> {
 			},
 		);
 
-		let mut stream = match self.open_subscribe(&msg).await {
-			Ok(stream) => stream,
-			Err(err) => {
-				self.subscriber.subscribes.lock().remove(&id);
-				return Err(err);
-			}
+		let registration = Registration {
+			id,
+			entries: self.subscriber.subscribes.clone(),
 		};
+		let mut stream = self.open_subscribe(&msg).await?;
 
 		if !self.subscriber.version.has_track_stream() {
 			// Older drafts: the first SUBSCRIBE_OK confirms it. Bail if the session
@@ -1888,23 +1926,14 @@ impl<S: web_transport_trait::Session> TrackServe<S> {
 				.await
 			};
 
-			let ok = match resp {
-				Ok(resp) => matches!(resp, lite::SubscribeResponse::Ok(_)),
-				Err(err) => {
-					self.subscriber.subscribes.lock().remove(&id);
-					return Err(err);
-				}
-			};
-
-			if !ok {
-				self.subscriber.subscribes.lock().remove(&id);
+			if !matches!(resp?, lite::SubscribeResponse::Ok(_)) {
 				return Err(Error::ProtocolViolation);
 			}
 		}
 
 		*sub = Sub::Active(SubStream {
 			stream,
-			id,
+			_registration: registration,
 			ordered: subscription.ordered,
 			max_latency: subscription.latency_max,
 			start_group: subscription.group_start,

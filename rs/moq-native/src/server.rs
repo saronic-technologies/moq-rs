@@ -550,8 +550,9 @@ impl Server {
 						let alpns = versions.alpns();
 						self.accept.push(async move {
 							let Accepted { session, url, identity, authority } = super::quinn::accept(_conn, alpns).await?;
+							let rtt = QuinnRtt(quinn::Connection::clone(&session));
 							let request = server.accept_request(session).await?;
-							Ok(Request { transport: Transport::Quic, url, identity, authority, kind: RequestKind::Quinn(Box::new(request)) })
+							Ok(Request { transport: Transport::Quic, url, identity, authority, kind: RequestKind::Quinn(Box::new(request), rtt) })
 						}.boxed());
 					}
 				}
@@ -948,13 +949,33 @@ pub(crate) enum RequestKind {
 	#[cfg(feature = "noq")]
 	Noq(Box<moq_net::Request<web_transport_noq::Session>>),
 	#[cfg(feature = "quinn")]
-	Quinn(Box<moq_net::Request<web_transport_quinn::Session>>),
+	Quinn(Box<moq_net::Request<web_transport_quinn::Session>>, QuinnRtt),
 	#[cfg(feature = "quiche")]
 	Quiche(Box<moq_net::Request<web_transport_quiche::Connection>>),
 	#[cfg(feature = "iroh")]
 	Iroh(Box<moq_net::Request<web_transport_iroh::Session>>),
 	#[cfg(any(feature = "tcp", all(feature = "uds", unix), feature = "websocket"))]
 	Qmux(Box<moq_net::Request<qmux::Session>>),
+}
+
+/// Access to RTT measurements for a Quinn connection.
+#[derive(Clone)]
+pub struct QuinnRtt(#[cfg(feature = "quinn")] quinn::Connection);
+
+impl QuinnRtt {
+	/// Request an updated RTT estimate when the connection is idle.
+	pub fn ping(&self) {
+		#[cfg(feature = "quinn")]
+		self.0.ping();
+	}
+
+	/// Current path generation and most recent RTT measurement on this path.
+	pub fn sample(&self) -> (u64, Option<(std::time::Instant, std::time::Duration)>) {
+		#[cfg(feature = "quinn")]
+		return self.0.measured_rtt();
+		#[cfg(not(feature = "quinn"))]
+		(0, None)
+	}
 }
 
 /// The transport-level facts a backend captures while accepting a connection, before the
@@ -1032,7 +1053,7 @@ macro_rules! request_ref {
 			#[cfg(feature = "noq")]
 			RequestKind::Noq($r) => $body,
 			#[cfg(feature = "quinn")]
-			RequestKind::Quinn($r) => $body,
+			RequestKind::Quinn($r, _) => $body,
 			#[cfg(feature = "quiche")]
 			RequestKind::Quiche($r) => $body,
 			#[cfg(feature = "iroh")]
@@ -1050,7 +1071,7 @@ macro_rules! request_into {
 			#[cfg(feature = "noq")]
 			RequestKind::Noq($r) => $body,
 			#[cfg(feature = "quinn")]
-			RequestKind::Quinn($r) => $body,
+			RequestKind::Quinn($r, _) => $body,
 			#[cfg(feature = "quiche")]
 			RequestKind::Quiche($r) => $body,
 			#[cfg(feature = "iroh")]
@@ -1068,7 +1089,7 @@ macro_rules! request_map {
 			#[cfg(feature = "noq")]
 			RequestKind::Noq($r) => RequestKind::Noq(Box::new($body)),
 			#[cfg(feature = "quinn")]
-			RequestKind::Quinn($r) => RequestKind::Quinn(Box::new($body)),
+			RequestKind::Quinn($r, rtt) => RequestKind::Quinn(Box::new($body), rtt),
 			#[cfg(feature = "quiche")]
 			RequestKind::Quiche($r) => RequestKind::Quiche(Box::new($body)),
 			#[cfg(feature = "iroh")]
@@ -1080,6 +1101,15 @@ macro_rules! request_map {
 }
 
 impl Request {
+	/// Return a measurement handle only for Quinn transports.
+	pub fn quinn_rtt(&self) -> Option<QuinnRtt> {
+		match &self.kind {
+			#[cfg(feature = "quinn")]
+			RequestKind::Quinn(_, rtt) => Some(rtt.clone()),
+			_ => None,
+		}
+	}
+
 	/// Reject the session. The transport is already accepted, so this closes the
 	/// just-established MoQ session rather than answering the transport handshake:
 	/// the `code` (an HTTP-style status the caller passes) maps to a MoQ close reason.

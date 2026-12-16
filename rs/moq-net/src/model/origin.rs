@@ -764,6 +764,26 @@ impl OriginNode {
 		}
 	}
 
+	fn is_selected_source(&self, rest: &Path, source: &broadcast::Consumer) -> bool {
+		if let Some((dir, rest)) = rest.next_part() {
+			return self
+				.nested
+				.get(dir)
+				.is_some_and(|node| node.lock().is_selected_source(&rest, source));
+		}
+		let Some(entry) = self.broadcast.as_ref() else {
+			return false;
+		};
+		// Consumers see a shared broadcast even when the active source changes.
+		let state = entry.state.read();
+		entry.announced
+			&& !state.closed
+			&& state
+				.routes
+				.iter()
+				.any(|route| Some(route.id) == state.active && route.source.is_clone(source))
+	}
+
 	fn resolve_broadcast(&self, rest: impl AsPath, exclude: Option<Origin>) -> Resolved {
 		let rest = rest.as_path();
 
@@ -1067,6 +1087,8 @@ pub struct OriginAnnounce {
 	pub broadcast: Option<broadcast::Consumer>,
 }
 
+type BroadcastObserver = Arc<dyn Fn(&PathOwned, broadcast::Consumer) + Send + Sync>;
+
 /// Announces broadcasts to consumers over the network.
 #[derive(Clone)]
 pub struct Producer {
@@ -1107,6 +1129,7 @@ pub struct Producer {
 	// to it (writes counted on the subscriber/ingress side). Empty (no-op) unless a
 	// session tagged this handle via [`Self::with_stats`].
 	stats: stats::Session,
+	observer: Option<BroadcastObserver>,
 }
 
 impl std::ops::Deref for Producer {
@@ -1132,6 +1155,7 @@ impl Producer {
 			latency_default: info.latency_default,
 			linger: info.linger,
 			stats: stats::Session::default(),
+			observer: None,
 		}
 	}
 
@@ -1189,7 +1213,32 @@ impl Producer {
 			latency_default: track::DEFAULT_LATENCY_MAX,
 			linger: Duration::ZERO,
 			stats: stats::Session::default(),
+			observer: None,
 		}
+	}
+
+	/// Observe each source created through this producer or its derived handles.
+	/// Paths stay relative to the root where the observer was installed.
+	pub fn observe_broadcasts(
+		mut self,
+		observer: impl Fn(PathOwned, broadcast::Consumer) + Send + Sync + 'static,
+	) -> Self {
+		let root = self.root.clone();
+		self.observer = Some(Arc::new(move |full, source| {
+			let relative = full
+				.strip_prefix(&root)
+				.expect("derived producer is under the observing root");
+			observer(relative.to_owned(), source);
+		}));
+		self
+	}
+
+	/// Whether this source is the active route for the given announced broadcast.
+	pub fn is_selected_broadcast(&self, path: impl AsPath, source: &broadcast::Consumer) -> bool {
+		let Some(full) = self.nodes.get(path) else {
+			return false;
+		};
+		self.nodes.tree.lock().is_selected_source(&full, source)
 	}
 
 	/// Create a broadcast at `path`, fed through the returned producer.
@@ -1273,6 +1322,9 @@ impl Producer {
 			.produce()
 			.with_stats(ingress.clone());
 		source.set_route(route).expect("fresh producer");
+		if let Some(observer) = &self.observer {
+			observer(&full, source.consume());
+		}
 
 		// Claimed here, synchronously, rather than inside the spawned task: the node
 		// is prunable until the source attaches.
@@ -1306,6 +1358,7 @@ impl Producer {
 			latency_default: self.latency_default,
 			linger: self.linger,
 			stats: self.stats.clone(),
+			observer: self.observer.clone(),
 		})
 	}
 
@@ -1363,6 +1416,7 @@ impl Producer {
 			latency_default: self.latency_default,
 			linger: self.linger,
 			stats: self.stats.clone(),
+			observer: self.observer.clone(),
 		})
 	}
 
@@ -4150,6 +4204,64 @@ mod tests {
 		consumer3.assert_next_none("test2");
 	}
 
+	#[tokio::test]
+	async fn observer_distinguishes_derived_roots() {
+		let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+		let observed = Origin::random()
+			.produce()
+			.with_root("media")
+			.unwrap()
+			.observe_broadcasts(move |path, source| tx.send((path, source)).unwrap());
+		let mut sources = Vec::new();
+		for room in ["a", "b"] {
+			let child = observed.with_root(room).unwrap();
+			sources.push(child.create_broadcast("main", announce()).unwrap());
+		}
+		settle().await;
+		for expected in ["a/main", "b/main"] {
+			let (path, source) = rx.try_recv().unwrap();
+			assert_eq!(path.as_str(), expected);
+			assert!(observed.is_selected_broadcast(&path, &source));
+		}
+		for mut source in sources {
+			source.finish();
+		}
+	}
+
+	#[tokio::test]
+	async fn selected_broadcast_tracks_the_source_across_failover() {
+		tokio::time::pause();
+
+		let origin = Origin::random().produce();
+		let bare = origin.node_count();
+		let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+		let observed = origin
+			.clone()
+			.observe_broadcasts(move |path, source| tx.send((path, source)).unwrap());
+		let child = observed
+			.scope(&[Path::new("video")])
+			.unwrap()
+			.with_root("video")
+			.unwrap();
+		let mut first = child.create_broadcast("main", announce()).unwrap();
+		let (path, source) = rx.try_recv().unwrap();
+		settle().await;
+		let mut second = origin.create_broadcast("video/main", announce().with_cost(1)).unwrap();
+		settle().await;
+		assert!(observed.is_selected_broadcast(&path, &source));
+		assert!(!observed.is_selected_broadcast(&path, &second.consume()));
+
+		first.finish();
+		settle().await;
+		assert!(!observed.is_selected_broadcast(&path, &source));
+		assert!(observed.is_selected_broadcast(&path, &second.consume()));
+
+		second.finish();
+		settle().await;
+		assert!(!observed.is_selected_broadcast(&path, &source));
+		assert_eq!(origin.node_count(), bare);
+	}
+
 	/// Multiple sources created at one path feed a single origin-owned broadcast:
 	/// one announce, no churn as sources come and go, and an unannounce only when
 	/// the last source leaves.
@@ -5537,6 +5649,8 @@ mod tests {
 			"the local publisher must keep the path"
 		);
 		assert!(consumer.get_broadcast("test").unwrap().route().hops.is_empty());
+		assert!(origin.is_selected_broadcast("test", &local.consume()));
+		assert!(!origin.is_selected_broadcast("test", &remote.consume()));
 
 		// The parked remote leaving changes nothing.
 		remote.finish();

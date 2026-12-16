@@ -383,6 +383,10 @@ impl Producer {
 		self.state.read().abort.is_some()
 	}
 
+	pub(crate) fn is_clone(&self, other: &Self) -> bool {
+		self.state.same_channel(&other.state)
+	}
+
 	/// The latest group sequence across the segments, clamped to their bounds.
 	/// The origin's serve task reads this as its delivered-progress signal.
 	pub(crate) fn latest(&self) -> Option<u64> {

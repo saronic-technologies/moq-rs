@@ -193,6 +193,7 @@ x11rb = { version = "0.14.0", features = ["randr", "xfixes"] }
 # this, the lock carries a second kio whose pin drifts behind the member, and the
 # next publish that reaches both fails to resolve a single version (#3551).
 kio = { path = "rs/kio" }
+quinn = { git = "https://github.com/saronic-technologies/quinn", rev = "7a7963d15d3b7940916a580377e4705be4c198d2" }
 
 [profile.dev]
 panic = "abort"

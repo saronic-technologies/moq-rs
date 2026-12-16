@@ -7406,8 +7406,7 @@ dependencies = [
 [[package]]
 name = "quinn"
 version = "0.11.12"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11"
+source = "git+https://github.com/saronic-technologies/quinn?rev=7a7963d15d3b7940916a580377e4705be4c198d2#7a7963d15d3b7940916a580377e4705be4c198d2"
 dependencies = [
  "bytes",
  "cfg_aliases",
@@ -7426,8 +7425,7 @@ dependencies = [
 [[package]]
 name = "quinn-proto"
 version = "0.11.18"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a9746dbde176634f4f2f1faf2404e30a31b2bc1e9cafb5329c95d8177a18c9fc"
+source = "git+https://github.com/saronic-technologies/quinn?rev=7a7963d15d3b7940916a580377e4705be4c198d2#7a7963d15d3b7940916a580377e4705be4c198d2"
 dependencies = [
  "aws-lc-rs",
  "bytes",
@@ -7452,8 +7450,7 @@ dependencies = [
 [[package]]
 name = "quinn-udp"
 version = "0.5.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35a133f956daabe89a61a685c2649f13d82d5aa4bd5d12d1277e1072a21c0694"
+source = "git+https://github.com/saronic-technologies/quinn?rev=7a7963d15d3b7940916a580377e4705be4c198d2#7a7963d15d3b7940916a580377e4705be4c198d2"
 dependencies = [
  "cfg_aliases",
  "libc",

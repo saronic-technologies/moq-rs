@@ -1158,6 +1158,13 @@ impl Subscriber {
 		kio::wait(|waiter| self.poll_finished(waiter)).await.map(|_| ())
 	}
 
+	pub(super) fn poll_failure(&mut self, waiter: &kio::Waiter) -> Option<Error> {
+		self.poll_sync(waiter);
+		self.abort
+			.clone()
+			.or_else(|| (self.closed && !self.finished).then_some(Error::Dropped))
+	}
+
 	/// Poll for the logical track finishing, returning the final segment's group
 	/// count (one past its last sequence).
 	pub fn poll_finished(&mut self, waiter: &kio::Waiter) -> Poll<Result<u64>> {
@@ -1184,10 +1191,8 @@ impl Subscriber {
 		match &mut seg.sub {
 			SubState::Done(count) => Poll::Ready(Ok(count.unwrap_or(0))),
 			SubState::Active(sub) => match ready!(sub.poll_finished(waiter)) {
-				Ok(count) => {
-					seg.sub = SubState::Done(Some(count));
-					Poll::Ready(Ok(count))
-				}
+				// The boundary can arrive while the reader still has groups to dequeue.
+				Ok(count) => Poll::Ready(Ok(count)),
 				Err(_) => {
 					seg.sub = SubState::Done(None);
 					Poll::Ready(Ok(0))

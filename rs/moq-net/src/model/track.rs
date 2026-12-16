@@ -2564,6 +2564,23 @@ impl Subscriber {
 		}
 	}
 
+	/// Watch for terminal errors while waiting for stream credit, without advancing the cursor.
+	pub(crate) fn poll_failure(&mut self, waiter: &kio::Waiter) -> Option<Error> {
+		match &mut self.inner {
+			SubscriberKind::Plain(plain) => {
+				if plain.state.poll_closed(waiter).is_pending() {
+					return None;
+				}
+				let state = plain.state.read();
+				state
+					.abort
+					.clone()
+					.or_else(|| state.final_sequence.is_none().then_some(Error::Dropped))
+			}
+			SubscriberKind::Spliced(spliced) => spliced.poll_failure(waiter),
+		}
+	}
+
 	/// Poll for the track's declared final sequence, without blocking.
 	pub fn poll_finished(&mut self, waiter: &kio::Waiter) -> Poll<Result<u64>> {
 		match &mut self.inner {

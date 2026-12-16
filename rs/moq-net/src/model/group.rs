@@ -728,6 +728,21 @@ impl Consumer {
 		self.state.poll_closed(waiter)
 	}
 
+	/// A blocked publisher may hold a batch outside the cache. Release it on
+	/// eviction even if the transport never wakes the writer again.
+	pub(crate) async fn until_aborted<T>(&self, work: impl Future<Output = Result<T>>) -> Result<T> {
+		let mut work = std::pin::pin!(work);
+		kio::wait(|waiter| {
+			if self.poll_closed(waiter).is_ready()
+				&& let Some(err) = &self.state.read().abort
+			{
+				return Poll::Ready(Err(err.clone()));
+			}
+			waiter.poll_future(work.as_mut())
+		})
+		.await
+	}
+
 	/// The parent track's timescale.
 	pub fn timescale(&self) -> Timescale {
 		self.track.timescale
@@ -1651,6 +1666,27 @@ mod test {
 		}
 		assert_eq!(seen, n);
 		assert!(consumer.read_frame().now_or_never().unwrap().unwrap().is_none());
+	}
+
+	#[tokio::test]
+	async fn eviction_wakes_a_blocked_writer_after_finish() {
+		let mut producer = Info { sequence: 0 }.produce();
+		producer.write_frame(Timestamp::ZERO, Bytes::from_static(b"a")).unwrap();
+		producer.finish().unwrap();
+		let group = producer.consume();
+		let (blocked, ready) = tokio::sync::oneshot::channel();
+		let writer = tokio::spawn(async move {
+			group
+				.until_aborted(async {
+					blocked.send(()).unwrap();
+					std::future::pending::<Result<()>>().await
+				})
+				.await
+		});
+
+		ready.await.unwrap();
+		producer.abort(Error::Old).unwrap();
+		assert!(matches!(writer.await.unwrap(), Err(Error::Old)));
 	}
 
 	/// A finished group is still aborted once its frames are released to free memory (the

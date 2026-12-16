@@ -1,7 +1,7 @@
 use crate::{announce, frame, group, origin, track};
 use std::{sync::Arc, task::Poll, time::Duration};
 
-use futures::{FutureExt, StreamExt, stream::FuturesUnordered};
+use futures::{FutureExt, StreamExt, TryFutureExt, stream::FuturesUnordered};
 use web_transport_trait::Stats;
 
 use crate::{
@@ -1926,13 +1926,21 @@ enum Recv {
 /// it. The caller clears `emit_boundary` after the first boundary so it fires once.
 fn poll_recv_next(
 	track: &mut track::Subscriber,
+	groups: bool,
 	datagrams: bool,
 	emit_boundary: bool,
 	waiter: &kio::Waiter,
 ) -> Poll<Result<Recv, Error>> {
 	{
 		let mut groups_finished = false;
-		match track.poll_recv_group(waiter)? {
+		let next = if groups {
+			track.poll_recv_group(waiter)?
+		} else if let Some(err) = track.poll_failure(waiter) {
+			return Poll::Ready(Err(err));
+		} else {
+			Poll::Pending
+		};
+		match next {
 			Poll::Ready(Some(group)) => return Poll::Ready(Ok(Recv::Group(group))),
 			Poll::Ready(None) => groups_finished = true,
 			Poll::Pending => {}
@@ -1960,7 +1968,7 @@ fn poll_recv_next(
 /// The async form of [`poll_recv_next`], for callers with nothing else to poll.
 #[cfg(test)]
 async fn recv_next(track: &mut track::Subscriber, datagrams: bool, emit_boundary: bool) -> Result<Recv, Error> {
-	kio::wait(|waiter| poll_recv_next(track, datagrams, emit_boundary, waiter)).await
+	kio::wait(|waiter| poll_recv_next(track, true, datagrams, emit_boundary, waiter)).await
 }
 
 /// Shared per-subscription state for the publisher side. Cloned cheaply. Every
@@ -1993,6 +2001,10 @@ impl<S: web_transport_trait::Session> Subscription<S> {
 		track_priority_tx: &kio::Producer<u8>,
 	) -> Result<(), Error> {
 		let mut tasks: FuturesUnordered<MaybeSendBox<'static, ()>> = FuturesUnordered::new();
+		// Only one group waits for stream credit. Later groups stay in the cache
+		// where expiry can reclaim them without accumulating waiting tasks.
+		let session = self.session.clone();
+		let mut opening = std::pin::pin!(None);
 
 		// Start the consumer at the specified sequence, otherwise start at the latest group.
 		if let Some(start_group) = start_group.or_else(|| track.latest()) {
@@ -2029,6 +2041,14 @@ impl<S: web_transport_trait::Session> Subscription<S> {
 				// read primitives (see Reader::decode_maybe doc).
 				let mut update = std::pin::pin!(reader.decode_maybe::<lite::SubscribeUpdate>());
 				kio::wait(|waiter| {
+					if let Some(open) = opening.as_mut().as_pin_mut()
+						&& let Poll::Ready(result) = waiter.poll_future(open)
+					{
+						opening.set(None);
+						if let Ok((group, stream)) = result {
+							self.queue_serve(group, stream, &mut tasks);
+						}
+					}
 					// Drive in-flight group futures; completions just drop.
 					let mut cx = std::task::Context::from_waker(waiter.waker());
 					while let Poll::Ready(Some(())) = tasks.poll_next_unpin(&mut cx) {}
@@ -2043,7 +2063,9 @@ impl<S: web_transport_trait::Session> Subscription<S> {
 					// group and, when enabled, the next best-effort datagram. Groups are polled
 					// first so a datagram burst can't starve them; datagrams flow whenever no
 					// group is ready (including while groups are parked above the cap).
-					if let Poll::Ready(res) = poll_recv_next(&mut track, datagrams, emit_boundary, waiter) {
+					if let Poll::Ready(res) =
+						poll_recv_next(&mut track, opening.is_none(), datagrams, emit_boundary, waiter)
+					{
 						return Poll::Ready(Event::Recv(res));
 					}
 					Poll::Pending
@@ -2067,7 +2089,10 @@ impl<S: web_transport_trait::Session> Subscription<S> {
 								}))
 								.await?;
 						}
-						self.queue_serve(group, &mut tasks);
+						let open = session.open_uni().map_err(Error::from_transport);
+						opening.set(Some(async move {
+							group.until_aborted(open).await.map(|stream| (group, stream))
+						}));
 					}
 					Recv::Datagram(datagram) => self.serve_datagram(datagram),
 					Recv::Boundary(group) => {
@@ -2116,31 +2141,38 @@ impl<S: web_transport_trait::Session> Subscription<S> {
 		}
 	}
 
-	fn queue_serve(&mut self, group: group::Consumer, tasks: &mut FuturesUnordered<MaybeSendBox<'static, ()>>) {
+	fn queue_serve(
+		&mut self,
+		group: group::Consumer,
+		stream: S::SendStream,
+		tasks: &mut FuturesUnordered<MaybeSendBox<'static, ()>>,
+	) {
 		let sequence = group.sequence;
 		tracing::debug!(subscribe = self.id, track = %self.track_name, sequence, "serving group");
 
 		// Use the latest priority for new groups so SUBSCRIBE_UPDATE applies to them too.
 		let current_priority = self.track_priority_current();
 		let handle = self.priority.insert(Priority::new(current_priority, sequence));
-		let fut = self.clone().serve_group(sequence, handle, group);
+		let fut = self.clone().serve_group(stream, handle, group);
 		tasks.push(fut.map(|_| ()).maybe_boxed());
 	}
 
 	async fn serve_group(
 		mut self,
-		sequence: u64,
+		stream: S::SendStream,
 		mut priority: PriorityHandle,
 		mut group: group::Consumer,
 	) -> Result<(), Error> {
+		let sequence = group.sequence;
 		let msg = lite::Group {
 			subscribe: self.id,
 			sequence,
 		};
-		let stream = self.session.open_uni().await.map_err(Error::from_transport)?;
 		let mut stream = Writer::new(stream, self.version);
 
-		if let Err(err) = self.write_group(&mut stream, &msg, &mut priority, &mut group).await {
+		let watch = group.clone();
+		let write = self.write_group(&mut stream, &msg, &mut priority, &mut group);
+		if let Err(err) = watch.until_aborted(write).await {
 			// Reset with the real reason (Old, Lagged, Evicted, ...) so the subscriber can
 			// tell a truncated group from a routine cancel. Without this the Writer's Drop
 			// fallback reports every failure as Cancel.
@@ -2406,6 +2438,34 @@ mod serve_group_test {
 	use crate::{Timestamp, broadcast};
 
 	#[tokio::test]
+	async fn stream_credit_limits_waiting_groups() {
+		check_version_credit(Version::Lite04).await;
+		check_version_credit(Version::Lite06Wip).await;
+	}
+
+	async fn check_version_credit(version: Version) {
+		check_stream_credit(async |session, track| {
+			let priority = kio::Producer::new(0u8);
+			let subscription = Subscription {
+				session,
+				id: 0,
+				track_name: "video".into(),
+				priority: PriorityQueue::default(),
+				track_priority: priority.consume(),
+				track_priority_seen: 0,
+				version,
+				timescale: Some(crate::Timescale::default()),
+			};
+			let mut reader = crate::coding::Reader::new(PendingRecv, version);
+			let mut writer = Writer::new(SinkSend::new(Log::default()), version);
+			subscription
+				.run_track(track, None, None, &mut reader, &mut writer, &priority)
+				.await
+		})
+		.await;
+	}
+
+	#[tokio::test]
 	async fn resets_with_the_abort_code() {
 		let log = Log::default();
 		let session = SinkSession::new(log.clone());
@@ -2429,7 +2489,8 @@ mod serve_group_test {
 			.unwrap();
 
 		let handle = subscription.priority.insert(Priority::new(0, 0));
-		let mut serve = std::pin::pin!(subscription.serve_group(0, handle, group.consume()));
+		let stream = subscription.session.uni_send();
+		let mut serve = std::pin::pin!(subscription.serve_group(stream, handle, group.consume()));
 
 		// Drain the frame, leaving the task parked awaiting the next one.
 		assert!(futures::poll!(serve.as_mut()).is_pending());
@@ -2485,7 +2546,8 @@ mod serve_group_test {
 			group.finish().unwrap();
 
 			let handle = subscription.priority.insert(Priority::new(0, 0));
-			subscription.serve_group(0, handle, consumer).await.unwrap();
+			let stream = subscription.session.uni_send();
+			subscription.serve_group(stream, handle, consumer).await.unwrap();
 			log.writes.lock().unwrap().clone()
 		};
 
@@ -2499,7 +2561,8 @@ mod serve_group_test {
 			let consumer = group.consume();
 
 			let handle = subscription.priority.insert(Priority::new(0, 0));
-			let mut serve = std::pin::pin!(subscription.serve_group(0, handle, consumer));
+			let stream = subscription.session.uni_send();
+			let mut serve = std::pin::pin!(subscription.serve_group(stream, handle, consumer));
 			// Past the group header, parked with nothing to send.
 			assert!(futures::poll!(serve.as_mut()).is_pending());
 
@@ -2564,7 +2627,8 @@ mod serve_group_test {
 		frame.write(&[7u8; 512][..]).unwrap();
 
 		let handle = subscription.priority.insert(Priority::new(0, 0));
-		let mut serve = std::pin::pin!(subscription.serve_group(0, handle, consumer));
+		let stream = subscription.session.uni_send();
+		let mut serve = std::pin::pin!(subscription.serve_group(stream, handle, consumer));
 		// Let it run until it blocks on the rest of the frame.
 		assert!(futures::poll!(serve.as_mut()).is_pending());
 
@@ -2605,7 +2669,8 @@ mod serve_group_test {
 		group.finish().unwrap();
 
 		let handle = subscription.priority.insert(Priority::new(0, 0));
-		subscription.serve_group(0, handle, consumer).await.unwrap();
+		let stream = subscription.session.uni_send();
+		subscription.serve_group(stream, handle, consumer).await.unwrap();
 
 		assert_eq!(log.resets(), Vec::<u32>::new(), "clean completion must not reset");
 
@@ -2629,10 +2694,8 @@ mod serve_group_test {
 	/// That is the point. Holding the group for as long as a wedged peer refuses to
 	/// read would let any subscriber pin cache indefinitely.
 	///
-	/// A batch read takes up to `frame::Buffer` frames out of the group at once and
-	/// owns their payloads, so the grace is that many frames rather than one. It is
-	/// still bounded: the tail past the buffer goes with the group, which is why the
-	/// group here runs longer than one batch.
+	/// Eviction must also release the batch already taken from the group, even
+	/// if the peer never grants more flow control credit.
 	#[tokio::test(start_paused = true)]
 	async fn stalled_write_releases_the_group() {
 		let gate = kio::Producer::new(true);
@@ -2665,7 +2728,8 @@ mod serve_group_test {
 			.unwrap();
 
 		let handle = subscription.priority.insert(Priority::new(0, 0));
-		let mut serve = std::pin::pin!(subscription.serve_group(0, handle, group.consume()));
+		let stream = subscription.session.uni_send();
+		let mut serve = std::pin::pin!(subscription.serve_group(stream, handle, group.consume()));
 
 		// Write the header and the first frame, leaving the task awaiting the next.
 		assert!(futures::poll!(serve.as_mut()).is_pending());
@@ -2698,13 +2762,11 @@ mod serve_group_test {
 		for sequence in 2..8u64 {
 			tokio::time::advance(crate::track::DEFAULT_LATENCY_MAX / 2).await;
 			track.create_group(group::Info { sequence }).unwrap().finish().unwrap();
-			assert!(futures::poll!(serve.as_mut()).is_pending());
 		}
 
-		*gate.write().ok().expect("gate open") = true;
-		let res = serve.await;
+		let res = futures::poll!(serve.as_mut());
 		assert!(
-			matches!(res, Err(Error::Old)),
+			matches!(res, Poll::Ready(Err(Error::Old))),
 			"a wedged peer must not hold an expired group open: {res:?}"
 		);
 
@@ -2712,17 +2774,9 @@ mod serve_group_test {
 		// a routine cancel and it can re-request the sequence.
 		assert_eq!(log.resets(), vec![Error::Old.to_code()]);
 
-		// Only the untaken tail is lost: the frames already handed to the publisher
-		// own their payloads, so the release can't reclaim them mid-write.
+		// The blocked batch is released without waiting for the peer to resume.
 		let writes = log.writes.lock().unwrap();
-		assert!(
-			writes.windows(b"second".len()).any(|w| w == b"second"),
-			"the in-flight batch still reached the wire"
-		);
-		assert!(
-			!writes.windows(b"third".len()).any(|w| w == b"third"),
-			"the untaken tail was released with the group"
-		);
+		assert!(writes.ends_with(b"first"));
 	}
 }
 

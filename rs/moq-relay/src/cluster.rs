@@ -41,6 +41,13 @@ const STALE_AFTER: Duration = Duration::from_secs(60);
 /// ticks turn into real conditional GETs.
 const CONNECT_API_POLL_INTERVAL: Duration = Duration::from_secs(30);
 
+const BASE_RETRY_DELAY: Duration = Duration::from_secs(1);
+const MAX_RETRY_DELAY: Duration = Duration::from_secs(10);
+
+fn next_retry_delay(delay: Duration) -> Duration {
+	(delay * 2).min(MAX_RETRY_DELAY)
+}
+
 /// Mesh tiebreaker for gossip-discovered peers. In a full mesh both peers
 /// discover each other and would each open a dial, leaving two redundant
 /// sessions. The session is bidirectional (we publish *and* consume on it), so
@@ -1048,25 +1055,14 @@ impl Cluster {
 		// unreachable for an hour still has to be redialed when it comes back. The ceiling stays low
 		// so a returning peer is picked up within seconds, and the warn below fires at least that
 		// often, so a dead peer is loudly broken rather than silently parked.
-		let base_delay = tokio::time::Duration::from_secs(1);
-		let max_delay = tokio::time::Duration::from_secs(10);
-		let mut delay = base_delay;
-
-		// Sessions shorter than this are treated as churn: we keep backing off
-		// instead of resetting, otherwise a peer that rejects us instantly would
-		// turn into a tight reconnect loop.
-		let stable_threshold = tokio::time::Duration::from_secs(10);
+		let mut delay = BASE_RETRY_DELAY;
 
 		loop {
 			let attempt = self.run_remote_once(&url, cost).await;
 
-			// A session that came up and lasted is a healthy peer: clear the escalation so a one-off
-			// drop redials promptly. Keyed on the session's own lifetime, not on how long the call
-			// took, because a peer that blackholes until the connect timeout would otherwise look
-			// stable and reset the backoff on every attempt, so the escalation would never happen.
-			let stable = attempt.connected.is_some_and(|at| at.elapsed() >= stable_threshold);
+			let stable = attempt.is_stable();
 			if stable {
-				delay = base_delay;
+				delay = BASE_RETRY_DELAY;
 			}
 
 			if let Err(err) = attempt.result {
@@ -1078,7 +1074,7 @@ impl Cluster {
 
 			// Jittered so a restarting cluster doesn't have every peer redial on the same tick.
 			let wait = delay.mul_f64(0.5 + rand::rng().random::<f64>() / 2.0);
-			delay = (delay * 2).min(max_delay);
+			delay = next_retry_delay(delay);
 			tokio::time::sleep(wait).await;
 		}
 	}
@@ -1149,6 +1145,11 @@ struct Attempt {
 }
 
 impl Attempt {
+	// Only connected time counts. A slow dial or immediate rejection must keep backing off.
+	fn is_stable(&self) -> bool {
+		self.connected.is_some_and(|at| at.elapsed() >= Duration::from_secs(10))
+	}
+
 	/// An attempt that never established a session.
 	fn failed(err: anyhow::Error) -> Self {
 		Self {
@@ -1290,6 +1291,91 @@ where
 mod tests {
 	use super::*;
 	use crate::Config;
+
+	#[test]
+	fn short_peer_failures_double_delay_until_maximum() {
+		let mut delay = BASE_RETRY_DELAY;
+		for seconds in [1, 2, 4, 8, 10, 10] {
+			assert_eq!(delay, Duration::from_secs(seconds));
+			delay = next_retry_delay(delay);
+		}
+	}
+
+	#[tokio::test(start_paused = true)]
+	async fn only_connected_time_counts_toward_peer_stability() {
+		let mut attempt = Attempt::failed(anyhow::anyhow!("peer closed"));
+		tokio::time::advance(Duration::from_secs(11)).await;
+		assert!(!attempt.is_stable());
+
+		attempt.connected = Some(tokio::time::Instant::now());
+		tokio::time::advance(Duration::from_secs(9)).await;
+		assert!(!attempt.is_stable());
+		tokio::time::advance(Duration::from_secs(1)).await;
+		assert!(attempt.is_stable());
+	}
+
+	#[cfg(feature = "quinn")]
+	#[tokio::test]
+	async fn stable_peer_error_resets_delay_after_short_failures() {
+		use moq_native::{ClientConfig, Request, Server, ServerConfig};
+		use tokio::task::JoinSet;
+		use tokio::time::{Instant, sleep, timeout};
+
+		async fn accept(server: &mut Server, wait: Duration) -> Request {
+			timeout(wait, server.accept())
+				.await
+				.expect("peer did not redial in time")
+				.expect("test listener closed")
+		}
+
+		let version = "moq-lite-05".parse().expect("known MoQ version");
+		let mut server_config = ServerConfig::default();
+		server_config.version = vec![version];
+		server_config.bind = Some("127.0.0.1:0".into());
+		server_config.tls.generate = vec!["localhost".into()];
+		let mut server = server_config.init().expect("bind QUIC listener");
+		let remote = server.local_addr().expect("QUIC port").to_string();
+		let target = DialTarget::parse(&remote).expect("valid peer target");
+		let mut client_config = ClientConfig::default();
+		client_config.version = vec![version];
+		client_config.bind = "127.0.0.1:0".parse().expect("valid bind address");
+		client_config.tls.disable_verify = Some(true);
+		let client = client_config.init().expect("initialize peer client");
+		let cluster = Cluster::new(ClusterConfig::default())
+			.expect("initialize cluster")
+			.with_client(client);
+
+		let mut tasks = JoinSet::new();
+		let dialer = cluster.clone();
+		tasks.spawn(async move { dialer.run_remote(&target, String::new()).await });
+		let mut request = accept(&mut server, Duration::from_secs(5)).await;
+
+		// Three short sessions raise the next retry delay to 4–8 seconds.
+		// A stable session resets the delay to at most one second, so three
+		// seconds leaves time for scheduling and the QUIC handshake.
+		for (session_secs, min_wait_ms, deadline_secs) in [(0, 500, 6), (0, 1000, 6), (0, 2000, 6), (10, 500, 3)] {
+			let session = timeout(Duration::from_secs(5), request.ok())
+				.await
+				.expect("session acceptance timed out")
+				.expect("session acceptance failed");
+			timeout(Duration::from_secs(5), async {
+				while cluster.nodes.snapshot().nodes.is_empty() {
+					sleep(Duration::from_millis(10)).await;
+				}
+			})
+			.await
+			.expect("dialer did not record the live session");
+			sleep(Duration::from_secs(session_secs)).await;
+			let closed_at = Instant::now();
+			session.abort(moq_net::Error::App(503));
+			request = accept(&mut server, Duration::from_secs(deadline_secs)).await;
+			let waited = closed_at.elapsed();
+			assert!(
+				waited >= Duration::from_millis(min_wait_ms),
+				"peer retried after {waited:?}, under the {min_wait_ms} ms minimum"
+			);
+		}
+	}
 
 	/// The publish task holds only a `Weak` to its producer, so it stops when the
 	/// last `moq_stats::Producer` clone drops. Attaching one must therefore hand

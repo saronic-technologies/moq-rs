@@ -1,11 +1,11 @@
-[2m2026-12-15T08:30:53.550266Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m3897934276810159
-[2m2026-12-15T08:30:53.553213Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
-[2m2026-12-15T08:30:53.553228Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
-[2m2026-12-15T08:30:53.553428Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
-[2m2026-12-15T08:30:53.553504Z[0m [32m INFO[0m [2mmoq_net::reconnect[0m[2m:[0m connecting [3mpeer[0m[2m=[0mhttps://relay.moqt.research.skyway.io
-[2m2026-12-15T08:30:53.553700Z[0m [32m INFO[0m [2mmoq[0m[2m:[0m publisher identity [3midentity[0m[2m=[0mec2aefa792aee7c7e7138f9992f213ba
-[2m2026-12-15T08:30:53.917577Z[0m [32m INFO[0m [2mmoq_tokio::client[0m[2m:[0m connected [3mversion[0m[2m=[0mmoq-transport-18 [3mtransport[0m[2m=[0mwebtransport
-[2m2026-12-15T08:30:53.917615Z[0m [32m INFO[0m [2mmoq_tokio::connection[0m[2m:[0m connected [3mpeer[0m[2m=[0mhttps://relay.moqt.research.skyway.io [3mtransport[0m[2m=[0mwebtransport
-[2m2026-12-15T08:30:54.141093Z[0m [33m WARN[0m [2mmoq_net::ietf::subscriber[0m[2m:[0m subscribe_namespace error [3merr[0m[2m=[0munauthorized [3mreason[0m[2m=[0mnamespace does not belong to the token's appId
-[2m2026-12-15T08:30:54.141151Z[0m [33m WARN[0m [2mmoq_net::ietf::subscriber::namespaces[0m[2m:[0m subscribe_namespace failed, continuing without [3merr[0m[2m=[0munauthorized [3mprefix[0m[2m=[0msmoke-js-web-4385-8349.hang
-[2m2026-12-15T08:31:23.548746Z[0m [33m WARN[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mprotocol violation
+[2m2026-12-16T08:28:25.653650Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m7044614201217065
+[2m2026-12-16T08:28:25.657779Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
+[2m2026-12-16T08:28:25.657804Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
+[2m2026-12-16T08:28:25.658247Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
+[2m2026-12-16T08:28:25.658348Z[0m [32m INFO[0m [2mmoq[0m[2m:[0m publisher identity [3midentity[0m[2m=[0m28e8e4296f9651531b606acbd3762f74
+[2m2026-12-16T08:28:25.658346Z[0m [32m INFO[0m [2mmoq_net::reconnect[0m[2m:[0m connecting [3mpeer[0m[2m=[0mhttps://relay.moqt.research.skyway.io
+[2m2026-12-16T08:28:26.170460Z[0m [32m INFO[0m [2mmoq_tokio::client[0m[2m:[0m connected [3mversion[0m[2m=[0mmoq-transport-18 [3mtransport[0m[2m=[0mwebtransport
+[2m2026-12-16T08:28:26.170502Z[0m [32m INFO[0m [2mmoq_tokio::connection[0m[2m:[0m connected [3mpeer[0m[2m=[0mhttps://relay.moqt.research.skyway.io [3mtransport[0m[2m=[0mwebtransport
+[2m2026-12-16T08:28:26.480225Z[0m [33m WARN[0m [2mmoq_net::ietf::subscriber[0m[2m:[0m subscribe_namespace error [3merr[0m[2m=[0munauthorized [3mreason[0m[2m=[0mnamespace does not belong to the token's appId
+[2m2026-12-16T08:28:26.480288Z[0m [33m WARN[0m [2mmoq_net::ietf::subscriber::namespaces[0m[2m:[0m subscribe_namespace failed, continuing without [3merr[0m[2m=[0munauthorized [3mprefix[0m[2m=[0msmoke-js-web-4299-25616.hang
+[2m2026-12-16T08:28:55.651820Z[0m [33m WARN[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mprotocol violation

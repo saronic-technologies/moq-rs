@@ -1513,6 +1513,14 @@ struct FrontState {
 	closed: bool,
 }
 
+impl Drop for FrontState {
+	fn drop(&mut self) {
+		stats::diagnostics::CURRENT
+			.routed_metadata
+			.fetch_sub(self.track_info.len() as u64, Ordering::Relaxed);
+	}
+}
+
 impl FrontState {
 	/// Admit only copies with the broadcast's established track properties.
 	fn accept_track_info(&mut self, name: &Arc<str>, info: track::Info) -> Result<(), Error> {
@@ -1535,6 +1543,9 @@ impl FrontState {
 			}
 		} else {
 			self.track_info.insert(name.clone(), info);
+			stats::diagnostics::CURRENT
+				.routed_metadata
+				.fetch_add(1, Ordering::Relaxed);
 		}
 		Ok(())
 	}
@@ -2330,6 +2341,7 @@ async fn serve_track(
 
 		// A reader can leave before a source ever serves the track.
 		let used = resume.is_used();
+		let _route = stats::diagnostics::CURRENT.route(used, ended);
 		deadline.set(match (used, deadline.deadline()) {
 			(false, None) => web_async::time::Instant::now().checked_add(TRACK_IDLE_LINGER),
 			(false, at) => at,

@@ -18,6 +18,7 @@ mod connection;
 mod http_client;
 mod internal;
 mod listener;
+mod metrics;
 mod nodes;
 mod relay;
 mod stats;

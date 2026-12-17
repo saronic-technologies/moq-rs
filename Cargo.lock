@@ -4955,6 +4955,7 @@ dependencies = [
  "moq-stats",
  "moq-token",
  "qmux",
+ "quinn",
  "rand 0.10.2",
  "rcgen",
  "reqwest",
@@ -4967,6 +4968,7 @@ dependencies = [
  "sysinfo",
  "tempfile",
  "thiserror 2.0.20",
+ "tikv-jemalloc-ctl",
  "tokio",
  "tokio-rustls",
  "toml 1.1.6+spec-1.1.0",
@@ -7406,7 +7408,7 @@ dependencies = [
 [[package]]
 name = "quinn"
 version = "0.11.12"
-source = "git+https://github.com/saronic-technologies/quinn?rev=4a665b34b9a05d98cc81d422c8b0619323df772c#4a665b34b9a05d98cc81d422c8b0619323df772c"
+source = "git+https://github.com/saronic-technologies/quinn?rev=b5009e9e79aed2ab9ba581c4b0d0b4201c5a9d0f#b5009e9e79aed2ab9ba581c4b0d0b4201c5a9d0f"
 dependencies = [
  "bytes",
  "cfg_aliases",
@@ -7425,7 +7427,7 @@ dependencies = [
 [[package]]
 name = "quinn-proto"
 version = "0.11.18"
-source = "git+https://github.com/saronic-technologies/quinn?rev=4a665b34b9a05d98cc81d422c8b0619323df772c#4a665b34b9a05d98cc81d422c8b0619323df772c"
+source = "git+https://github.com/saronic-technologies/quinn?rev=b5009e9e79aed2ab9ba581c4b0d0b4201c5a9d0f#b5009e9e79aed2ab9ba581c4b0d0b4201c5a9d0f"
 dependencies = [
  "aws-lc-rs",
  "bytes",
@@ -7450,7 +7452,7 @@ dependencies = [
 [[package]]
 name = "quinn-udp"
 version = "0.5.15"
-source = "git+https://github.com/saronic-technologies/quinn?rev=4a665b34b9a05d98cc81d422c8b0619323df772c#4a665b34b9a05d98cc81d422c8b0619323df772c"
+source = "git+https://github.com/saronic-technologies/quinn?rev=b5009e9e79aed2ab9ba581c4b0d0b4201c5a9d0f#b5009e9e79aed2ab9ba581c4b0d0b4201c5a9d0f"
 dependencies = [
  "cfg_aliases",
  "libc",

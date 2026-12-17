@@ -855,7 +855,7 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 			// already open must keep making progress so the peer can grant more.
 			let stream = {
 				let open = self.session.open_uni().map_err(Error::from_transport);
-				let mut open = std::pin::pin!(group.until_aborted(open));
+				let mut open = std::pin::pin!(group.until_aborted(crate::stats::diagnostics::CURRENT.open(open)));
 				kio::wait(|waiter| {
 					let mut cx = std::task::Context::from_waker(waiter.waker());
 					while let Poll::Ready(Some(())) = tasks.poll_next_unpin(&mut cx) {}
@@ -985,13 +985,14 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 
 			match step? {
 				Step::Batch => {
+					let mut stream = stream.batch(&buf);
 					for i in 0..buf.filled().len() {
 						if slice.until.is_some_and(|until| index >= until) {
 							break 'serve;
 						}
 						let frame = buf.filled()[i].clone();
 						let delta = if std::mem::take(&mut first_written) { index } else { 0 };
-						Self::write_object_header(stream, delta, frame.timestamp, timescale, version).await?;
+						Self::write_object_header(&mut stream, delta, frame.timestamp, timescale, version).await?;
 						stream.encode(&(frame.payload.len() as u64)).await?;
 						if frame.payload.is_empty() {
 							// Have to write the object status too.
@@ -1180,13 +1181,14 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 
 			match step? {
 				Step::Batch => {
+					let mut stream = stream.batch(&buf);
 					for i in 0..buf.filled().len() {
 						if until.is_some_and(|until| index >= until) {
 							break 'serve;
 						}
 						let frame = buf.filled()[i].clone();
 						Self::write_fetch_object(
-							stream,
+							&mut stream,
 							sequence,
 							index,
 							std::mem::take(&mut first),

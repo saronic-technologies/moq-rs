@@ -80,6 +80,7 @@ pub struct Pool {
 struct Inner {
 	// Total bytes currently charged, including per-entry overhead.
 	used: AtomicU64,
+	evictions: AtomicU64,
 	// u64::MAX means unbounded.
 	capacity: AtomicU64,
 	// Reference point for the coarse tick clock.
@@ -95,6 +96,7 @@ impl Default for Inner {
 	fn default() -> Self {
 		Self {
 			used: AtomicU64::new(0),
+			evictions: AtomicU64::new(0),
 			capacity: AtomicU64::new(u64::MAX),
 			epoch: web_async::time::Instant::now(),
 			access_sum: AtomicU64::new(0),
@@ -132,6 +134,15 @@ impl Pool {
 	/// Bytes currently cached across every registered group.
 	pub fn used(&self) -> u64 {
 		self.inner.used.load(Ordering::Relaxed)
+	}
+
+	/// Groups removed for age or budget pressure since this pool was created.
+	pub fn evictions(&self) -> u64 {
+		self.inner.evictions.load(Ordering::Relaxed)
+	}
+
+	pub(crate) fn evicted(&self) {
+		self.inner.evictions.fetch_add(1, Ordering::Relaxed);
 	}
 
 	/// Change the capacity. `None` makes the pool unbounded.

@@ -1,9 +1,8 @@
 [page] No available adapters.
 [page] [video] rendering with Canvas2D: no adapter
-[page] https://aiomoqt-relay.marzresearch.net:4443 WebTransport not open after 500ms; dialing a second
 [page] negotiated protocol: moqt-22
 [page] https://aiomoqt-relay.marzresearch.net:4443 connected via WebTransport
 [page] https://aiomoqt-relay.marzresearch.net:4443 negotiated ALPN: moqt-22
-[page] peer SETUP options: vars=[0x6=16, 0xa11c1c=18395607964104575632] bytes=[0x7:33B]
+[page] peer SETUP options: vars=[0x6=16, 0xa11c1c=12322800704627709297] bytes=[0x7:17B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4299-27679.hang (vite)
+decoded 0 frames from smoke-rust-4489-9697.hang (vite)

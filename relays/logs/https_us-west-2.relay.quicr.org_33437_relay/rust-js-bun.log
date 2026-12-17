@@ -1,4 +1,3 @@
-https://us-west-2.relay.quicr.org:33437 WebTransport not open after 500ms; dialing a second
 https://us-west-2.relay.quicr.org:33437 connected via WebTransport
 https://us-west-2.relay.quicr.org:33437 negotiated ALPN: moqt-18
 peer SETUP options: vars=[] bytes=[0xf1:22B]

@@ -2,14 +2,14 @@
 [page] [video] rendering with Canvas2D: no adapter
 [page] https://draft-14.cloudflare.mediaoverquic.com:443 connected via WebTransport
 [page] https://draft-14.cloudflare.mediaoverquic.com:443 negotiated ALPN: (none)
-[page] connection failed, not retrying: Wr: unexpected end of stream
-    at #l (http://localhost:37995/assets/index-B6CAeRlP.js:3:30349)
-    at async Ur.decode (http://localhost:37995/assets/index-B6CAeRlP.js:3:30985)
-    at async e0 (http://localhost:37995/assets/index-B6CAeRlP.js:3:334907)
-    at async e.decode (http://localhost:37995/assets/index-B6CAeRlP.js:3:335652)
-    at async x6 (http://localhost:37995/assets/index-B6CAeRlP.js:3:520850)
-    at async b6 (http://localhost:37995/assets/index-B6CAeRlP.js:3:519760)
-    at async v6 (http://localhost:37995/assets/index-B6CAeRlP.js:3:518611)
-    at async h6 (http://localhost:37995/assets/index-B6CAeRlP.js:3:516586)
-    at async http://localhost:37995/assets/index-B6CAeRlP.js:3:617872
-decoded 0 frames from smoke-js-web-4299-3105.hang (vite)
+[page] connection failed, not retrying: cs: unexpected end of stream
+    at #l (http://localhost:41757/assets/index-CWqGoFRi.js:3:30201)
+    at async ss.decode (http://localhost:41757/assets/index-CWqGoFRi.js:3:30837)
+    at async SE (http://localhost:41757/assets/index-CWqGoFRi.js:3:333787)
+    at async e.decode (http://localhost:41757/assets/index-CWqGoFRi.js:3:334532)
+    at async cz (http://localhost:41757/assets/index-CWqGoFRi.js:3:520002)
+    at async sz (http://localhost:41757/assets/index-CWqGoFRi.js:3:518912)
+    at async az (http://localhost:41757/assets/index-CWqGoFRi.js:3:517763)
+    at async nz (http://localhost:41757/assets/index-CWqGoFRi.js:3:515631)
+    at async http://localhost:41757/assets/index-CWqGoFRi.js:3:617089
+decoded 0 frames from smoke-js-web-4489-24789.hang (vite)

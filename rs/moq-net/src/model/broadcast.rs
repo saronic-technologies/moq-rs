@@ -260,8 +260,7 @@ struct BroadcastState {
 /// single session, plus the queue of tracks awaiting a serving route.
 #[derive(Default)]
 struct SplicedState {
-	// Logical tracks by name, owned strongly: they live as long as the broadcast
-	// (the origin's front), not as long as any consumer.
+	// Logical tracks stay available until the last reader's linger expires.
 	tracks: HashMap<Arc<str>, super::resume::Producer>,
 
 	// Names awaiting assignment to a route, in request order.
@@ -579,6 +578,22 @@ impl Producer {
 		let name = spliced.pending.pop_front().expect("predicate guaranteed a request");
 		let producer = spliced.tracks.get(&name).expect("pending name without a track").clone();
 		Poll::Ready((name, producer))
+	}
+
+	/// Check for a returning reader under the same lock as track lookup. A task for
+	/// an aborted track must also leave its replacement under the same name alone.
+	pub(crate) fn forget_spliced(&self, name: &str, producer: &super::resume::Producer) -> bool {
+		let mut state = self.state.lock();
+		if let Some(spliced) = state.spliced.as_mut()
+			&& let Some(current) = spliced.tracks.get(name)
+			&& current.is_clone(producer)
+		{
+			if current.is_used() {
+				return false;
+			}
+			spliced.tracks.remove(name);
+		}
+		true
 	}
 
 	/// Abort every spliced track, releasing their subscribers with `err`. Called
@@ -1055,9 +1070,9 @@ impl Consumer {
 			// the time, not a property of the name: a publisher that had not yet
 			// created the track may have it now. Drop it so this request reaches a
 			// source again, exactly as the plain lookup below reclaims a closed
-			// entry. A *finished* one stays, since its cache is still readable.
+			// entry. A finished track stays readable until its idle linger expires.
 			//
-			// So a name, once finished, never comes back here: a publisher that
+			// Never splice a new source onto a finished track: a publisher that
 			// finishes a track and publishes it again is serving new content, not
 			// resuming this one, and a subscriber has to re-read the catalog and
 			// re-initialize rather than be spliced onto it. Resuming the same
@@ -1307,6 +1322,10 @@ impl Demand {
 #[cfg(test)]
 #[allow(missing_docs)] // test-only assertion helpers
 impl Consumer {
+	pub(super) fn spliced_count(&self) -> usize {
+		self.state.read().spliced.as_ref().unwrap().tracks.len()
+	}
+
 	pub fn assert_not_closed(&self) {
 		assert!(self.closed().now_or_never().is_none(), "should not be closed");
 	}
@@ -1412,6 +1431,24 @@ mod test {
 		producer.finish();
 		assert!(matches!(demand.used().await, Err(Error::Dropped)));
 		assert!(matches!(demand.unused().await, Err(Error::Dropped)));
+	}
+
+	#[tokio::test]
+	async fn cleanup_preserves_returning_readers_and_replacements() {
+		let producer = Producer::new_spliced(Info::new());
+		let consumer = producer.consume();
+		drop(consumer.track("video").unwrap());
+		let Poll::Ready((name, mut old)) = producer.poll_spliced_assigned(&kio::Waiter::noop()) else {
+			panic!("expected a pending track");
+		};
+
+		let reader = consumer.track(&name).unwrap();
+		assert!(!producer.forget_spliced(&name, &old));
+		old.abort(Error::NotFound).unwrap();
+		drop(reader);
+		drop(consumer.track(&name).unwrap());
+		assert!(producer.forget_spliced(&name, &old));
+		assert_eq!(consumer.spliced_count(), 1);
 	}
 
 	/// Demand on a spliced (route-fed) broadcast follows the logical tracks'

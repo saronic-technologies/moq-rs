@@ -764,6 +764,26 @@ impl OriginNode {
 		}
 	}
 
+	fn is_selected_source(&self, rest: &Path, source: &broadcast::Consumer) -> bool {
+		if let Some((dir, rest)) = rest.next_part() {
+			return self
+				.nested
+				.get(dir)
+				.is_some_and(|node| node.lock().is_selected_source(&rest, source));
+		}
+		let Some(entry) = self.broadcast.as_ref() else {
+			return false;
+		};
+		// Consumers see a shared broadcast even when the active source changes.
+		let state = entry.state.read();
+		entry.announced
+			&& !state.closed
+			&& state
+				.routes
+				.iter()
+				.any(|route| Some(route.id) == state.active && route.source.is_clone(source))
+	}
+
 	fn resolve_broadcast(&self, rest: impl AsPath, exclude: Option<Origin>) -> Resolved {
 		let rest = rest.as_path();
 
@@ -1067,6 +1087,8 @@ pub struct OriginAnnounce {
 	pub broadcast: Option<broadcast::Consumer>,
 }
 
+type BroadcastObserver = Arc<dyn Fn(&PathOwned, broadcast::Consumer) + Send + Sync>;
+
 /// Announces broadcasts to consumers over the network.
 #[derive(Clone)]
 pub struct Producer {
@@ -1107,6 +1129,7 @@ pub struct Producer {
 	// to it (writes counted on the subscriber/ingress side). Empty (no-op) unless a
 	// session tagged this handle via [`Self::with_stats`].
 	stats: stats::Session,
+	observer: Option<BroadcastObserver>,
 }
 
 impl std::ops::Deref for Producer {
@@ -1132,6 +1155,7 @@ impl Producer {
 			latency_default: info.latency_default,
 			linger: info.linger,
 			stats: stats::Session::default(),
+			observer: None,
 		}
 	}
 
@@ -1189,7 +1213,32 @@ impl Producer {
 			latency_default: track::DEFAULT_LATENCY_MAX,
 			linger: Duration::ZERO,
 			stats: stats::Session::default(),
+			observer: None,
 		}
+	}
+
+	/// Observe each source created through this producer or its derived handles.
+	/// Paths stay relative to the root where the observer was installed.
+	pub fn observe_broadcasts(
+		mut self,
+		observer: impl Fn(PathOwned, broadcast::Consumer) + Send + Sync + 'static,
+	) -> Self {
+		let root = self.root.clone();
+		self.observer = Some(Arc::new(move |full, source| {
+			let relative = full
+				.strip_prefix(&root)
+				.expect("derived producer is under the observing root");
+			observer(relative.to_owned(), source);
+		}));
+		self
+	}
+
+	/// Whether this source is the active route for the given announced broadcast.
+	pub fn is_selected_broadcast(&self, path: impl AsPath, source: &broadcast::Consumer) -> bool {
+		let Some(full) = self.nodes.get(path) else {
+			return false;
+		};
+		self.nodes.tree.lock().is_selected_source(&full, source)
 	}
 
 	/// Create a broadcast at `path`, fed through the returned producer.
@@ -1273,6 +1322,9 @@ impl Producer {
 			.produce()
 			.with_stats(ingress.clone());
 		source.set_route(route).expect("fresh producer");
+		if let Some(observer) = &self.observer {
+			observer(&full, source.consume());
+		}
 
 		// Claimed here, synchronously, rather than inside the spawned task: the node
 		// is prunable until the source attaches.
@@ -1306,6 +1358,7 @@ impl Producer {
 			latency_default: self.latency_default,
 			linger: self.linger,
 			stats: self.stats.clone(),
+			observer: self.observer.clone(),
 		})
 	}
 
@@ -1363,6 +1416,7 @@ impl Producer {
 			latency_default: self.latency_default,
 			linger: self.linger,
 			stats: self.stats.clone(),
+			observer: self.observer.clone(),
 		})
 	}
 
@@ -1393,8 +1447,8 @@ impl Producer {
 ///
 /// Within the window a returning viewer, or the next of a run of back-to-back
 /// fetches, reuses the source's copy: no new track request, and no second round
-/// trip for its `TRACK_INFO`. After it, the copy is released so an idle track
-/// costs nothing upstream.
+/// trip for its `TRACK_INFO`. After it, the front forgets the logical track
+/// and its cache, even if the source finished.
 ///
 /// Sized above the fetch cadence of a segmented consumer: HLS polls every
 /// `TARGETDURATION` seconds, commonly 6 or 10, so a shorter window would drop the
@@ -2155,9 +2209,7 @@ async fn run_front(
 
 		match step {
 			Step::Serve(name, resume) => {
-				// Serve tasks self-terminate when the track completes or the
-				// front closes.
-				web_async::spawn(serve_track(state.clone(), name, resume));
+				web_async::spawn(serve_track(state.clone(), broadcast.clone(), name, resume));
 			}
 			Step::Changed => {}
 			Step::Expired => {
@@ -2205,7 +2257,12 @@ async fn run_front(
 /// failover and re-splice from the next source at the first missing group; a
 /// source that fails while *closing* is a corpse to fail over past (its watcher
 /// is about to detach it), not a verdict on the track.
-async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resume: super::resume::Producer) {
+async fn serve_track(
+	state: kio::Producer<FrontState>,
+	broadcast: broadcast::Producer,
+	name: Arc<str>,
+	mut resume: super::resume::Producer,
+) {
 	enum Step {
 		Closed,
 		Splice(u64, broadcast::Consumer),
@@ -2216,7 +2273,7 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 		/// decides between aborting (all refused) and parking (corpses detaching,
 		/// or an empty table awaiting a reconnect).
 		NoRoute,
-		/// The linger expired with the track still unread: release the segment.
+		/// The track has been unread for the linger.
 		Idle,
 		/// A reader arrived or the last one left: recompute the demand gate.
 		Demand,
@@ -2241,8 +2298,8 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 	// treating a corpse's error as a refusal (ids are never reused, so this
 	// cannot wedge).
 	let mut dead: HashSet<u64> = HashSet::new();
-	// When the spliced segment stopped being read, starting the release countdown.
-	let mut idle_since: Option<web_async::time::Instant> = None;
+	// Finished and aborted tracks only watch for their last reader to leave.
+	let mut ended = false;
 	let mut deadline = kio::time::Deadline::new();
 
 	loop {
@@ -2254,7 +2311,7 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 		// source that reattaches (under a fresh id) is asked anew; a table blocked
 		// only by corpses awaiting detach parks instead, since their replacement
 		// (a reconnect) deserves the seamless splice.
-		{
+		if !ended {
 			let s = state.read();
 			refused.retain(|id| s.routes.iter().any(|r| r.id == *id));
 			dead.retain(|id| s.routes.iter().any(|r| r.id == *id));
@@ -2266,30 +2323,22 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 				let err = refusal.take().unwrap_or(Error::NotFound);
 				tracing::debug!(name = %name, %err, "every source refused track; aborting");
 				let _ = resume.abort(err);
-				return;
+				ended = true;
+				serving = None;
 			}
 		}
 
-		// Demand gates both directions: an unread track never splices a source in,
-		// and a spliced one is released once the linger expires. Both sides use the
-		// same signal, so a release can't immediately re-splice and spin.
-		//
-		// The countdown keys off the segment, not our handle on the route that
-		// produced it: a route that leaves (or a copy that dies) drops the handle
-		// while the segment stays spliced, and that segment is exactly what the
-		// release exists to reclaim. Keying off the handle strands it until the front
-		// closes, which pins the departed source's cached groups for a linger that
-		// may never expire and leaves a dead segment's edge behind for the next
-		// takeover to splice above.
+		// A reader can leave before a source ever serves the track.
 		let used = resume.is_used();
-		idle_since = match (resume.is_spliced(), used) {
-			(true, false) => idle_since.or_else(|| Some(web_async::time::Instant::now())),
-			_ => None,
-		};
-		deadline.set(idle_since.and_then(|at| at.checked_add(TRACK_IDLE_LINGER)));
+		deadline.set(match (used, deadline.deadline()) {
+			(false, None) => web_async::time::Instant::now().checked_add(TRACK_IDLE_LINGER),
+			(false, at) => at,
+			(true, _) => None,
+		});
 
 		let step = {
 			let skip = |id: u64| refused.contains(&id) || dead.contains(&id);
+			let dispatch = used && !ended;
 			kio::wait(|waiter| {
 				// Watch the source table: the front closing, a better servable
 				// source than the one spliced in (skipping any we already know
@@ -2299,7 +2348,7 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 				match state.poll(waiter, |s| {
 					let gone = serving_id.is_some_and(|id| !s.routes.iter().any(|r| r.id == id));
 					if s.closed
-						|| (used && (gone || matches!(s.serve_route(skip), Some(next) if Some(next) != serving_id)))
+						|| (dispatch && (gone || matches!(s.serve_route(skip), Some(next) if Some(next) != serving_id)))
 					{
 						Poll::Ready(())
 					} else {
@@ -2359,7 +2408,8 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 			Step::Closed => return,
 			Step::Complete => {
 				let _ = resume.finish();
-				return;
+				ended = true;
+				serving = None;
 			}
 			Step::Failed(err) => {
 				// The spliced copy died mid-serve. With delivered progress since
@@ -2387,8 +2437,8 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 				}
 				serving = None;
 			}
-			// The outer loop recomputes `used` and the countdown on the next pass.
-			Step::Demand => {}
+			// A reader can arrive and leave again before the next poll.
+			Step::Demand => deadline.set(None),
 			// Forget which route we were serving from, or the `gone` edge that woke
 			// us keeps firing: the id stays absent from the table, the wait returns
 			// Ready at once, and the loop spins on a full core without ever parking.
@@ -2396,15 +2446,14 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 			// it delivered) until a replacement is proven servable.
 			Step::NoRoute => serving = None,
 			Step::Idle => {
-				// Nobody has read the track for the linger: drop the source's copy so
-				// its session can release the track (and the cached `track::Info` that
-				// came with it). The logical track stays alive and re-splices on the
-				// next reader, so a returning viewer or a follow-up fetch resumes.
-				if resume.release().is_err() {
-					// Finished or aborted meanwhile; the track is over either way.
+				if broadcast.forget_spliced(&name, &resume) {
+					if !ended && resume.is_spliced() {
+						let _ = resume.release();
+					}
 					return;
 				}
-				serving = None;
+				// A reader arrived before removal and may already have left.
+				deadline.set(None);
 			}
 			Step::Splice(id, source) => {
 				// Ask the source for its copy and wait for the info to resolve,
@@ -2420,6 +2469,9 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 							if let Poll::Ready(result) = query.poll(waiter) {
 								return Poll::Ready(Some(result));
 							}
+							if resume.poll_unused(waiter).is_ready() {
+								return Poll::Ready(None);
+							}
 							match state.poll(waiter, |s| {
 								if s.closed || s.serve_route(skip) != Some(id) {
 									Poll::Ready(())
@@ -2433,7 +2485,7 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 						})
 						.await;
 						match info {
-							// The table changed under us; re-pick from the top.
+							// A route or demand changed while waiting.
 							None => continue,
 							// A copy that is already aborted can't be spliced;
 							// its error is the source's answer for the track.
@@ -2458,7 +2510,9 @@ async fn serve_track(state: kio::Producer<FrontState>, name: Arc<str>, mut resum
 							// bug; abort rather than strand subscribers on a
 							// track no task serves (a no-op after a clean end).
 							let _ = resume.abort(err);
-							return;
+							ended = true;
+							serving = None;
+							continue;
 						}
 						// `dead` must survive the takeover. A dead source can never
 						// serve again (ids are never reused; `is_closing` is
@@ -4150,6 +4204,64 @@ mod tests {
 		consumer3.assert_next_none("test2");
 	}
 
+	#[tokio::test]
+	async fn observer_distinguishes_derived_roots() {
+		let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+		let observed = Origin::random()
+			.produce()
+			.with_root("media")
+			.unwrap()
+			.observe_broadcasts(move |path, source| tx.send((path, source)).unwrap());
+		let mut sources = Vec::new();
+		for room in ["a", "b"] {
+			let child = observed.with_root(room).unwrap();
+			sources.push(child.create_broadcast("main", announce()).unwrap());
+		}
+		settle().await;
+		for expected in ["a/main", "b/main"] {
+			let (path, source) = rx.try_recv().unwrap();
+			assert_eq!(path.as_str(), expected);
+			assert!(observed.is_selected_broadcast(&path, &source));
+		}
+		for mut source in sources {
+			source.finish();
+		}
+	}
+
+	#[tokio::test]
+	async fn selected_broadcast_tracks_the_source_across_failover() {
+		tokio::time::pause();
+
+		let origin = Origin::random().produce();
+		let bare = origin.node_count();
+		let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+		let observed = origin
+			.clone()
+			.observe_broadcasts(move |path, source| tx.send((path, source)).unwrap());
+		let child = observed
+			.scope(&[Path::new("video")])
+			.unwrap()
+			.with_root("video")
+			.unwrap();
+		let mut first = child.create_broadcast("main", announce()).unwrap();
+		let (path, source) = rx.try_recv().unwrap();
+		settle().await;
+		let mut second = origin.create_broadcast("video/main", announce().with_cost(1)).unwrap();
+		settle().await;
+		assert!(observed.is_selected_broadcast(&path, &source));
+		assert!(!observed.is_selected_broadcast(&path, &second.consume()));
+
+		first.finish();
+		settle().await;
+		assert!(!observed.is_selected_broadcast(&path, &source));
+		assert!(observed.is_selected_broadcast(&path, &second.consume()));
+
+		second.finish();
+		settle().await;
+		assert!(!observed.is_selected_broadcast(&path, &source));
+		assert_eq!(origin.node_count(), bare);
+	}
+
 	/// Multiple sources created at one path feed a single origin-owned broadcast:
 	/// one announce, no churn as sources come and go, and an unannounce only when
 	/// the last source leaves.
@@ -4593,6 +4705,64 @@ mod tests {
 		// A late subscriber sees the same clean end, not an abort.
 		let mut late = broadcast.track("video").unwrap().subscribe(None).await.unwrap();
 		late.assert_closed();
+	}
+
+	#[tokio::test(start_paused = true)]
+	async fn finished_tracks_expire_only_after_the_last_reader_leaves() {
+		let origin = Origin::random().produce();
+		let source = origin.create_broadcast("test", announce()).unwrap();
+		let mut dynamic = source.dynamic();
+		settle().await;
+		let broadcast = origin.consume().request_broadcast("test").await.unwrap();
+
+		for i in 0..16 {
+			let name = format!("track-{i}");
+			let subscribing = broadcast.track(&name).unwrap().subscribe(None);
+			let mut producer = accept_track(&mut dynamic, &name).await;
+			let mut sub = subscribing.await.unwrap();
+			producer.finish().unwrap();
+			settle().await;
+			sub.assert_closed();
+		}
+
+		// A returning reader reuses the finished track and postpones expiry.
+		let reader = broadcast.track("track-0").unwrap();
+		let mut sub = reader.subscribe(None).await.unwrap();
+		sub.assert_closed();
+		dynamic.assert_no_request();
+		tokio::time::sleep(TRACK_IDLE_LINGER * 2).await;
+		settle().await;
+		assert_eq!(broadcast.spliced_count(), 1);
+
+		drop(sub);
+		drop(reader);
+		settle().await;
+		tokio::time::sleep(TRACK_IDLE_LINGER * 2).await;
+		settle().await;
+		assert_eq!(broadcast.spliced_count(), 0);
+		let _reader = broadcast.track("track-0").unwrap();
+		accept_track(&mut dynamic, "track-0").await;
+	}
+
+	#[tokio::test(start_paused = true)]
+	async fn unused_tracks_expire_even_if_the_source_never_served_them() {
+		let origin = Origin::random().produce();
+		let source = origin.create_broadcast("test", announce()).unwrap();
+		let mut dynamic = source.dynamic();
+		settle().await;
+		let broadcast = origin.consume().request_broadcast("test").await.unwrap();
+
+		drop(broadcast.track("unused").unwrap());
+		let rejected = broadcast.track("rejected").unwrap().subscribe(None);
+		dynamic.requested_track().await.unwrap().reject(Error::NotFound);
+		assert!(matches!(rejected.await, Err(Error::NotFound)));
+		let pending = broadcast.track("pending").unwrap();
+		let _request = dynamic.requested_track().await.unwrap();
+		drop(pending);
+		settle().await;
+		tokio::time::sleep(TRACK_IDLE_LINGER * 2).await;
+		settle().await;
+		assert_eq!(broadcast.spliced_count(), 0);
 	}
 
 	/// A source rejecting a track ends the logical track immediately, with the
@@ -5537,6 +5707,8 @@ mod tests {
 			"the local publisher must keep the path"
 		);
 		assert!(consumer.get_broadcast("test").unwrap().route().hops.is_empty());
+		assert!(origin.is_selected_broadcast("test", &local.consume()));
+		assert!(!origin.is_selected_broadcast("test", &remote.consume()));
 
 		// The parked remote leaving changes nothing.
 		remote.finish();

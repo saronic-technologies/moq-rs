@@ -36,6 +36,7 @@ pub struct Log {
 	stops: Arc<Mutex<Vec<u32>>>,
 	closes: Arc<Mutex<Vec<(u32, String)>>>,
 	bi_opens: Arc<AtomicUsize>,
+	uni_opens: Arc<AtomicUsize>,
 	priorities: Arc<Mutex<Vec<u8>>>,
 }
 
@@ -307,6 +308,7 @@ pub struct SinkSession {
 	accept_gate: Option<kio::Consumer<bool>>,
 	/// Set by [`Self::gated_uni`]. `None` writes immediately.
 	uni_gate: Option<kio::Consumer<bool>>,
+	uni_credit: Option<kio::Consumer<bool>>,
 	/// The ALPN to report, for a test that needs a specific negotiated version rather
 	/// than the SETUP-negotiated fallback an absent one selects.
 	protocol: Option<&'static str>,
@@ -323,6 +325,7 @@ impl SinkSession {
 			bi_gate: None,
 			accept_gate: None,
 			uni_gate: None,
+			uni_credit: None,
 			protocol: None,
 			stats: Arc::new(Mutex::new(SinkStats::default())),
 		}
@@ -356,6 +359,7 @@ impl SinkSession {
 			bi_gate: Some(gate),
 			accept_gate: None,
 			uni_gate: None,
+			uni_credit: None,
 			protocol: None,
 			stats: Arc::new(Mutex::new(SinkStats::default())),
 		}
@@ -372,6 +376,7 @@ impl SinkSession {
 			bi_gate: None,
 			accept_gate: Some(gate),
 			uni_gate: None,
+			uni_credit: None,
 			protocol: None,
 			stats: Arc::new(Mutex::new(SinkStats::default())),
 		}
@@ -388,8 +393,17 @@ impl SinkSession {
 			bi_gate: None,
 			accept_gate: None,
 			uni_gate: Some(gate),
+			uni_credit: None,
 			protocol: None,
 			stats: Arc::new(Mutex::new(SinkStats::default())),
+		}
+	}
+
+	pub fn uni_send(&self) -> SinkSend {
+		SinkSend {
+			log: self.log.clone(),
+			gate: self.uni_gate.clone(),
+			finished: false,
 		}
 	}
 }
@@ -431,11 +445,14 @@ impl web_transport_trait::Session for SinkSession {
 	}
 
 	async fn open_uni(&self) -> Result<Self::SendStream, Self::Error> {
-		Ok(SinkSend {
-			log: self.log.clone(),
-			gate: self.uni_gate.clone(),
-			finished: false,
-		})
+		self.log.uni_opens.fetch_add(1, Ordering::Relaxed);
+		if let Some(credit) = &self.uni_credit {
+			credit
+				.wait(|ready| if **ready { Poll::Ready(()) } else { Poll::Pending })
+				.await
+				.unwrap();
+		}
+		Ok(self.uni_send())
 	}
 
 	fn send_datagram(&self, _payload: bytes::Bytes) -> Result<(), Self::Error> {
@@ -465,6 +482,98 @@ impl web_transport_trait::Session for SinkSession {
 	fn stats(&self) -> impl web_transport_trait::Stats {
 		*self.stats.lock().unwrap()
 	}
+}
+
+/// Exhaust stream credit, then allow streams to open but block their writes.
+pub async fn check_stream_credit(serve: impl AsyncFn(SinkSession, crate::track::Subscriber) -> crate::Result<()>) {
+	check_abort_without_credit(&serve).await;
+	check_finished_without_credit(&serve).await;
+	let credit = kio::Producer::new(false);
+	let writes = kio::Producer::new(false);
+	let mut session = SinkSession::gated_uni(writes.consume());
+	session.uni_credit = Some(credit.consume());
+	let log = session.log.clone();
+	let mut track = crate::track::Producer::new(Arc::new(crate::broadcast::Info::default()), "video", None);
+	let mut serving = std::pin::pin!(serve(session, track.subscribe(None)));
+	assert!(futures::poll!(serving.as_mut()).is_pending());
+
+	let mut publish = |sequence| {
+		let mut group = track.create_group(crate::group::Info { sequence }).unwrap();
+		group.write_frame(crate::Timestamp::ZERO, b"frame".as_slice()).unwrap();
+		group.finish().unwrap();
+		group
+	};
+	let first = publish(0);
+	let second = publish(1);
+	publish(2);
+	assert!(futures::poll!(serving.as_mut()).is_pending());
+	let opens = || log.uni_opens.load(Ordering::Relaxed);
+	assert_eq!(opens(), 1, "only one group may wait for credit");
+
+	first.abort(crate::Error::Old).unwrap();
+	assert!(futures::poll!(serving.as_mut()).is_pending());
+	assert_eq!(opens(), 2, "advance past the evicted group");
+	assert!(log.resets().is_empty());
+
+	*credit.write().ok().expect("credit gate open") = true;
+	assert!(futures::poll!(serving.as_mut()).is_pending());
+	assert_eq!(opens(), 3, "active streams must run concurrently");
+	assert!(log.writes.lock().unwrap().is_empty());
+
+	second.abort(crate::Error::Old).unwrap();
+	assert!(futures::poll!(serving.as_mut()).is_pending());
+	assert_eq!(log.resets(), vec![crate::Error::Old.to_code()]);
+
+	*writes.write().ok().expect("write gate open") = true;
+	track.finish().unwrap();
+	assert!(matches!(futures::poll!(serving.as_mut()), Poll::Ready(Ok(()))));
+	assert!(log.writes.lock().unwrap().ends_with(b"frame"));
+	assert_eq!(log.resets().len(), 1);
+}
+
+async fn check_abort_without_credit(
+	serve: impl AsyncFnOnce(SinkSession, crate::track::Subscriber) -> crate::Result<()>,
+) {
+	let credit = kio::Producer::new(false);
+	let log = Log::default();
+	let mut session = SinkSession::new(log.clone());
+	session.uni_credit = Some(credit.consume());
+	let mut track = crate::track::Producer::new(Arc::new(crate::broadcast::Info::default()), "video", None);
+	let mut group = track.append_group().unwrap();
+	group.write_frame(crate::Timestamp::ZERO, b"frame".as_slice()).unwrap();
+	group.finish().unwrap();
+	let mut serving = std::pin::pin!(serve(session, track.subscribe(None)));
+	assert!(futures::poll!(serving.as_mut()).is_pending());
+	assert_eq!(log.uni_opens.load(Ordering::Relaxed), 1);
+	track.abort(crate::Error::Cancel).unwrap();
+	assert!(matches!(serving.await, Err(crate::Error::Cancel)));
+}
+
+async fn check_finished_without_credit(
+	serve: impl AsyncFnOnce(SinkSession, crate::track::Subscriber) -> crate::Result<()>,
+) {
+	let credit = kio::Producer::new(false);
+	let log = Log::default();
+	let mut session = SinkSession::new(log.clone());
+	session.uni_credit = Some(credit.consume());
+	let mut track = crate::track::Producer::new(Arc::new(crate::broadcast::Info::default()), "video", None);
+	let mut route = crate::model::resume::Producer::new();
+	route.switch(&track.consume(), None).unwrap();
+	let spliced = crate::track::Consumer::spliced("video".into(), route.consume());
+	let mut serving = std::pin::pin!(serve(session, spliced.subscribe(None).await.unwrap()));
+	assert!(futures::poll!(serving.as_mut()).is_pending());
+	for _ in 0..3 {
+		let mut group = track.append_group().unwrap();
+		group.write_frame(crate::Timestamp::ZERO, b"frame".as_slice()).unwrap();
+		group.finish().unwrap();
+	}
+	track.finish().unwrap();
+	route.finish().unwrap();
+	assert!(futures::poll!(serving.as_mut()).is_pending());
+	assert_eq!(log.uni_opens.load(Ordering::Relaxed), 1);
+	*credit.write().ok().expect("credit gate open") = true;
+	serving.await.unwrap();
+	assert_eq!(log.uni_opens.load(Ordering::Relaxed), 3);
 }
 
 /// Connection statistics a test can dictate. Every metric defaults to unknown,

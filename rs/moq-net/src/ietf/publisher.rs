@@ -1,7 +1,7 @@
 use crate::{frame, group, origin, track};
 use std::{collections::HashMap, task::Poll};
 
-use futures::{FutureExt, StreamExt, stream::FuturesUnordered};
+use futures::{FutureExt, StreamExt, TryFutureExt, stream::FuturesUnordered};
 
 use crate::{
 	AsPath, Error, Timescale, Timestamp,
@@ -805,7 +805,7 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 		Ok(())
 	}
 
-	/// Serve a track using FuturesUnordered for unlimited concurrent groups.
+	/// Serve groups concurrently, with one group at a time waiting for stream credit.
 	///
 	/// `timescale` is the units declared in SUBSCRIBE_OK, or `None` when the subscriber
 	/// opted out of Track Properties and objects therefore go out unstamped.
@@ -851,6 +851,23 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 				return Ok(());
 			};
 
+			// Leave the backlog in the cache while credit is exhausted. Streams
+			// already open must keep making progress so the peer can grant more.
+			let stream = {
+				let open = self.session.open_uni().map_err(Error::from_transport);
+				let mut open = std::pin::pin!(group.until_aborted(open));
+				kio::wait(|waiter| {
+					let mut cx = std::task::Context::from_waker(waiter.waker());
+					while let Poll::Ready(Some(())) = tasks.poll_next_unpin(&mut cx) {}
+					if let Some(err) = track.poll_failure(waiter) {
+						return Poll::Ready(Err(err));
+					}
+					waiter.poll_future(open.as_mut()).map(Ok)
+				})
+				.await?
+			};
+			let Ok(stream) = stream else { continue };
+
 			let sequence = group.sequence;
 			tracing::debug!(subscribe = %request_id, track = %track.name(), sequence, "serving group");
 
@@ -882,18 +899,7 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 			};
 
 			let priority = track.subscription().priority;
-			tasks.push(
-				Self::run_group(
-					self.session.clone(),
-					msg,
-					priority,
-					group,
-					timescale,
-					self.version,
-					slice,
-				)
-				.map(|_| ()),
-			);
+			tasks.push(Self::run_group(stream, msg, priority, group, timescale, self.version, slice).map(|_| ()));
 		}
 	}
 
@@ -906,22 +912,40 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 	/// sets both the group header's Extensions flag and what each object carries, so the
 	/// header can't promise extensions the objects don't have.
 	async fn run_group(
-		session: S,
+		stream: S::SendStream,
 		mut msg: ietf::GroupHeader,
 		priority: u8,
-		mut group: group::Consumer,
+		group: group::Consumer,
 		timescale: Option<Timescale>,
 		version: Version,
 		slice: GroupSlice,
 	) -> Result<(), Error> {
 		msg.flags.has_extensions = timescale.is_some();
 
-		let stream = session.open_uni().await.map_err(Error::from_transport)?;
-
 		let mut stream = Writer::new(stream, version);
 		stream.set_priority(priority);
 
-		stream.encode(&msg).await?;
+		let watch = group.clone();
+		let write = Self::write_group(&mut stream, &msg, group, timescale, version, slice);
+		if let Err(err) = watch.until_aborted(write).await {
+			stream.abort(&err);
+			return Err(err);
+		}
+
+		stream.close().await?;
+		tracing::debug!(sequence = %msg.group_id, "finished group");
+		Ok(())
+	}
+
+	async fn write_group(
+		stream: &mut Writer<S::SendStream, Version>,
+		msg: &ietf::GroupHeader,
+		mut group: group::Consumer,
+		timescale: Option<Timescale>,
+		version: Version,
+		slice: GroupSlice,
+	) -> Result<(), Error> {
+		stream.encode(msg).await?;
 
 		// Ids below `slice.skip` are outside the requested range: the cursor starts above
 		// them, so an eviction confined to that excluded prefix is not a gap and the rest
@@ -967,7 +991,7 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 						}
 						let frame = buf.filled()[i].clone();
 						let delta = if std::mem::take(&mut first_written) { index } else { 0 };
-						Self::write_object_header(&mut stream, delta, frame.timestamp, timescale, version).await?;
+						Self::write_object_header(stream, delta, frame.timestamp, timescale, version).await?;
 						stream.encode(&(frame.payload.len() as u64)).await?;
 						if frame.payload.is_empty() {
 							// Have to write the object status too.
@@ -984,7 +1008,7 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 				}
 				Step::Partial(mut frame) => {
 					let delta = if std::mem::take(&mut first_written) { index } else { 0 };
-					Self::write_object_header(&mut stream, delta, frame.timestamp, timescale, version).await?;
+					Self::write_object_header(stream, delta, frame.timestamp, timescale, version).await?;
 					index += 1;
 
 					// Write the size of the frame.
@@ -1019,13 +1043,6 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 				Step::Done => break,
 			}
 		}
-
-		// Consume the writer: close() waits for the peer to acknowledge everything,
-		// and taking ownership disarms the Drop fallback that would otherwise reset
-		// the finished stream with a spurious Cancel.
-		stream.close().await?;
-
-		tracing::debug!(sequence = %msg.group_id, "finished group");
 
 		Ok(())
 	}
@@ -2139,7 +2156,7 @@ mod group_priority_test {
 		};
 
 		Publisher::<SinkSession>::run_group(
-			session,
+			session.uni_send(),
 			msg,
 			200,
 			consumer,
@@ -2197,7 +2214,7 @@ mod group_priority_test {
 			group.finish().unwrap();
 
 			Publisher::<SinkSession>::run_group(
-				session,
+				session.uni_send(),
 				header(),
 				0,
 				consumer,
@@ -2220,7 +2237,7 @@ mod group_priority_test {
 			let consumer = group.consume();
 
 			let mut serve = std::pin::pin!(Publisher::<SinkSession>::run_group(
-				session,
+				session.uni_send(),
 				header(),
 				0,
 				consumer,
@@ -2288,7 +2305,7 @@ mod group_priority_test {
 		};
 
 		let mut serving = std::pin::pin!(Publisher::<SinkSession>::run_group(
-			session,
+			session.uni_send(),
 			msg,
 			0,
 			consumer,
@@ -2311,6 +2328,27 @@ mod group_priority_test {
 mod subscribe_cursor_test {
 	use super::*;
 	use crate::lite::test_transport::{Log, SinkSession};
+
+	#[tokio::test]
+	async fn stream_credit_limits_waiting_groups() {
+		crate::lite::test_transport::check_stream_credit(async |session, track| {
+			let origin = crate::origin::Info::new(crate::Origin::new(1).unwrap()).produce();
+			let peer_setup = peer::PeerSetup::default();
+			peer_setup.set(peer::Peer::default());
+			let publisher = Publisher::new(
+				session,
+				origin.consume(),
+				Control::new(None, false),
+				None,
+				peer_setup,
+				Version::Draft16,
+			);
+			publisher
+				.run_track(track, RequestId(1), ServeRange::default(), None)
+				.await
+		})
+		.await;
+	}
 
 	/// A subscription's cursor starts at the oldest cached group, so serving it verbatim
 	/// replays every retained group at once, each on its own stream. Relays reject the burst
@@ -3198,9 +3236,17 @@ mod serve_tests {
 			let consumer = group.consume();
 			group.finish().unwrap();
 
-			Publisher::<SinkSession>::run_group(session, header(), 0, consumer, None, Version::Draft20, slice)
-				.await
-				.unwrap();
+			Publisher::<SinkSession>::run_group(
+				session.uni_send(),
+				header(),
+				0,
+				consumer,
+				None,
+				Version::Draft20,
+				slice,
+			)
+			.await
+			.unwrap();
 
 			log.writes.lock().unwrap().clone()
 		}
@@ -3265,7 +3311,16 @@ mod serve_tests {
 			let consumer = group.consume();
 			group.finish().unwrap();
 
-			Publisher::<SinkSession>::run_group(session, header(), 0, consumer, None, Version::Draft20, slice).await?;
+			Publisher::<SinkSession>::run_group(
+				session.uni_send(),
+				header(),
+				0,
+				consumer,
+				None,
+				Version::Draft20,
+				slice,
+			)
+			.await?;
 			Ok(log.writes.lock().unwrap().clone())
 		}
 

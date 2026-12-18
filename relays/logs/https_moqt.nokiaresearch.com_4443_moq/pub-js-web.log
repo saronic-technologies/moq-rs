@@ -1,11 +1,12 @@
-publishing smoke-js-web-4489-25180.hang (fake camera, vite) to https://moqt.nokiaresearch.com:4443/moq
+publishing smoke-js-web-4047-16020.hang (fake camera, vite) to https://moqt.nokiaresearch.com:4443/moq
 [page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
-[page] https://moqt.nokiaresearch.com:4443 WebTransport not open after 500ms; dialing a second
-[page] Failed to establish a connection to https://moqt.nokiaresearch.com:4443/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4000457us. Timeout:4s num_undecryptable_packets: 0 {}).
-[page] Failed to establish a connection to https://moqt.nokiaresearch.com:4443/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4000363us. Timeout:4s num_undecryptable_packets: 0 {}).
-[page] connection failed, not retrying: Error: no transport connected: WebSocket is disabled for this relay; Opening handshake failed.
-    at http://localhost:38513/assets/index-CWqGoFRi.js:3:518705
-    at async oz (http://localhost:38513/assets/index-CWqGoFRi.js:3:518564)
-    at async az (http://localhost:38513/assets/index-CWqGoFRi.js:3:517153)
-    at async nz (http://localhost:38513/assets/index-CWqGoFRi.js:3:515631)
-    at async http://localhost:38513/assets/index-CWqGoFRi.js:3:617089
+[page] negotiated protocol: moqt-22
+[page] https://moqt.nokiaresearch.com:4443 connected via WebTransport
+[page] https://moqt.nokiaresearch.com:4443 negotiated ALPN: moqt-22
+[page] peer SETUP options: vars=[0x4=1048576, 0x6=64, 0x8=8, 0xa=16] bytes=[0x7:19B, 0x9:1B]
+[page] publish ok: broadcast=smoke-js-web-4047-16020.hang track=catalog.json
+[page] publish ok: broadcast=smoke-js-web-4047-16020.hang track=catalog.json
+[page] publish ok: broadcast=smoke-js-web-4047-16020.hang track=audio
+[page] publish ok: broadcast=smoke-js-web-4047-16020.hang track=video
+[page] publish ok: broadcast=smoke-js-web-4047-16020.hang track=audio
+[page] publish ok: broadcast=smoke-js-web-4047-16020.hang track=video

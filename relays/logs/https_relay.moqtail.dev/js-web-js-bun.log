@@ -4,27 +4,26 @@ peer SETUP options: vars=[0x6=32, 0x8=0, 0x40b54=980118522272201067, 0x40b56=1] 
 connected version=moq-transport-22
 subscribe_namespace written: requestId=0
 announced: broadcast=moqtail/testsrc active=true
-announced: broadcast=moqtail/ch03 active=true
-announced: broadcast=moqtail/ch00 active=true
-announced: broadcast=moqtail/ch04 active=true
-announced: broadcast=moqtail/ch06 active=true
-announced: broadcast=moqtail/ch07_vod active=true
-announced: broadcast=moqtail/ch02 active=true
-announced: broadcast=moqtail/ch05 active=true
-announced: broadcast=moqtail/ch00_all active=true
-announced: broadcast=moqtail/ch01 active=true
 announced: broadcast=moqtail/ch07_all active=true
+announced: broadcast=moqtail/ch07_vod active=true
+announced: broadcast=moqtail/ch05 active=true
+announced: broadcast=moqtail/ch06 active=true
+announced: broadcast=moqtail/ch00 active=true
+announced: broadcast=moqtail/ch01 active=true
 announced: broadcast=moqtail/ch07 active=true
-announced: broadcast=smoke-js-web-4489-11900.hang active=true
+announced: broadcast=moqtail/ch02 active=true
+announced: broadcast=moqtail/ch03 active=true
+announced: broadcast=moqtail/ch00_all active=true
+announced: broadcast=moqtail/ch04 active=true
+announced: broadcast=smoke-js-web-4047-20253.hang active=true
 error: Subscription priority and order are unsupported; set them on each range
-announced: broadcast=moqtail/ch01 active=false
-announced: broadcast=moqtail/ch00_all active=false
+announced: broadcast=smoke-js-web-4047-20253.hang rerouted
 announced: broadcast=moqtail/ch02 active=false
+announced: broadcast=moqtail/ch01 active=false
 announced: broadcast=moqtail/ch06 active=false
-announced: broadcast=moqtail/ch00 active=false
+announced: broadcast=moqtail/ch07_vod active=false
 announced: broadcast=moqtail/testsrc active=false
-announced: broadcast=moqtail/ch07 active=false
-announced: broadcast=moqtail/ch05 active=false
+announced: broadcast=moqtail/ch04 active=false
 subscribe_namespace error: connection error: closed (source=session)
 broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
   source: "session",
@@ -59,8 +58,10 @@ broadcast discovery failed; broadcasts resolve on request only. WebTransportErro
   DATA_CLONE_ERR: 25,
   toString: [Function: toString],
 }
-announced: broadcast=moqtail/ch07_vod active=false
-announced: broadcast=smoke-js-web-4489-11900.hang active=false
-announced: broadcast=moqtail/ch04 active=false
-announced: broadcast=moqtail/ch07_all active=false
 announced: broadcast=moqtail/ch03 active=false
+announced: broadcast=moqtail/ch07 active=false
+announced: broadcast=moqtail/ch00 active=false
+announced: broadcast=moqtail/ch05 active=false
+announced: broadcast=moqtail/ch07_all active=false
+announced: broadcast=smoke-js-web-4047-20253.hang active=false
+announced: broadcast=moqtail/ch00_all active=false

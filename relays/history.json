@@ -1,7 +1,7 @@
 [
   {
-    "generated": "2026-12-17T08:29:41Z",
-    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/50006368730",
+    "generated": "2026-12-18T08:29:27Z",
+    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/50253380234",
     "endpoints": {
       "moqt://aiomoqt-relay.marzresearch.net:4443": {
         "ok": false,
@@ -141,14 +141,18 @@
       },
       "moqt://moqt.nokiaresearch.com:4443/moq": {
         "ok": false,
-        "versions": [],
+        "versions": [
+          "moq-transport-22"
+        ],
         "passed": 0,
         "total": 1
       },
       "https://moqt.nokiaresearch.com:4443/moq": {
         "ok": false,
-        "versions": [],
-        "passed": 0,
+        "versions": [
+          "moq-transport-22"
+        ],
+        "passed": 1,
         "total": 6
       },
       "https://moqx-main.ci.openmoq.org:4433/moq-relay": {
@@ -156,7 +160,7 @@
         "versions": [
           "moq-transport-18"
         ],
-        "passed": 1,
+        "passed": 0,
         "total": 6
       },
       "moqt://moqx-main.ci.openmoq.org:4433": {

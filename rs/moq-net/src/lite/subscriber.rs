@@ -95,6 +95,7 @@ struct TrackEntry {
 struct Registration {
 	id: u64,
 	entries: Lock<HashMap<u64, TrackEntry>>,
+	metrics: crate::stats::diagnostics::Registration<'static>,
 }
 
 impl Drop for Registration {
@@ -1441,7 +1442,7 @@ mod tests {
 /// echoed in every SUBSCRIBE_UPDATE.
 struct SubStream<S: web_transport_trait::Session> {
 	stream: Stream<S, Version>,
-	_registration: Registration,
+	registration: Registration,
 	/// Original SUBSCRIBE params, echoed in every SUBSCRIBE_UPDATE; refreshed as the
 	/// downstream aggregate changes.
 	ordered: bool,
@@ -1750,6 +1751,9 @@ impl<S: web_transport_trait::Session> TrackServe<S> {
 		};
 
 		if let Sub::Active(mut active) = sub {
+			if matches!(teardown, Teardown::Finished) {
+				active.registration.metrics.complete();
+			}
 			let _ = active.stream.writer.finish();
 		}
 
@@ -1904,9 +1908,10 @@ impl<S: web_transport_trait::Session> TrackServe<S> {
 			},
 		);
 
-		let registration = Registration {
+		let mut registration = Registration {
 			id,
 			entries: self.subscriber.subscribes.clone(),
+			metrics: crate::stats::diagnostics::CURRENT.register(),
 		};
 		let mut stream = self.open_subscribe(&msg).await?;
 
@@ -1931,9 +1936,10 @@ impl<S: web_transport_trait::Session> TrackServe<S> {
 			}
 		}
 
+		registration.metrics.activate();
 		*sub = Sub::Active(SubStream {
 			stream,
-			_registration: registration,
+			registration,
 			ordered: subscription.ordered,
 			max_latency: subscription.latency_max,
 			start_group: subscription.group_start,

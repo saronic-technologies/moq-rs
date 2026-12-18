@@ -135,12 +135,19 @@ struct Keepalive;
 #[derive(Clone)]
 pub struct Producer {
 	registry: Registry,
-	/// `None` for a no-op producer (config had no origin): no task was spawned
-	/// and the registry is disabled.
+	/// Absent when no publishing task was started.
 	_keepalive: Option<Arc<Keepalive>>,
 }
 
 impl Producer {
+	/// Collect node totals for local scrapes without publishing a broadcast.
+	pub fn local() -> Self {
+		Self {
+			registry: Registry::totals(),
+			_keepalive: None,
+		}
+	}
+
 	/// Build a producer from `config`.
 	///
 	/// When `config` has an origin, this spawns the publish task immediately

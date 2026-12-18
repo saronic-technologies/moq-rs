@@ -47,6 +47,18 @@ on `moq_relay_accept_failures_total{class="exhausted"}`, which means the
 process ran out of a resource `accept` needs. Host CPU and memory belong to a
 node exporter.
 
+Set `internal.metrics_only = true` (`MOQ_INTERNAL_METRICS_ONLY=true`) with
+`internal.listen` to serve only this endpoint. Leave `stats.enabled` off.
+This mode keeps cumulative traffic totals by tier and role, without recording
+path history or publishing a stats broadcast. Restrict access to scrapers.
+
+The cache reports charged bytes, the current budget when bounded, and group
+evictions. Process gauges cover Lite registration lifetimes, routed tracks,
+pending stream opens and writes. Quinn builds include transport pressure,
+packet counters and send notifications. Jemalloc builds report allocated,
+active and resident bytes. Process metrics include all relays in one process.
+Pending write bytes can refer to cached data and must not be added to cache usage.
+
 ### GET /nodes
 
 This relay's view of the cluster: each visible node's URL, origin id, the

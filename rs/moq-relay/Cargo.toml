@@ -25,9 +25,9 @@ doc = false
 [features]
 default = ["iroh", "quinn", "websocket", "uds"]
 iroh = ["moq-native/iroh"]
-jemalloc = ["moq-native/jemalloc"]
+jemalloc = ["moq-native/jemalloc", "dep:tikv-jemalloc-ctl"]
 noq = ["moq-native/noq"]
-quinn = ["moq-native/quinn"]
+quinn = ["moq-native/quinn", "dep:quinn"]
 quiche = ["moq-native/quiche"]
 # qlog trace capture (`--server-quic-qlog <DIR>`). Off by default: it compiles the
 # qlog machinery into the enabled backends and is only wanted for debugging or
@@ -56,6 +56,7 @@ moq-net = { workspace = true }
 moq-stats = { workspace = true }
 moq-token = { workspace = true, features = ["tokio"] }
 qmux = { workspace = true, features = ["ws"], optional = true }
+quinn = { workspace = true, features = ["process-stats"], optional = true }
 rand = { workspace = true }
 reqwest = { workspace = true, features = ["rustls"] }
 reqwest-middleware = "0.5"
@@ -65,6 +66,7 @@ serde_json = { workspace = true }
 serde_with = { workspace = true, features = ["json", "base64"] }
 sysinfo = { version = "0.39", default-features = false, features = ["system"] }
 thiserror = { workspace = true }
+tikv-jemalloc-ctl = { workspace = true, features = ["stats"], optional = true }
 tokio = { workspace = true, features = ["full"] }
 tokio-rustls = { workspace = true }
 toml = { workspace = true }

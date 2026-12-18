@@ -82,6 +82,8 @@ ignored = ["getrandom"]
 rust-version = "1.91"
 
 [workspace.dependencies]
+quinn = { version = "0.11", default-features = false }
+tikv-jemalloc-ctl = "0.6"
 anyhow = "1"
 aws-lc-rs = "1"
 axum = { version = "0.8", features = ["tokio"] }
@@ -193,7 +195,7 @@ x11rb = { version = "0.14.0", features = ["randr", "xfixes"] }
 # this, the lock carries a second kio whose pin drifts behind the member, and the
 # next publish that reaches both fails to resolve a single version (#3551).
 kio = { path = "rs/kio" }
-quinn = { git = "https://github.com/saronic-technologies/quinn", rev = "4a665b34b9a05d98cc81d422c8b0619323df772c" }
+quinn = { git = "https://github.com/saronic-technologies/quinn", rev = "b5009e9e79aed2ab9ba581c4b0d0b4201c5a9d0f" }
 
 [profile.dev]
 panic = "abort"

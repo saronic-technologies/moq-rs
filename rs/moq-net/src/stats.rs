@@ -77,7 +77,8 @@
 //! registry on an interval keeps it bounded. A registry that is never
 //! drained accumulates one entry per broadcast path ever seen; call
 //! [`Registry::report`] periodically if you enable a registry without
-//! attaching a publisher. [`Registry::snapshot`] never prunes.
+//! attaching a publisher, or use [`Registry::totals`] to avoid storing paths.
+//! [`Registry::snapshot`] never prunes.
 //!
 //! # Snapshot atomicity
 //!
@@ -116,6 +117,9 @@ use serde::{Deserialize, Serialize};
 use web_async::Lock;
 
 use crate::{AsPath, PathOwned};
+
+pub(crate) mod diagnostics;
+pub use diagnostics::Diagnostics;
 
 /// Cumulative atomic counters for a single `(tier, role)` on a broadcast.
 ///
@@ -546,6 +550,8 @@ pub struct Registry {
 
 /// State shared by every clone of a [`Registry`].
 struct Shared {
+	// Scrape-only collectors keep cumulative counters per tier, without path history.
+	totals_only: bool,
 	entries: Lock<HashMap<PathOwned, Arc<BroadcastEntry>>>,
 	/// Connected-session gauges keyed by `(tier, auth root)`. Independent of any
 	/// broadcast; surfaced on the per-tier session tracks. A tier's inner map is
@@ -591,10 +597,21 @@ struct TierCounters {
 impl Registry {
 	/// Build an enabled registry from `config`.
 	pub fn new(config: Config) -> Self {
+		Self::collect(config, false)
+	}
+
+	/// Collect cumulative totals by tier and role without retaining broadcast paths or auth roots.
+	/// Use [`Self::snapshot`] to read these counters. [`Self::report`] returns no detail.
+	pub fn totals() -> Self {
+		Self::collect(Config::default(), true)
+	}
+
+	fn collect(config: Config, totals_only: bool) -> Self {
 		let Config { exclude } = config;
 		Self {
 			exclude,
 			shared: Some(Arc::new(Shared {
+				totals_only,
 				entries: Lock::default(),
 				sessions: Default::default(),
 			})),
@@ -640,7 +657,11 @@ impl Registry {
 		if self.exclude.iter().any(|prefix| path.has_prefix(prefix)) {
 			return None;
 		}
-		let owned = path.to_owned();
+		let owned = if shared.totals_only {
+			PathOwned::default()
+		} else {
+			path.to_owned()
+		};
 		let mut entries = shared.entries.lock();
 		Some(
 			entries
@@ -655,7 +676,11 @@ impl Registry {
 	/// under a stats prefix), so no cycle-breaking filter is needed.
 	fn session_counters(&self, tier: &Tier, root: impl AsPath) -> Option<Arc<SessionCounters>> {
 		let shared = self.shared.as_ref()?;
-		let owned = root.as_path().to_owned();
+		let owned = if shared.totals_only {
+			PathOwned::default()
+		} else {
+			root.as_path().to_owned()
+		};
 		let mut sessions = shared.sessions.lock();
 		Some(
 			sessions
@@ -716,6 +741,9 @@ impl Registry {
 		let Some(shared) = self.shared.as_ref() else {
 			return report;
 		};
+		if shared.totals_only {
+			return report;
+		}
 		{
 			let mut entries = shared.entries.lock();
 			for (path, entry) in entries.iter() {
@@ -1194,6 +1222,25 @@ mod tests {
 		assert_eq!(default_counters.subscriber.bytes.load(Relaxed), 0);
 		assert_eq!(regional_counters.publisher.bytes.load(Relaxed), 0);
 		assert_eq!(regional_counters.subscriber.bytes.load(Relaxed), 7);
+	}
+
+	#[test]
+	fn totals_survive_path_churn_without_keeping_paths() {
+		let stats = Registry::totals();
+		let tier = Tier::default();
+		for i in 1..=100 {
+			let path = format!("media/{i}");
+			let session = stats.tier(tier.clone()).session(path.as_str());
+			session.egress(path.as_str()).meter().bytes(3);
+		}
+		let report = stats.report();
+		assert!(report.traffic.is_empty() && report.sessions.is_empty());
+		assert_eq!(stats.shared().entries.lock().len(), 1);
+		assert_eq!(stats.shared().sessions.lock()[&tier].len(), 1);
+		let snapshot = stats.snapshot();
+		assert_eq!(snapshot.traffic[&tier][Role::Publisher.idx()].bytes, 300);
+		assert_eq!(snapshot.sessions[&tier].sessions, 100);
+		assert_eq!(snapshot.sessions[&tier].sessions_closed, 100);
 	}
 
 	#[test]

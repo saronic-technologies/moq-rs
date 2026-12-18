@@ -1133,9 +1133,10 @@ impl<S: web_transport_trait::Session> Publisher<S> {
 
 			match step {
 				Step::Batch => {
+					let mut writer = stream.writer.batch(&buf);
 					for i in 0..buf.filled().len() {
 						let frame = buf.filled()[i].clone();
-						write_fetch_frame(&mut stream.writer, frame, timescale, &mut prev_ts).await?;
+						write_fetch_frame(&mut writer, frame, timescale, &mut prev_ts).await?;
 						// One stamp per batch isn't enough for a slow peer; see `write_group`.
 						group.keep_alive();
 					}
@@ -2091,7 +2092,10 @@ impl<S: web_transport_trait::Session> Subscription<S> {
 						}
 						let open = session.open_uni().map_err(Error::from_transport);
 						opening.set(Some(async move {
-							group.until_aborted(open).await.map(|stream| (group, stream))
+							group
+								.until_aborted(crate::stats::diagnostics::CURRENT.open(open))
+								.await
+								.map(|stream| (group, stream))
 						}));
 					}
 					Recv::Datagram(datagram) => self.serve_datagram(datagram),
@@ -2211,12 +2215,14 @@ impl<S: web_transport_trait::Session> Subscription<S> {
 		loop {
 			match self.next_frames(stream, priority, group, &mut buf).await? {
 				Step::Batch => {
+					let mut writer = stream.batch(&buf);
 					for i in 0..buf.filled().len() {
 						// Index rather than iterate: the writes below borrow `self`
 						// mutably, and a live `buf.filled()` iterator would pin `buf`
 						// across them for no reason.
 						let frame = buf.filled()[i].clone();
-						self.serve_whole_frame(stream, priority, frame, &mut prev_ts).await?;
+						self.serve_whole_frame(&mut writer, priority, frame, &mut prev_ts)
+							.await?;
 						// The fill stamped the group once. A flow-controlled peer can
 						// take longer than `latency_max` to accept one batch, so keep
 						// stamping or the rest of the group expires mid-serve.

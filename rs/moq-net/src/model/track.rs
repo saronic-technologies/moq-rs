@@ -539,6 +539,7 @@ impl TrackState {
 				// on a frame that will never arrive.
 				let slot = self.lookup.remove(&sequence).unwrap();
 				let _ = slot.group.abort(Error::Old);
+				self.cache.pool().evicted();
 			}
 			self.expire_cursor = (start + EVICT_SCAN) % len;
 		}
@@ -784,6 +785,7 @@ impl TrackState {
 			paid = paid.saturating_add(size);
 			let slot = self.lookup.remove(&sequence).unwrap();
 			let _ = slot.group.abort(Error::Evicted);
+			self.cache.pool().evicted();
 		}
 	}
 
@@ -3128,6 +3130,7 @@ mod test {
 			let state = producer.state.read();
 			assert_eq!(live_groups(&state), 3);
 			assert_eq!(state.offset, 0);
+			assert_eq!(state.cache.pool().evictions(), 0);
 		}
 
 		// Advance time past the eviction threshold.
@@ -3144,6 +3147,7 @@ mod test {
 			assert_eq!(live_groups(&state), 1);
 			assert_eq!(first_live_sequence(&state), 3);
 			assert_eq!(state.offset, 3);
+			assert_eq!(state.cache.pool().evictions(), 3);
 			assert!(!state.lookup.contains_key(&0));
 			assert!(!state.lookup.contains_key(&1));
 			assert!(!state.lookup.contains_key(&2));
@@ -4829,6 +4833,7 @@ mod test {
 		finished_group(&mut producer, 10_000); // seq 0
 		finished_group(&mut producer, 10_000); // seq 1: over budget, debt starts accruing
 		finished_group(&mut producer, 10_000); // seq 2: pays by evicting seq 0
+		assert_eq!(pool.evictions(), 1);
 
 		let consumer = producer.consume();
 		assert!(consumer.peek_group(0).is_none(), "oldest group is evicted");

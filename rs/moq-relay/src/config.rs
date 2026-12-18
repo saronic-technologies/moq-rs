@@ -592,9 +592,9 @@ uid = [1001]
 	/// re-parse would overwrite a TOML-configured listener with the default.
 	#[test]
 	fn cli_does_not_clobber_toml_internal_listen() {
-		let _env = EnvGuard::clear(&["MOQ_INTERNAL_LISTEN"]);
+		let _env = EnvGuard::clear(&["MOQ_INTERNAL_LISTEN", "MOQ_INTERNAL_METRICS_ONLY"]);
 
-		let toml = "[internal]\nlisten = \"127.0.0.1:9101\"\n";
+		let toml = "[internal]\nlisten = \"127.0.0.1:9101\"\nmetrics_only = true\n";
 		let dir = std::env::temp_dir().join("moq-relay-config-test");
 		std::fs::create_dir_all(&dir).unwrap();
 		let path = dir.join("internal-listen-toml-wins.toml");
@@ -603,6 +603,7 @@ uid = [1001]
 		let args = vec![std::ffi::OsString::from("moq-relay"), std::ffi::OsString::from(&path)];
 		let config = Config::parse_and_merge(args).expect("config load");
 
+		assert_eq!(config.internal.metrics_only, Some(true));
 		assert_eq!(
 			config.internal.listen,
 			Some("127.0.0.1:9101".parse().unwrap()),

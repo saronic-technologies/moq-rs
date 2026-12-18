@@ -52,11 +52,16 @@ pub struct InternalConfig {
 	/// identity. Unset (the default) disables the listener entirely.
 	#[arg(long = "internal-listen", env = "MOQ_INTERNAL_LISTEN")]
 	pub listen: Option<net::SocketAddr>,
+
+	/// Serve only /metrics, counting traffic without path history or stats broadcasts.
+	#[arg(long = "internal-metrics-only", env = "MOQ_INTERNAL_METRICS_ONLY")]
+	pub metrics_only: Option<bool>,
 }
 
 /// The internal (ops) service: a plain-HTTP server over the node's stats
 /// registry ([`moq_net::stats::Registry`]).
 pub struct Internal {
+	pool: Option<moq_net::cache::Pool>,
 	config: InternalConfig,
 	stats: moq_net::stats::Registry,
 	nodes: Option<crate::nodes::Nodes>,
@@ -66,6 +71,7 @@ pub struct Internal {
 
 #[derive(Clone)]
 struct InternalState {
+	pool: Option<moq_net::cache::Pool>,
 	stats: moq_net::stats::Registry,
 	nodes: Option<crate::nodes::Nodes>,
 	listeners: Vec<moq_native::accept::Health>,
@@ -86,12 +92,18 @@ impl Internal {
 			None => Vec::new(),
 		};
 		Self {
+			pool: None,
 			config,
 			stats,
 			nodes: None,
 			health,
 			listeners,
 		}
+	}
+
+	pub(crate) fn with_pool(mut self, pool: moq_net::cache::Pool) -> Self {
+		self.pool = Some(pool);
+		self
 	}
 
 	/// Report other listeners' accept health at `/metrics`.
@@ -139,15 +151,18 @@ impl Internal {
 	/// Anything merged in inherits this listener's "unauthenticated,
 	/// trusted-plane-only" contract; see the module docs.
 	pub fn routes(&self) -> Router {
-		Router::new()
-			.route("/metrics", get(serve_metrics))
-			.route("/health", get(serve_health))
-			.route("/nodes", get(serve_nodes))
-			.with_state(InternalState {
-				stats: self.stats.clone(),
-				nodes: self.nodes.clone(),
-				listeners: self.listeners.clone(),
-			})
+		let mut router = Router::new().route("/metrics", get(serve_metrics));
+		if !self.config.metrics_only.unwrap_or(false) {
+			router = router
+				.route("/health", get(serve_health))
+				.route("/nodes", get(serve_nodes));
+		}
+		router.with_state(InternalState {
+			pool: self.pool.clone(),
+			stats: self.stats.clone(),
+			nodes: self.nodes.clone(),
+			listeners: self.listeners.clone(),
+		})
 	}
 
 	/// Serve `app` on [`InternalConfig::listen`] until it shuts down.
@@ -204,7 +219,16 @@ async fn serve_health() -> Response {
 /// current cumulative snapshot; a downstream scraper derives rates and live
 /// counts (`open - closed`).
 async fn serve_metrics(State(state): State<InternalState>) -> Response {
-	let body = render_metrics(&state.stats.snapshot(), &state.listeners);
+	// Allocator refreshes and transport snapshots can wait on connection locks.
+	let body = tokio::task::spawn_blocking(move || {
+		let mut body = render_metrics(&state.stats.snapshot(), &state.listeners);
+		crate::metrics::append(&mut body, state.pool.as_ref());
+		body
+	})
+	.await;
+	let Ok(body) = body else {
+		return http::StatusCode::INTERNAL_SERVER_ERROR.into_response();
+	};
 	([(http::header::CONTENT_TYPE, "text/plain; version=0.0.4")], body).into_response()
 }
 
@@ -376,6 +400,7 @@ mod tests {
 	fn listening() -> InternalConfig {
 		InternalConfig {
 			listen: Some("127.0.0.1:0".parse().unwrap()),
+			..Default::default()
 		}
 	}
 
@@ -473,7 +498,10 @@ mod tests {
 			.expect("probe addr");
 
 		let internal = Internal::new(
-			InternalConfig { listen: Some(listen) },
+			InternalConfig {
+				listen: Some(listen),
+				..Default::default()
+			},
 			moq_net::stats::Registry::disabled(),
 		);
 		let app = internal
@@ -508,6 +536,35 @@ mod tests {
 		server.abort();
 	}
 
+	#[tokio::test]
+	async fn metrics_only_counts_sessions_without_serving_topology() {
+		let stats = moq_stats::Producer::local();
+		let _session = stats.registry().tier(Default::default()).session("example");
+		let config = InternalConfig {
+			metrics_only: Some(true),
+			..listening()
+		};
+		let app = Internal::new(config, stats.registry().clone()).routes();
+		let socket = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+		let addr = socket.local_addr().unwrap();
+		let server = tokio::spawn(async move { axum::serve(socket, app).await });
+		let client = reqwest::Client::new();
+		let metrics = client.get(format!("http://{addr}/metrics")).send().await.unwrap();
+		assert_eq!(metrics.status(), StatusCode::OK);
+		assert!(
+			metrics
+				.text()
+				.await
+				.unwrap()
+				.contains("moq_relay_sessions_opened_total{tier=\"\"} 1")
+		);
+		for path in ["nodes", "health"] {
+			let response = client.get(format!("http://{addr}/{path}")).send().await.unwrap();
+			assert_eq!(response.status(), StatusCode::NOT_FOUND);
+		}
+		server.abort();
+	}
+
 	/// An unconfigured listener leaves `serve` pending rather than resolving, so
 	/// dropping it into a `select!` disables the listener instead of completing
 	/// an arm immediately and tearing the rest of the process down with it.
@@ -523,6 +580,7 @@ mod tests {
 	#[tokio::test]
 	async fn nodes_endpoint_is_empty_without_an_attached_cluster() {
 		let state = InternalState {
+			pool: None,
 			stats: moq_net::stats::Registry::disabled(),
 			nodes: None,
 			listeners: Vec::new(),
@@ -538,6 +596,7 @@ mod tests {
 		let nodes = crate::nodes::Nodes::new(origin);
 		let _connection = nodes.connect_outbound(0, "https://relay-b.example/");
 		let state = InternalState {
+			pool: None,
 			stats: moq_net::stats::Registry::disabled(),
 			nodes: Some(nodes),
 			listeners: Vec::new(),

@@ -121,11 +121,24 @@ impl Relay {
 		// Before any origin handle is derived: `with_cache` rebuilds the origin, so a
 		// handle taken earlier would keep charging groups into the unbounded pool.
 		let cache = config.cache.init()?;
+		let pool = cache.pool.clone();
 		let cluster = Cluster::new(config.cluster)?
 			.with_cache(cache)
 			.with_client(client.clone())
 			.with_client_tls(config.client.tls.build()?);
-		let stats = config.stats.build(cluster.origin.clone());
+		let stats = if config.internal.metrics_only.unwrap_or(false) {
+			anyhow::ensure!(
+				config.internal.listen.is_some(),
+				"internal.metrics_only requires internal.listen"
+			);
+			anyhow::ensure!(
+				!config.stats.enabled.unwrap_or(false),
+				"internal.metrics_only conflicts with stats.enabled"
+			);
+			moq_stats::Producer::local()
+		} else {
+			config.stats.build(cluster.origin.clone())
+		};
 		// The cluster takes over keeping the publish task alive, so an embedder that
 		// drops the producer keeps publishing for as long as it serves.
 		let cluster = cluster.with_stats(stats.clone());
@@ -140,6 +153,7 @@ impl Relay {
 		// web and stream alike: a stream-only relay has no web listener at all, and the
 		// point is that whichever socket goes quiet is the one a scrape can see.
 		let internal = Internal::new(config.internal, cluster.stats.clone())
+			.with_pool(pool)
 			.with_cluster(&cluster)
 			.with_listeners(web.accept_health())
 			.with_listeners(server.accept_health());

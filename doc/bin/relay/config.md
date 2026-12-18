@@ -49,6 +49,7 @@ key = "key.pem"
 
 [internal]
 listen = "127.0.0.1:9101"            # Unauthenticated /health, /metrics, /nodes. Keep private.
+metrics_only = false                 # Set true for a private scrape without stats broadcasts.
 ```
 
 See [HTTP endpoints](/bin/relay/http).

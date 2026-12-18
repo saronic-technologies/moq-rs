@@ -592,6 +592,9 @@ impl Producer {
 				return false;
 			}
 			spliced.tracks.remove(name);
+			stats::diagnostics::CURRENT
+				.routed_evictions
+				.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
 		}
 		true
 	}

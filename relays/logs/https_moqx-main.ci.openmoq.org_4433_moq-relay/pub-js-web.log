@@ -1,9 +1,9 @@
-publishing smoke-js-web-4047-23232.hang (fake camera, vite) to https://moqx-main.ci.openmoq.org:4433/moq-relay
+publishing smoke-js-web-4045-25510.hang (fake camera, vite) to https://moqx-main.ci.openmoq.org:4433/moq-relay
+[page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
 [page] negotiated protocol: moqt-18
 [page] https://moqx-main.ci.openmoq.org:4433 connected via WebTransport
 [page] https://moqx-main.ci.openmoq.org:4433 negotiated ALPN: moqt-18
-[page] peer SETUP options: vars=[0xa=100, 0x40b54=15408859028297615169, 0xa11c1c=6819219353066370004] bytes=[0x7:24B]
-[page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
-[page] publish ok: broadcast=smoke-js-web-4047-23232.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4047-23232.hang track=audio
-[page] publish ok: broadcast=smoke-js-web-4047-23232.hang track=video
+[page] peer SETUP options: vars=[0xa=100, 0x40b54=11208471257279371852, 0xa11c1c=4758077632171762883] bytes=[0x7:24B]
+[page] publish ok: broadcast=smoke-js-web-4045-25510.hang track=catalog.json
+[page] publish ok: broadcast=smoke-js-web-4045-25510.hang track=video
+[page] publish ok: broadcast=smoke-js-web-4045-25510.hang track=audio

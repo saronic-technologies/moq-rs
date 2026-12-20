@@ -1,7 +1,7 @@
 [
   {
-    "generated": "2026-12-19T08:28:34Z",
-    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/50463042303",
+    "generated": "2026-12-20T08:29:24Z",
+    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/50599641291",
     "endpoints": {
       "moqt://aiomoqt-relay.marzresearch.net:4443": {
         "ok": false,
@@ -40,7 +40,7 @@
         "versions": [
           "moq-transport-18"
         ],
-        "passed": 0,
+        "passed": 1,
         "total": 6
       },
       "moqt://us-west-2.relay.quicr.org:33437": {

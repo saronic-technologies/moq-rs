@@ -1,12 +1,12 @@
-https://moqt.nokiaresearch.com:4443 WebTransport not open after 500ms; dialing a second
 https://moqt.nokiaresearch.com:4443 connected via WebTransport
 https://moqt.nokiaresearch.com:4443 negotiated ALPN: moqt-22
 peer SETUP options: vars=[0x4=1048576, 0x6=64, 0x8=8, 0xa=16] bytes=[0x7:19B, 0x9:1B]
 connected version=moq-transport-22
 subscribe_namespace written: requestId=0
-announced: broadcast=smoke-js-web-4045-2753.hang active=true
+announced: broadcast=smoke-js-web-4055-2555.hang active=true
 error: Subscription priority and order are unsupported; set them on each range
 subscribe_namespace error: connection error: closed (source=session)
+announced: broadcast=smoke-js-web-4055-2555.hang active=false
 broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
   source: "session",
   streamErrorCode: null,
@@ -40,4 +40,3 @@ broadcast discovery failed; broadcasts resolve on request only. WebTransportErro
   DATA_CLONE_ERR: 25,
   toString: [Function: toString],
 }
-announced: broadcast=smoke-js-web-4045-2753.hang active=false

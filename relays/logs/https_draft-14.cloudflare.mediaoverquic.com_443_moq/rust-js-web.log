@@ -3,13 +3,13 @@
 [page] https://draft-14.cloudflare.mediaoverquic.com:443 connected via WebTransport
 [page] https://draft-14.cloudflare.mediaoverquic.com:443 negotiated ALPN: (none)
 [page] connection failed, not retrying: cs: unexpected end of stream
-    at #l (http://localhost:32937/assets/index-CWqGoFRi.js:3:30201)
-    at async ss.decode (http://localhost:32937/assets/index-CWqGoFRi.js:3:30837)
-    at async SE (http://localhost:32937/assets/index-CWqGoFRi.js:3:333787)
-    at async e.decode (http://localhost:32937/assets/index-CWqGoFRi.js:3:334532)
-    at async cz (http://localhost:32937/assets/index-CWqGoFRi.js:3:520002)
-    at async sz (http://localhost:32937/assets/index-CWqGoFRi.js:3:518912)
-    at async az (http://localhost:32937/assets/index-CWqGoFRi.js:3:517763)
-    at async nz (http://localhost:32937/assets/index-CWqGoFRi.js:3:515631)
-    at async http://localhost:32937/assets/index-CWqGoFRi.js:3:617089
-decoded 0 frames from smoke-rust-4045-11684.hang (vite)
+    at #l (http://localhost:45323/assets/index-CWqGoFRi.js:3:30201)
+    at async ss.decode (http://localhost:45323/assets/index-CWqGoFRi.js:3:30837)
+    at async SE (http://localhost:45323/assets/index-CWqGoFRi.js:3:333787)
+    at async e.decode (http://localhost:45323/assets/index-CWqGoFRi.js:3:334532)
+    at async cz (http://localhost:45323/assets/index-CWqGoFRi.js:3:520002)
+    at async sz (http://localhost:45323/assets/index-CWqGoFRi.js:3:518912)
+    at async az (http://localhost:45323/assets/index-CWqGoFRi.js:3:517763)
+    at async nz (http://localhost:45323/assets/index-CWqGoFRi.js:3:515631)
+    at async http://localhost:45323/assets/index-CWqGoFRi.js:3:617089
+decoded 0 frames from smoke-rust-4055-17939.hang (vite)

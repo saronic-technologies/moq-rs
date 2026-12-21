@@ -8,6 +8,6 @@ subscribe_namespace error: remote error: 386759528
 broadcast discovery failed; broadcasts resolve on request only. Stream: remote error: 386759528
  code: 0,
 
-      at fromTransport (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/error.js:468:16)
+      at fromTransport (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/error.js:491:16)
       at <anonymous> (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/stream.js:184:19)
 

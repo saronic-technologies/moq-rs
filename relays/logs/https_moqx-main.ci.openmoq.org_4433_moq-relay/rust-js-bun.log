@@ -1,6 +1,6 @@
 https://moqx-main.ci.openmoq.org:4433 connected via WebTransport
 https://moqx-main.ci.openmoq.org:4433 negotiated ALPN: moqt-18
-peer SETUP options: vars=[0xa=100, 0x40b54=14125347518137292091, 0xa11c1c=259979879852775422] bytes=[0x7:24B]
+peer SETUP options: vars=[0xa=100, 0x40b54=13384120046151110287, 0xa11c1c=13912729660835088456] bytes=[0x7:24B]
 connected version=moq-transport-18
 subscribe_namespace written: requestId=0
 error: timed out waiting for data
@@ -8,6 +8,6 @@ subscribe_namespace error: remote error: 0
 broadcast discovery failed; broadcasts resolve on request only. Stream: remote error: 0
  code: 0,
 
-      at fromTransport (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/error.js:478:12)
+      at fromTransport (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/error.js:501:12)
       at <anonymous> (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/stream.js:184:19)
 

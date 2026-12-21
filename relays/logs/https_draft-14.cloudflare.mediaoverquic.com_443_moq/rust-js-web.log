@@ -2,14 +2,15 @@
 [page] [video] rendering with Canvas2D: no adapter
 [page] https://draft-14.cloudflare.mediaoverquic.com:443 connected via WebTransport
 [page] https://draft-14.cloudflare.mediaoverquic.com:443 negotiated ALPN: (none)
-[page] connection failed, not retrying: cs: unexpected end of stream
-    at #l (http://localhost:45323/assets/index-CWqGoFRi.js:3:30201)
-    at async ss.decode (http://localhost:45323/assets/index-CWqGoFRi.js:3:30837)
-    at async SE (http://localhost:45323/assets/index-CWqGoFRi.js:3:333787)
-    at async e.decode (http://localhost:45323/assets/index-CWqGoFRi.js:3:334532)
-    at async cz (http://localhost:45323/assets/index-CWqGoFRi.js:3:520002)
-    at async sz (http://localhost:45323/assets/index-CWqGoFRi.js:3:518912)
-    at async az (http://localhost:45323/assets/index-CWqGoFRi.js:3:517763)
-    at async nz (http://localhost:45323/assets/index-CWqGoFRi.js:3:515631)
-    at async http://localhost:45323/assets/index-CWqGoFRi.js:3:617089
-decoded 0 frames from smoke-rust-4055-17939.hang (vite)
+[page] connection failed, not retrying: ms: unexpected end of stream
+    at #l (http://localhost:33509/assets/index-Dfruelk2.js:3:31040)
+    at async ps.decode (http://localhost:33509/assets/index-Dfruelk2.js:3:31676)
+    at async CE (http://localhost:33509/assets/index-Dfruelk2.js:3:369664)
+    at async e.decode (http://localhost:33509/assets/index-Dfruelk2.js:3:370408)
+    at async EV (http://localhost:33509/assets/index-Dfruelk2.js:3:584754)
+    at async Promise.all (index 0)
+    at async TV (http://localhost:33509/assets/index-Dfruelk2.js:3:584234)
+    at async yV (http://localhost:33509/assets/index-Dfruelk2.js:3:582688)
+    at async gV (http://localhost:33509/assets/index-Dfruelk2.js:3:580783)
+    at async http://localhost:33509/assets/index-Dfruelk2.js:3:707618
+decoded 0 frames from smoke-rust-4268-6368.hang (vite)

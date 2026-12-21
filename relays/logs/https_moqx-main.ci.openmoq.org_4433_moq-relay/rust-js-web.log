@@ -3,6 +3,6 @@
 [page] negotiated protocol: moqt-18
 [page] https://moqx-main.ci.openmoq.org:4433 connected via WebTransport
 [page] https://moqx-main.ci.openmoq.org:4433 negotiated ALPN: moqt-18
-[page] peer SETUP options: vars=[0xa=100, 0x40b54=14125347518137292091, 0xa11c1c=12686065498901091668] bytes=[0x7:24B]
+[page] peer SETUP options: vars=[0xa=100, 0x40b54=13384120046151110287, 0xa11c1c=8293872709932607114] bytes=[0x7:24B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4055-12219.hang (vite)
+decoded 0 frames from smoke-rust-4268-5620.hang (vite)

@@ -6,6 +6,6 @@ connected version=moq-transport-18
 subscribe_namespace written: requestId=0
 subscribe_namespace error: SubscribeNamespace rejected: typeId=0x5
 broadcast discovery failed; broadcasts resolve on request only. warn: SubscribeNamespace rejected: typeId=0x5
-      at <anonymous> (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/ietf/subscriber.js:466:31)
+      at <anonymous> (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/ietf/subscriber.js:467:31)
 
 error: timed out waiting for data

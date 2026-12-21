@@ -3,10 +3,10 @@ error: unrecognized subcommand 'avc3'
 Usage: moq import [FLAGS] <SUBCOMMAND>
 
 For more information, try '--help'.
-[vost#0:0/libx264 @ 0x5644b7f80580] Error submitting a packet to the muxer: Broken pipe
+[vost#0:0/libx264 @ 0x55ce59da4580] Error submitting a packet to the muxer: Broken pipe
     Last message repeated 1 times
-[out#0/h264 @ 0x5644b7f80180] Error muxing a packet
-[out#0/h264 @ 0x5644b7f80180] Task finished with error code: -32 (Broken pipe)
-[out#0/h264 @ 0x5644b7f80180] Terminating thread with return code -32 (Broken pipe)
-[out#0/h264 @ 0x5644b7f80180] Error writing trailer: Broken pipe
-[out#0/h264 @ 0x5644b7f80180] Error closing file: Broken pipe
+[out#0/h264 @ 0x55ce59da4180] Error muxing a packet
+[out#0/h264 @ 0x55ce59da4180] Task finished with error code: -32 (Broken pipe)
+[out#0/h264 @ 0x55ce59da4180] Terminating thread with return code -32 (Broken pipe)
+[out#0/h264 @ 0x55ce59da4180] Error writing trailer: Broken pipe
+[out#0/h264 @ 0x55ce59da4180] Error closing file: Broken pipe

@@ -1,1 +1,1 @@
-error: no transport connected: failed to exchange h3 connect: protocol error: expected 200, got: Some(500)
+error: no transport connected: failed to exchange h3 connect: http error status: 500 Internal Server Error

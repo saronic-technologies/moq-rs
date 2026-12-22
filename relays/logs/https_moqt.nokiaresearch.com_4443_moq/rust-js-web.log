@@ -5,4 +5,4 @@
 [page] https://moqt.nokiaresearch.com:4443 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[0x4=1048576, 0x6=64, 0x8=8, 0xa=16] bytes=[0x7:19B, 0x9:1B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4268-11512.hang (vite)
+decoded 0 frames from smoke-rust-4044-22147.hang (vite)

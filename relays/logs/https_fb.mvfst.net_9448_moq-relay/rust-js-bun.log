@@ -1,13 +1,1 @@
-https://fb.mvfst.net:9448 connected via WebTransport
-https://fb.mvfst.net:9448 negotiated ALPN: moqt-18
-peer SETUP options: vars=[] bytes=[0x7:21B]
-connected version=moq-transport-18
-subscribe_namespace written: requestId=0
-error: timed out waiting for data
-subscribe_namespace error: remote error: 386759528
-broadcast discovery failed; broadcasts resolve on request only. Stream: remote error: 386759528
- code: 0,
-
-      at fromTransport (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/error.js:491:16)
-      at <anonymous> (/home/runner/work/moq-rs/moq-rs/test/smoke/clients/js-native/node_modules/@moq/net/stream.js:184:19)
-
+error: no transport connected: failed to exchange h3 connect: http error status: 400 Bad Request

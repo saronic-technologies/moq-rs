@@ -1,1 +1,6 @@
-error: no transport connected: connection error: aborted by peer: the application or application protocol caused the connection to be closed during the handshake
+https://cdn.moq.dev:443 connected via WebTransport
+https://cdn.moq.dev:443 negotiated ALPN: moq-lite-07
+connected version=moq-lite-07
+announced: remove= add=smoke-rust-4044-25864.hang
+announced: synced prefixId=0 sessionClaims=0
+error: timed out waiting for data

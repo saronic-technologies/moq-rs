@@ -5,4 +5,4 @@
 [page] https://fb.mvfst.net:9448 negotiated ALPN: moqt-18
 [page] peer SETUP options: vars=[] bytes=[0x7:21B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4268-19652.hang (vite)
+decoded 0 frames from smoke-rust-4044-25780.hang (vite)

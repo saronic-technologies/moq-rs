@@ -1,4 +1,3 @@
-https://moqt.nokiaresearch.com:4443 WebTransport not open after 500ms; dialing a second
 https://moqt.nokiaresearch.com:4443 connected via WebTransport
 https://moqt.nokiaresearch.com:4443 negotiated ALPN: moqt-22
 peer SETUP options: vars=[0x4=1048576, 0x6=64, 0x8=8, 0xa=16] bytes=[0x7:19B, 0x9:1B]

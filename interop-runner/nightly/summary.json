@@ -5,7 +5,18 @@
       "relay": "moq-dev-rs",
       "version": "draft-18",
       "classification": "at",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "fail",
+      "exit_code": 2,
+      "negotiated_versions": []
+    },
+    {
+      "client": "moq-rs-draft-18",
+      "relay": "moq-dev-rs",
+      "version": "draft-18",
+      "classification": "at",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "fail",
       "exit_code": 2,
@@ -16,7 +27,18 @@
       "relay": "moq-dev-rs",
       "version": "draft-18",
       "classification": "at",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": []
+    },
+    {
+      "client": "moq5",
+      "relay": "moq-dev-rs",
+      "version": "draft-18",
+      "classification": "at",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -27,7 +49,18 @@
       "relay": "moq-dev-rs",
       "version": "draft-18",
       "classification": "at",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": []
+    },
+    {
+      "client": "moqtopus",
+      "relay": "moq-dev-rs",
+      "version": "draft-18",
+      "classification": "at",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "fail",
       "exit_code": 2,
@@ -38,7 +71,20 @@
       "relay": "moq-dev-rs",
       "version": "draft-18",
       "classification": "at",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": [
+        "draft-18"
+      ]
+    },
+    {
+      "client": "moq-playa",
+      "relay": "moq-dev-rs",
+      "version": "draft-18",
+      "classification": "at",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -51,7 +97,18 @@
       "relay": "moq-dev-rs",
       "version": "draft-18",
       "classification": "at",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": []
+    },
+    {
+      "client": "moq-wasm",
+      "relay": "moq-dev-rs",
+      "version": "draft-18",
+      "classification": "at",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -62,7 +119,20 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "fail",
+      "exit_code": 2,
+      "negotiated_versions": [
+        "draft-22"
+      ]
+    },
+    {
+      "client": "aiomoqt",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "fail",
       "exit_code": 2,
@@ -75,7 +145,18 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": []
+    },
+    {
+      "client": "imquic",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -86,7 +167,18 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": []
+    },
+    {
+      "client": "moq-dev-js",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -97,7 +189,18 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": []
+    },
+    {
+      "client": "moq-dev-rs",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -108,7 +211,18 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": []
+    },
+    {
+      "client": "moq-go",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -119,7 +233,18 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "timeout",
+      "exit_code": 124,
+      "negotiated_versions": []
+    },
+    {
+      "client": "moq-mbt",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "fail",
       "exit_code": 2,
@@ -130,7 +255,18 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": []
+    },
+    {
+      "client": "moqlivemock",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -141,7 +277,20 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": [
+        "draft-22"
+      ]
+    },
+    {
+      "client": "moqx",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -154,7 +303,20 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": [
+        "draft-22"
+      ]
+    },
+    {
+      "client": "moxygen",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -167,7 +329,20 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "pass",
+      "exit_code": 0,
+      "negotiated_versions": [
+        "draft-22"
+      ]
+    },
+    {
+      "client": "stitcher-moq",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "pass",
       "exit_code": 0,
@@ -180,7 +355,20 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "fail",
+      "exit_code": 2,
+      "negotiated_versions": [
+        "draft-22"
+      ]
+    },
+    {
+      "client": "stitcher-moq-media",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "fail",
       "exit_code": 2,
@@ -193,7 +381,20 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "fail",
+      "exit_code": 2,
+      "negotiated_versions": [
+        "draft-22"
+      ]
+    },
+    {
+      "client": "moq-net-media-ts",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "fail",
       "exit_code": 2,
@@ -206,7 +407,20 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "fail",
+      "exit_code": 2,
+      "negotiated_versions": [
+        "draft-22"
+      ]
+    },
+    {
+      "client": "xquic-client",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "fail",
       "exit_code": 2,
@@ -219,7 +433,20 @@
       "relay": "moq-dev-rs",
       "version": "draft-22",
       "classification": "ahead",
-      "mode": "docker",
+      "mode": "docker-quic",
+      "target": "moq-interop-relay:local",
+      "status": "fail",
+      "exit_code": 2,
+      "negotiated_versions": [
+        "draft-22"
+      ]
+    },
+    {
+      "client": "quic-zig",
+      "relay": "moq-dev-rs",
+      "version": "draft-22",
+      "classification": "ahead",
+      "mode": "docker-webtransport",
       "target": "moq-interop-relay:local",
       "status": "fail",
       "exit_code": 2,
@@ -245,8 +472,8 @@
       "classification": "at",
       "mode": "docker-quic",
       "target": "ghcr.io/nttcom/moq-wasm/interop-relay:latest",
-      "status": "fail",
-      "exit_code": 2,
+      "status": "pass",
+      "exit_code": 0,
       "negotiated_versions": []
     },
     {
@@ -300,8 +527,8 @@
       "classification": "ahead",
       "mode": "docker",
       "target": "ghcr.io/englishm/moq-interop-runner-imquic-moq-relay:latest",
-      "status": "fail",
-      "exit_code": 2,
+      "status": "pass",
+      "exit_code": 0,
       "negotiated_versions": []
     },
     {
@@ -333,8 +560,8 @@
       "classification": "ahead",
       "mode": "docker",
       "target": "ghcr.io/englishm/moq-interop-runner-quiche-moq-relay:latest",
-      "status": "pass",
-      "exit_code": 0,
+      "status": "fail",
+      "exit_code": 2,
       "negotiated_versions": []
     },
     {
@@ -344,8 +571,8 @@
       "classification": "ahead",
       "mode": "docker-quic",
       "target": "ghcr.io/englishm/moq-interop-runner-xquic-relay:latest",
-      "status": "fail",
-      "exit_code": 2,
+      "status": "pass",
+      "exit_code": 0,
       "negotiated_versions": []
     },
     {
@@ -471,5 +698,5 @@
     }
   ],
   "target_version": "draft-18",
-  "timestamp": "2026-12-22T08:21:42Z"
+  "timestamp": "2026-12-23T08:18:27Z"
 }

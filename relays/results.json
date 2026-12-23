@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T08:29:40Z",
-  "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/51006473568",
+  "generated": "2026-12-23T08:30:00Z",
+  "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/51282305966",
   "registry": "https://raw.githubusercontent.com/englishm/moq-interop-runner/main/implementations.json",
   "pairs": [
     "rust → rust",
@@ -222,7 +222,7 @@
           "status": "FAIL",
           "pub_version": "moq-transport-18",
           "sub_version": "moq-transport-18",
-          "reason": "SUBSCRIBE_OK for video, no objects",
+          "reason": "SUBSCRIBE_OK for video, only headless groups",
           "sub_log": "https_us-west-2.relay.quicr.org_33437_relay/js-web-js-web.log",
           "pub_log": "https_us-west-2.relay.quicr.org_33437_relay/pub-js-web.log"
         },
@@ -495,10 +495,10 @@
           "pub_log": "https_draft-18-interop.cloudflare.mediaoverquic.com_443_moq/pub-rust.log"
         },
         "js-web → rust": {
-          "status": "PASS",
+          "status": "FAIL",
           "pub_version": "moq-transport-18",
           "sub_version": "moq-transport-18",
-          "reason": "",
+          "reason": "connected, nothing subscribed: session error err=protocol violation",
           "sub_log": "https_draft-18-interop.cloudflare.mediaoverquic.com_443_moq/js-web-rust.log",
           "pub_log": "https_draft-18-interop.cloudflare.mediaoverquic.com_443_moq/pub-js-web.log"
         },
@@ -506,7 +506,7 @@
           "status": "FAIL",
           "pub_version": "moq-transport-18",
           "sub_version": "moq-transport-18",
-          "reason": "SUBSCRIBE_OK for catalog.json, no objects",
+          "reason": "SUBSCRIBE_OK for video, no objects",
           "sub_log": "https_draft-18-interop.cloudflare.mediaoverquic.com_443_moq/js-web-js-web.log",
           "pub_log": "https_draft-18-interop.cloudflare.mediaoverquic.com_443_moq/pub-js-web.log"
         },
@@ -638,10 +638,10 @@
           "pub_log": "https_relay.moqtail.dev/pub-rust.log"
         },
         "js-web → rust": {
-          "status": "FAIL",
+          "status": "PASS",
           "pub_version": "moq-transport-22",
           "sub_version": "moq-transport-22",
-          "reason": "connected, nothing subscribed: session error err=protocol violation",
+          "reason": "",
           "sub_log": "https_relay.moqtail.dev/js-web-rust.log",
           "pub_log": "https_relay.moqtail.dev/pub-js-web.log"
         },
@@ -1008,7 +1008,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: Failed to establish a connection to https://quichemoq.dev/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001845us. Timeout:4s num_undecryptable_packets: 0 {}).",
+          "reason": "not connected: Failed to establish a connection to https://quichemoq.dev/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001808us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_quichemoq.dev_443/rust-js-web.log",
           "pub_log": "https_quichemoq.dev_443/pub-rust.log"
         },
@@ -1032,7 +1032,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: Failed to establish a connection to https://quichemoq.dev/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001326us. Timeout:4s num_undecryptable_packets: 0 {}).",
+          "reason": "not connected: Failed to establish a connection to https://quichemoq.dev/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001252us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_quichemoq.dev_443/js-web-js-web.log",
           "pub_log": "https_quichemoq.dev_443/pub-js-web.log"
         },
@@ -1086,7 +1086,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: Failed to establish a connection to https://moq-relay.red5.net:4433/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001542us. Timeout:4s num_undecryptable_packets: 0 {}).",
+          "reason": "not connected: Failed to establish a connection to https://moq-relay.red5.net:4433/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001872us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_moq-relay.red5.net_4433_moq/rust-js-web.log",
           "pub_log": "https_moq-relay.red5.net_4433_moq/pub-rust.log"
         },
@@ -1110,7 +1110,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: Failed to establish a connection to https://moq-relay.red5.net:4433/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4000336us. Timeout:4s num_undecryptable_packets: 0 {}).",
+          "reason": "not connected: Failed to establish a connection to https://moq-relay.red5.net:4433/moq: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001556us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_moq-relay.red5.net_4433_moq/js-web-js-web.log",
           "pub_log": "https_moq-relay.red5.net_4433_moq/pub-js-web.log"
         },
@@ -1295,7 +1295,7 @@
           "status": "FAIL",
           "pub_version": "moq-transport-22",
           "sub_version": "moq-transport-22",
-          "reason": "no SUBSCRIBE_OK for catalog.json: subscribe error: id=2 broadcast=smoke-js-web-4044-15248.hang track=catalog.json error=SUBSCRIBE error: not_supported (code=3) ",
+          "reason": "no SUBSCRIBE_OK for catalog.json: subscribe error: id=2 broadcast=smoke-js-web-4061-9302.hang track=catalog.json error=SUBSCRIBE error: not_supported (code=3) ",
           "sub_log": "https_interop-k7m2-prestage.ove.us-phoenix-1.oci.oraclecloud.com_4443_interop/js-web-js-web.log",
           "pub_log": "https_interop-k7m2-prestage.ove.us-phoenix-1.oci.oraclecloud.com_4443_interop/pub-js-web.log"
         },

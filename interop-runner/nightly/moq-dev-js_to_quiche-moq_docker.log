@@ -4,22 +4,22 @@ Running interop tests...
   Relay:  ghcr.io/englishm/moq-interop-runner-quiche-moq-relay:latest
   Client: ghcr.io/englishm/moq-interop-runner-moq-dev-js-client:latest
   URL:    https://relay:4443
-time="2026-12-23T08:32:48Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-23T08:32:48Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-23T08:32:48Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-23T08:32:48Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
-time="2026-12-23T08:32:48Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
+time="2026-12-24T08:38:29Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-24T08:38:29Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-24T08:38:29Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-24T08:38:29Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
+time="2026-12-24T08:38:29Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
  Container runner-upstream-relay-1 Recreate 
  Container runner-upstream-relay-1 Recreated 
  Container runner-upstream-test-client-1 Recreate 
  Container runner-upstream-test-client-1 Recreated 
 Attaching to relay-1, test-client-1
  Container runner-upstream-relay-1 Starting 
- Container runner-upstream-relay-1 Started 
- Container runner-upstream-relay-1 Waiting 
 relay-1  | Starting quiche-moq relay on port 4443
 relay-1  |   Cert: /certs/cert.pem
 relay-1  |   Key:  /certs/priv.key
+ Container runner-upstream-relay-1 Started 
+ Container runner-upstream-relay-1 Waiting 
  Container runner-upstream-relay-1 Healthy 
  Container runner-upstream-test-client-1 Starting 
  Container runner-upstream-test-client-1 Started 
@@ -32,34 +32,34 @@ test-client-1  | https://relay:4443 negotiated ALPN: moqt-22
 test-client-1  | peer SETUP options: vars=[] bytes=[0x7:27B]
 test-client-1  | ok 1 - setup-only
 test-client-1  |   ---
-test-client-1  |   duration_ms: 104
+test-client-1  |   duration_ms: 193
 test-client-1  |   ...
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moqt-22
 test-client-1  | peer SETUP options: vars=[] bytes=[0x7:27B]
 test-client-1  | ok 2 - announce-only
 test-client-1  |   ---
-test-client-1  |   duration_ms: 508
+test-client-1  |   duration_ms: 511
 test-client-1  |   ...
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moqt-22
 test-client-1  | peer SETUP options: vars=[] bytes=[0x7:27B]
 test-client-1  | ok 3 - publish-namespace-done
 test-client-1  |   ---
-test-client-1  |   duration_ms: 705
+test-client-1  |   duration_ms: 709
 test-client-1  |   ...
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moqt-22
 test-client-1  | peer SETUP options: vars=[] bytes=[0x7:27B]
+test-client-1  | subscribe_namespace written: requestId=0
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moqt-22
-test-client-1  | subscribe_namespace written: requestId=0
 test-client-1  | peer SETUP options: vars=[] bytes=[0x7:27B]
-test-client-1  | announced: broadcast=moq-test/interop/subscribe-namespace-lifecycle/9a204b482c101c7894e0f51f09881d6f active=true
-test-client-1  | announced: broadcast=moq-test/interop/subscribe-namespace-lifecycle/9a204b482c101c7894e0f51f09881d6f active=false
+test-client-1  | announced: broadcast=moq-test/interop/subscribe-namespace-lifecycle/e8c460073f5e694902e55f3d7d4e971e active=true
+test-client-1  | announced: broadcast=moq-test/interop/subscribe-namespace-lifecycle/e8c460073f5e694902e55f3d7d4e971e active=false
 test-client-1  | ok 4 - subscribe-namespace-lifecycle
 test-client-1  |   ---
-test-client-1  |   duration_ms: 15
+test-client-1  |   duration_ms: 16
 test-client-1  |   test_spec_revision: 1
 test-client-1  |   ...
 test-client-1  | https://relay:4443 connected via WebTransport
@@ -68,7 +68,7 @@ test-client-1  | peer SETUP options: vars=[] bytes=[0x7:27B]
 test-client-1  | subscribe_namespace written: requestId=0
 test-client-1  | ok 5 - subscribe-error
 test-client-1  |   ---
-test-client-1  |   duration_ms: 306
+test-client-1  |   duration_ms: 311
 test-client-1  |   ...
 test-client-1  | subscribe_namespace error: connection error: closed (source=session)
 test-client-1  | broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
@@ -118,7 +118,7 @@ test-client-1  | publish ok: broadcast=moq-test/interop track=test-track
 test-client-1  | subscribe ok: id=2 broadcast=moq-test/interop track=test-track
 test-client-1  | ok 6 - announce-subscribe
 test-client-1  |   ---
-test-client-1  |   duration_ms: 329
+test-client-1  |   duration_ms: 343
 test-client-1  |   ...
 test-client-1  | announced: broadcast=moq-test/interop active=false
 test-client-1  | subscribe error: id=2 broadcast=moq-test/interop track=test-track error=publish done: status=0x4 reason=Publisher is gone
@@ -171,7 +171,7 @@ test-client-1  | publish ok: broadcast=moq-test/interop track=test-track
 test-client-1  | subscribe ok: id=2 broadcast=moq-test/interop track=test-track
 test-client-1  | ok 7 - subscribe-before-announce
 test-client-1  |   ---
-test-client-1  |   duration_ms: 517
+test-client-1  |   duration_ms: 525
 test-client-1  |   ...
 test-client-1  | announced: broadcast=moq-test/interop active=false
 test-client-1  | subscribe error: id=2 broadcast=moq-test/interop track=test-track error=publish done: status=0x4 reason=Publisher is gone
@@ -217,16 +217,16 @@ test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moqt-22
 test-client-1  | peer SETUP options: vars=[] bytes=[0x7:27B]
 test-client-1  | subscribe_namespace written: requestId=0
-test-client-1  | announced: broadcast=moq-test/data-subgroup-basic/005f5db2c3882277174be24971b08651 active=true
-test-client-1  | subscribe start: id=2 broadcast=moq-test/data-subgroup-basic/005f5db2c3882277174be24971b08651/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | subscribe written: id=2 broadcast=moq-test/data-subgroup-basic/005f5db2c3882277174be24971b08651/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | publish ok: broadcast=moq-test/data-subgroup-basic/005f5db2c3882277174be24971b08651/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | subscribe ok: id=2 broadcast=moq-test/data-subgroup-basic/005f5db2c3882277174be24971b08651/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | publish done: broadcast=moq-test/data-subgroup-basic/005f5db2c3882277174be24971b08651/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | subscribe error: id=2 broadcast=moq-test/data-subgroup-basic/005f5db2c3882277174be24971b08651/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track error=publish done: status=0x4 reason=Publisher is gone
+test-client-1  | announced: broadcast=moq-test/data-subgroup-basic/8fd64ae018ceeb84a2c19e28cfbb83eb active=true
+test-client-1  | subscribe start: id=2 broadcast=moq-test/data-subgroup-basic/8fd64ae018ceeb84a2c19e28cfbb83eb/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | subscribe written: id=2 broadcast=moq-test/data-subgroup-basic/8fd64ae018ceeb84a2c19e28cfbb83eb/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | publish ok: broadcast=moq-test/data-subgroup-basic/8fd64ae018ceeb84a2c19e28cfbb83eb/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | subscribe ok: id=2 broadcast=moq-test/data-subgroup-basic/8fd64ae018ceeb84a2c19e28cfbb83eb/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | publish done: broadcast=moq-test/data-subgroup-basic/8fd64ae018ceeb84a2c19e28cfbb83eb/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | subscribe error: id=2 broadcast=moq-test/data-subgroup-basic/8fd64ae018ceeb84a2c19e28cfbb83eb/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track error=publish done: status=0x4 reason=Publisher is gone
 test-client-1  | not ok 8 - data-subgroup-basic
 test-client-1  |   ---
-test-client-1  |   duration_ms: 53
+test-client-1  |   duration_ms: 185
 test-client-1  |   test_spec_revision: 2
 test-client-1  |   message: "publish done: status=0x4 reason=Publisher is gone"
 test-client-1  |   ...

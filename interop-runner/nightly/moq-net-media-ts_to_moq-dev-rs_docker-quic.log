@@ -4,22 +4,22 @@ Running interop tests...
   Relay:  moq-interop-relay:local
   Client: ghcr.io/englishm/moq-interop-runner-moq-net-media-ts-client:latest
   URL:    moqt://relay:4443
-time="2026-12-23T08:28:27Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-23T08:28:27Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-23T08:28:27Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-23T08:28:27Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
-time="2026-12-23T08:28:27Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
+time="2026-12-24T08:34:00Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-24T08:34:00Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-24T08:34:00Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-24T08:34:00Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
+time="2026-12-24T08:34:00Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
  Container runner-upstream-test-client-1 Recreate 
  Container runner-upstream-test-client-1 Recreated 
 Attaching to relay-1, test-client-1
  Container runner-upstream-relay-1 Starting 
  Container runner-upstream-relay-1 Started 
  Container runner-upstream-relay-1 Waiting 
-relay-1  | [2m2026-12-23T08:28:27.655069Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
-relay-1  | [2m2026-12-23T08:28:27.655087Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
-relay-1  | [2m2026-12-23T08:28:27.655302Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m3818269566586174
-relay-1  | [2m2026-12-23T08:28:27.655342Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m listening [3maddr[0m[2m=[0m[::]:4443 [3mkind[0m[2m=[0m"quic"
-relay-1  | [2m2026-12-23T08:28:27.655433Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
+relay-1  | [2m2026-12-24T08:34:01.175620Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
+relay-1  | [2m2026-12-24T08:34:01.175641Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
+relay-1  | [2m2026-12-24T08:34:01.175925Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m507551126633444
+relay-1  | [2m2026-12-24T08:34:01.175986Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m listening [3maddr[0m[2m=[0m[::]:4443 [3mkind[0m[2m=[0m"quic"
+relay-1  | [2m2026-12-24T08:34:01.176101Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
  Container runner-upstream-relay-1 Healthy 
  Container runner-upstream-test-client-1 Starting 
  Container runner-upstream-test-client-1 Started 
@@ -29,14 +29,14 @@ test-client-1  | # Relay: moqt://relay:4443
 test-client-1  | # Offered: moq-transport-22, moq-transport-21, moq-transport-20, moq-transport-19, moq-transport-18
 test-client-1  | # Fixture: mpeg-ts 20015 ms, 2000000 b/s, 26616 packets (2771 null); moq-dev-m2ts 20 groups, 1019 objects
 test-client-1  | 1..2
-relay-1        | [2m2026-12-23T08:28:33.279086Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"a6c5ffc1aac0cf20e68f8046f5af7e04" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-23T08:28:33.279184Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"a6c5ffc1aac0cf20e68f8046f5af7e04" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
-relay-1        | [2m2026-12-23T08:28:33.582247Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"ce3c458edd4b9cd5479fd83878c13592" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-23T08:28:33.582324Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"ce3c458edd4b9cd5479fd83878c13592" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
-relay-1        | [2m2026-12-23T08:28:54.103054Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"ce3c458edd4b9cd5479fd83878c13592" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-23T08:28:54.103171Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"ce3c458edd4b9cd5479fd83878c13592" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m1 [3merr[0m[2m=[0mcancelled
-relay-1        | [2m2026-12-23T08:28:54.204181Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"a6c5ffc1aac0cf20e68f8046f5af7e04" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-23T08:28:54.204583Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"a6c5ffc1aac0cf20e68f8046f5af7e04" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m0 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-24T08:34:06.846657Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"863ab5326d848c607e1ae17d69af4168" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-24T08:34:06.846760Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"863ab5326d848c607e1ae17d69af4168" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-24T08:34:07.149964Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"2a02445485016ddfad66a81667b9e25f" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-24T08:34:07.150042Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"2a02445485016ddfad66a81667b9e25f" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-24T08:34:27.672267Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"2a02445485016ddfad66a81667b9e25f" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-24T08:34:27.672389Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"2a02445485016ddfad66a81667b9e25f" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m1 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-24T08:34:27.773302Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"863ab5326d848c607e1ae17d69af4168" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-24T08:34:27.773452Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"863ab5326d848c607e1ae17d69af4168" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m0 [3merr[0m[2m=[0mcancelled
 test-client-1  | # Subtest: ts-carriage-integrity
 test-client-1  |     1..9
 test-client-1  |     ok 1 - catalog (equal to the published catalog, 65 bytes)
@@ -50,7 +50,7 @@ test-client-1  |     ok 8 - psi-unchanged (PAT and 1 PMT(s) as in the fixture)
 test-client-1  |     ok 9 - group-starts (20 groups, each at a random access point)
 test-client-1  | not ok 1 - ts-carriage-integrity
 test-client-1  |   ---
-test-client-1  |   duration_ms: 22899
+test-client-1  |   duration_ms: 23549
 test-client-1  |   implementation_version: "0.1.0"
 test-client-1  |   test_spec_revision: 1
 test-client-1  |   media_format: "mpeg-ts"
@@ -64,10 +64,10 @@ test-client-1  |     subscriber:
 test-client-1  |       moqt_version: "moqt-22"
 test-client-1  |       transport: "quic"
 test-client-1  |       alpn: "moqt-22"
-test-client-1  |   run_id: "f1d27c0d5a6cc232835268d2baa250b8"
-test-client-1  |   namespace: "moq-test/ts-carriage-integrity/f1d27c0d5a6cc232835268d2baa250b8"
+test-client-1  |   run_id: "0ac128a038e82bc30b44ecf3086aae4d"
+test-client-1  |   namespace: "moq-test/ts-carriage-integrity/0ac128a038e82bc30b44ecf3086aae4d"
 test-client-1  |   catalog_ms: 1
-test-client-1  |   join_offset_ms: -501
+test-client-1  |   join_offset_ms: -502
 test-client-1  |   track_end: "finished"
 test-client-1  |   ts_packets_received: 26587
 test-client-1  |   ts_null_packets_received: 2747
@@ -84,21 +84,21 @@ test-client-1  |   ts_expected_frames: "video 500, audio 939"
 test-client-1  |   ts_continuity_first: "* new TSDuck version 3.46-5001 is available (yours is 3.45-4798), use 'tsversion --upgrade' or see https://tsduck.io/"
 test-client-1  |   message: "continuity: 1 TSDuck continuity reports"
 test-client-1  |   ...
-relay-1        | [2m2026-12-23T08:28:56.156395Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"1b7e2921596c9776d077ec5816c2e95c" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-23T08:28:56.156471Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"1b7e2921596c9776d077ec5816c2e95c" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
-relay-1        | [2m2026-12-23T08:29:02.960350Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"7edfdb34f33431bec6f1499d519ed1df" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-23T08:29:02.960418Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"7edfdb34f33431bec6f1499d519ed1df" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
-relay-1        | [2m2026-12-23T08:29:04.961355Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"7edfdb34f33431bec6f1499d519ed1df" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-23T08:29:04.961448Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"7edfdb34f33431bec6f1499d519ed1df" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m3 [3merr[0m[2m=[0mcancelled
-relay-1        | [2m2026-12-23T08:29:16.473289Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"1b7e2921596c9776d077ec5816c2e95c" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-23T08:29:16.473473Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51302 [3msession[0m[2m=[0m"1b7e2921596c9776d077ec5816c2e95c" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m2 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-24T08:34:30.356869Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"9c7e5ed9d32bed9d0288e0578479ed20" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-24T08:34:30.356942Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"9c7e5ed9d32bed9d0288e0578479ed20" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-24T08:34:37.160953Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"83a8af313105b031f9b6210201b9d686" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-24T08:34:37.161017Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"83a8af313105b031f9b6210201b9d686" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-24T08:34:39.165229Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"83a8af313105b031f9b6210201b9d686" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-24T08:34:39.165306Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"83a8af313105b031f9b6210201b9d686" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m3 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-24T08:34:50.673590Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"9c7e5ed9d32bed9d0288e0578479ed20" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-24T08:34:50.673760Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50200 [3msession[0m[2m=[0m"9c7e5ed9d32bed9d0288e0578479ed20" [3mimplementation[0m[2m=[0m"moq-lite-rs"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m2 [3merr[0m[2m=[0mcancelled
 test-client-1  | # Subtest: ts-late-subscriber
 test-client-1  |     1..10
 test-client-1  |     ok 1 - catalog (equal to the published catalog, 65 bytes)
-test-client-1  |     not ok 2 - byte-identical (ends at fixture packet 11192, before the fixture's end)
-test-client-1  |     ok 3 - ordering (20 objects in groups 8-8, in order)
-test-client-1  |     not ok 4 - decode (video 10, audio 24 frames from packet 0, not as the fixture predicts)
-test-client-1  |     ok 5 - packet-alignment (530 packets)
+test-client-1  |     not ok 2 - byte-identical (ends at fixture packet 11290, before the fixture's end)
+test-client-1  |     not ok 3 - ordering (group 8 object 0 received twice)
+test-client-1  |     not ok 4 - decode (video 12, audio 24 frames from packet 0, not as the fixture predicts)
+test-client-1  |     ok 5 - packet-alignment (637 packets)
 test-client-1  |     ok 6 - transport-errors (0 packets with transport_error_indicator set)
 test-client-1  |     not ok 7 - continuity (1 TSDuck continuity reports)
 test-client-1  |     ok 8 - psi-unchanged (PAT and 1 PMT(s) as in the fixture)
@@ -106,7 +106,7 @@ test-client-1  |     ok 9 - group-starts (1 groups, each at a random access poin
 test-client-1  |     ok 10 - join-point (lowest group 8, with group 8 open at the SUBSCRIBE)
 test-client-1  | not ok 2 - ts-late-subscriber
 test-client-1  |   ---
-test-client-1  |   duration_ms: 21418
+test-client-1  |   duration_ms: 21501
 test-client-1  |   implementation_version: "0.1.0"
 test-client-1  |   test_spec_revision: 1
 test-client-1  |   media_format: "mpeg-ts"
@@ -120,26 +120,26 @@ test-client-1  |     subscriber:
 test-client-1  |       moqt_version: "moqt-22"
 test-client-1  |       transport: "quic"
 test-client-1  |       alpn: "moqt-22"
-test-client-1  |   run_id: "c459043f1c374efcec52bb45b622af50"
-test-client-1  |   namespace: "moq-test/ts-late-subscriber/c459043f1c374efcec52bb45b622af50"
+test-client-1  |   run_id: "7b9a679afea8131b8ef9b5a991cebb6c"
+test-client-1  |   namespace: "moq-test/ts-late-subscriber/7b9a679afea8131b8ef9b5a991cebb6c"
 test-client-1  |   catalog_ms: 0
 test-client-1  |   join_offset_ms: 8501
 test-client-1  |   join_group: 8
 test-client-1  |   join_group_ok: 8
 test-client-1  |   track_end: "the relay ended the subscription with REQUEST_ERROR (remote error: code=0)"
-test-client-1  |   ts_packets_received: 530
-test-client-1  |   ts_null_packets_received: 31
+test-client-1  |   ts_packets_received: 637
+test-client-1  |   ts_null_packets_received: 57
 test-client-1  |   first_mismatch:
-test-client-1  |     packet: 530
-test-client-1  |     expected: "PID 0x0100 CC 0"
+test-client-1  |     packet: 637
+test-client-1  |     expected: "PID 0x0100 CC 15"
 test-client-1  |   groups_received: 1
-test-client-1  |   objects_received: 20
-test-client-1  |   bytes_received: 99640
+test-client-1  |   objects_received: 72
+test-client-1  |   bytes_received: 359268
 test-client-1  |   first_group: 8
 test-client-1  |   last_group: 8
 test-client-1  |   ts_first_object: 0
 test-client-1  |   ts_decode_start_packet: 0
-test-client-1  |   ts_decoded_frames: "video 10, audio 24"
+test-client-1  |   ts_decoded_frames: "video 12, audio 24"
 test-client-1  |   ts_expected_frames: "video 300, audio 571"
 test-client-1  |   ts_continuity_first: "* new TSDuck version 3.46-5001 is available (yours is 3.45-4798), use 'tsversion --upgrade' or see https://tsduck.io/"
 test-client-1  |   message: "the relay ended the subscription with REQUEST_ERROR (remote error: code=0)"
@@ -149,8 +149,8 @@ test-client-1  |   ...
  Container runner-upstream-test-client-1 Stopping 
  Container runner-upstream-test-client-1 Stopped 
  Container runner-upstream-relay-1 Stopping 
-relay-1        | [2m2026-12-23T08:29:17.861221Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m shutdown signal received; draining sessions (signal again to exit immediately) [3mwindow[0m[2m=[0m10s
-relay-1        | [2m2026-12-23T08:29:17.861249Z[0m [32m INFO[0m [2mmoq_relay::shutdown[0m[2m:[0m drain ended with every session gone; exiting [3melapsed[0m[2m=[0m771ns
+relay-1        | [2m2026-12-24T08:34:52.166488Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m shutdown signal received; draining sessions (signal again to exit immediately) [3mwindow[0m[2m=[0m10s
+relay-1        | [2m2026-12-24T08:34:52.166507Z[0m [32m INFO[0m [2mmoq_relay::shutdown[0m[2m:[0m drain ended with every session gone; exiting [3melapsed[0m[2m=[0m752ns
  Container runner-upstream-relay-1 Stopped 
 [Krelay-1 exited with code 0
 

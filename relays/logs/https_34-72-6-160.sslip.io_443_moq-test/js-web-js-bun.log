@@ -1,11 +1,12 @@
+https://34-72-6-160.sslip.io:443 WebTransport not open after 500ms; dialing a second
 https://34-72-6-160.sslip.io:443 connected via WebTransport
 https://34-72-6-160.sslip.io:443 negotiated ALPN: moq-lite-06
 connected version=moq-lite-06
-announced: prefix=smoke-js-web-4061-5278.hang
+announced: prefix=smoke-js-web-4254-724.hang
 announce: prefix=
-announced: broadcast=smoke-js-web-4061-5278.hang active=true identity=5e1b9cc295458f51bbaff6f99582b7ed
+announced: broadcast=smoke-js-web-4254-724.hang active=true identity=e7c6a982c00fb07b91e4038ee0152d89
 error: Subscription priority and order are unsupported; set them on each range
-probe stream error WebTransportError {
+broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
   source: "session",
   streamErrorCode: null,
   code: 0,
@@ -38,7 +39,7 @@ probe stream error WebTransportError {
   DATA_CLONE_ERR: 25,
   toString: [Function: toString],
 }
-broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
+probe stream error WebTransportError {
   source: "session",
   streamErrorCode: null,
   code: 0,

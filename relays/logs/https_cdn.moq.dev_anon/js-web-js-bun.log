@@ -1,6 +1,6 @@
 https://cdn.moq.dev:443 connected via WebTransport
 https://cdn.moq.dev:443 negotiated ALPN: moq-lite-07
 connected version=moq-lite-07
-announced: remove= add=smoke-js-web-4061-24357.hang
+announced: remove= add=smoke-js-web-4254-27981.hang
 announced: synced prefixId=0 sessionClaims=0
 error: Subscription priority and order are unsupported; set them on each range

@@ -1,6 +1,6 @@
 https://moqx-main.ci.openmoq.org:4433 connected via WebTransport
 https://moqx-main.ci.openmoq.org:4433 negotiated ALPN: moqt-18
-peer SETUP options: vars=[0xa=100, 0x40b54=6482762353742116437, 0xa11c1c=8294946036058097068] bytes=[0x7:24B]
+peer SETUP options: vars=[0xa=100, 0x40b54=14152256943832141492, 0xa11c1c=11071305907829711596] bytes=[0x7:24B]
 connected version=moq-transport-18
 subscribe_namespace written: requestId=0
 error: timed out waiting for data

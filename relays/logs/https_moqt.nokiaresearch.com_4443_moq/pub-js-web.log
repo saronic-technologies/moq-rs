@@ -1,12 +1,13 @@
-publishing smoke-js-web-4061-23072.hang (fake camera, vite) to https://moqt.nokiaresearch.com:4443/moq
+publishing smoke-js-web-4254-17049.hang (fake camera, vite) to https://moqt.nokiaresearch.com:4443/moq
 [page] audio encoder delay opus 48000 312 samples
 [page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
-[page] https://moqt.nokiaresearch.com:4443 WebTransport not open after 500ms; dialing a second
 [page] negotiated protocol: moqt-22
 [page] https://moqt.nokiaresearch.com:4443 connected via WebTransport
 [page] https://moqt.nokiaresearch.com:4443 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[0x4=1048576, 0x6=64, 0x8=8, 0xa=16] bytes=[0x7:19B, 0x9:1B]
-[page] publish ok: broadcast=smoke-js-web-4061-23072.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4061-23072.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4061-23072.hang track=audio
-[page] publish ok: broadcast=smoke-js-web-4061-23072.hang track=video
+[page] publish ok: broadcast=smoke-js-web-4254-17049.hang track=catalog.json
+[page] publish ok: broadcast=smoke-js-web-4254-17049.hang track=catalog.json
+[page] publish ok: broadcast=smoke-js-web-4254-17049.hang track=audio
+[page] publish ok: broadcast=smoke-js-web-4254-17049.hang track=video
+[page] publish ok: broadcast=smoke-js-web-4254-17049.hang track=audio
+[page] publish ok: broadcast=smoke-js-web-4254-17049.hang track=video

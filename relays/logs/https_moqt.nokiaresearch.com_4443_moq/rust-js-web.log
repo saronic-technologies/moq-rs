@@ -1,8 +1,9 @@
 [page] No available adapters.
 [page] [video] rendering with Canvas2D: no adapter
+[page] https://moqt.nokiaresearch.com:4443 WebTransport not open after 500ms; dialing a second
 [page] negotiated protocol: moqt-22
 [page] https://moqt.nokiaresearch.com:4443 connected via WebTransport
 [page] https://moqt.nokiaresearch.com:4443 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[0x4=1048576, 0x6=64, 0x8=8, 0xa=16] bytes=[0x7:19B, 0x9:1B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4254-30238.hang (vite)
+decoded 0 frames from smoke-rust-4275-31416.hang (vite)

@@ -1,6 +1,6 @@
 https://aiomoqt-relay.marzresearch.net:4443 connected via WebTransport
 https://aiomoqt-relay.marzresearch.net:4443 negotiated ALPN: moqt-22
-peer SETUP options: vars=[0x6=16, 0xa11c1c=1222328576173979370] bytes=[0x7:33B]
+peer SETUP options: vars=[0x6=16, 0xa11c1c=6716578595398252129] bytes=[0x7:33B]
 connected version=moq-transport-22
 subscribe_namespace written: requestId=0
 error: timed out waiting for data

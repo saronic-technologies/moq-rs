@@ -1,23 +1,25 @@
-publishing smoke-js-web-4254-27981.hang (fake camera, vite) to https://cdn.moq.dev/anon
+publishing smoke-js-web-4275-1498.hang (fake camera, vite) to https://cdn.moq.dev/anon
 [page] negotiated protocol: moq-lite-07
 [page] https://cdn.moq.dev:443 connected via WebTransport
 [page] https://cdn.moq.dev:443 negotiated ALPN: moq-lite-07
 [page] audio encoder delay opus 48000 312 samples
 [page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
-[page] announce: broadcast=smoke-js-web-4254-27981.hang active=true identity=63193b229ca043ab7d4a602a012c84f2
-[page] publish ok: broadcast=smoke-js-web-4254-27981.hang track=catalog.json
-[page] track info: broadcast=smoke-js-web-4254-27981.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4254-27981.hang track=video
-[page] track info: broadcast=smoke-js-web-4254-27981.hang track=video
-[page] track info: broadcast=smoke-js-web-4254-27981.hang track=audio
-[page] publish ok: broadcast=smoke-js-web-4254-27981.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4254-27981.hang track=catalog.json
-[page] subscribe update: broadcast=smoke-js-web-4254-27981.hang track=catalog.json
-[page] subscribe update: broadcast=smoke-js-web-4254-27981.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4254-27981.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4254-27981.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4254-27981.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4254-27981.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4254-27981.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4254-27981.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4254-27981.hang track=video
+[page] announce: broadcast=smoke-js-web-4275-1498.hang active=true identity=8401d228be55759143bd1bfcd3ce426b
+[page] publish ok: broadcast=smoke-js-web-4275-1498.hang track=catalog.json
+[page] track info: broadcast=smoke-js-web-4275-1498.hang track=catalog.json
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=catalog.json
+[page] track info: broadcast=smoke-js-web-4275-1498.hang track=video
+[page] track info: broadcast=smoke-js-web-4275-1498.hang track=audio
+[page] publish ok: broadcast=smoke-js-web-4275-1498.hang track=audio
+[page] publish ok: broadcast=smoke-js-web-4275-1498.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=catalog.json
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=catalog.json
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=catalog.json
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-4275-1498.hang track=video

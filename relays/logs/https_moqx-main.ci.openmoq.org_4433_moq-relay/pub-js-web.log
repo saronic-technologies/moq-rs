@@ -1,19 +1,10 @@
-publishing smoke-js-web-4254-28143.hang (fake camera, vite) to https://moqx-main.ci.openmoq.org:4433/moq-relay
+publishing smoke-js-web-4275-17471.hang (fake camera, vite) to https://moqx-main.ci.openmoq.org:4433/moq-relay
 [page] negotiated protocol: moqt-18
 [page] https://moqx-main.ci.openmoq.org:4433 connected via WebTransport
 [page] https://moqx-main.ci.openmoq.org:4433 negotiated ALPN: moqt-18
-[page] peer SETUP options: vars=[0xa=100, 0x40b54=14152256943832141492, 0xa11c1c=3143816847271546436] bytes=[0x7:24B]
+[page] peer SETUP options: vars=[0xa=100, 0x40b54=6522696570451451424, 0xa11c1c=16371897032198880753] bytes=[0x7:24B]
 [page] audio encoder delay opus 48000 312 samples
 [page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
-[page] publish ok: broadcast=smoke-js-web-4254-28143.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4254-28143.hang track=video
-[page] publish ok: broadcast=smoke-js-web-4254-28143.hang track=audio
-[page] publish done: broadcast=smoke-js-web-4254-28143.hang track=catalog.json
-[page] publish done: broadcast=smoke-js-web-4254-28143.hang track=audio
-[page] error processing bidi stream Stream: remote error: 1
-    at rn (http://localhost:40029/assets/index-BO2Aadc3.js:3:12400)
-    at http://localhost:40029/assets/index-BO2Aadc3.js:3:30087
-    at async #c (http://localhost:40029/assets/index-BO2Aadc3.js:3:30056)
-    at async Ni.done (http://localhost:40029/assets/index-BO2Aadc3.js:3:32592)
-    at async um (http://localhost:40029/assets/connection-CIa_bQtf.js:1:38987)
-    at async #f (http://localhost:40029/assets/connection-CIa_bQtf.js:1:40874)
+[page] publish ok: broadcast=smoke-js-web-4275-17471.hang track=catalog.json
+[page] publish ok: broadcast=smoke-js-web-4275-17471.hang track=video
+[page] publish ok: broadcast=smoke-js-web-4275-17471.hang track=audio

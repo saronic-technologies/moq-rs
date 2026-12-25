@@ -1,6 +1,6 @@
 https://cdn.moq.dev:443 connected via WebTransport
 https://cdn.moq.dev:443 negotiated ALPN: moq-lite-07
 connected version=moq-lite-07
-announced: remove= add=smoke-rust-4254-15594.hang
+announced: remove= add=smoke-rust-4275-8684.hang
 announced: synced prefixId=0 sessionClaims=0
 error: timed out waiting for data

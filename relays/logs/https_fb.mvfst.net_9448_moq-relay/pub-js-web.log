@@ -1,10 +1,10 @@
-publishing smoke-js-web-4254-22603.hang (fake camera, vite) to https://fb.mvfst.net:9448/moq-relay
-[page] negotiated protocol: moqt-18
-[page] https://fb.mvfst.net:9448 connected via WebTransport
-[page] https://fb.mvfst.net:9448 negotiated ALPN: moqt-18
-[page] peer SETUP options: vars=[] bytes=[0x7:21B]
+publishing smoke-js-web-4275-10167.hang (fake camera, vite) to https://fb.mvfst.net:9448/moq-relay
+[page] Failed to establish a connection to https://fb.mvfst.net:9448/moq-relay: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_TLS_CERTIFICATE_UNKNOWN (TLS handshake failure (ENCRYPTION_HANDSHAKE) 46: certificate unknown. SSLErrorStack:[handshake.cc:320] error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED).
 [page] audio encoder delay opus 48000 312 samples
 [page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
-[page] publish ok: broadcast=smoke-js-web-4254-22603.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4254-22603.hang track=video
-[page] publish ok: broadcast=smoke-js-web-4254-22603.hang track=audio
+[page] connection failed, not retrying: Error: no transport connected: WebSocket is disabled for this relay; Opening handshake failed.
+    at http://localhost:35401/assets/index-CkAgm7Oa.js:3:582931
+    at async rC (http://localhost:35401/assets/index-CkAgm7Oa.js:3:582790)
+    at async nC (http://localhost:35401/assets/index-CkAgm7Oa.js:3:581673)
+    at async zS (http://localhost:35401/assets/index-CkAgm7Oa.js:3:580009)
+    at async http://localhost:35401/assets/index-CkAgm7Oa.js:3:706799

@@ -235,9 +235,11 @@
       "classification": "ahead",
       "mode": "docker-quic",
       "target": "moq-interop-relay:local",
-      "status": "timeout",
-      "exit_code": 124,
-      "negotiated_versions": []
+      "status": "fail",
+      "exit_code": 2,
+      "negotiated_versions": [
+        "draft-22"
+      ]
     },
     {
       "client": "moq-mbt",
@@ -698,5 +700,5 @@
     }
   ],
   "target_version": "draft-18",
-  "timestamp": "2026-12-25T08:19:04Z"
+  "timestamp": "2026-12-26T08:19:02Z"
 }

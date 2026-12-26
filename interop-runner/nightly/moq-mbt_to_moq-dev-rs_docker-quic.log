@@ -4,66 +4,1123 @@ Running interop tests...
   Relay:  moq-interop-relay:local
   Client: ghcr.io/ojii3/moq-mbt-interop-client:latest
   URL:    moqt://relay:4443
-time="2026-12-25T08:22:54Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-25T08:22:54Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-25T08:22:54Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-25T08:22:54Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
-time="2026-12-25T08:22:54Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
+time="2026-12-26T08:22:49Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-26T08:22:49Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-26T08:22:49Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-26T08:22:49Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
+time="2026-12-26T08:22:49Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
  Container runner-upstream-test-client-1 Recreate 
  Container runner-upstream-test-client-1 Recreated 
 Attaching to relay-1, test-client-1
  Container runner-upstream-relay-1 Starting 
  Container runner-upstream-relay-1 Started 
  Container runner-upstream-relay-1 Waiting 
-relay-1  | [2m2026-12-25T08:22:54.730179Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
-relay-1  | [2m2026-12-25T08:22:54.730193Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
-relay-1  | [2m2026-12-25T08:22:54.730409Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m1122704125306489
-relay-1  | [2m2026-12-25T08:22:54.730447Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m listening [3maddr[0m[2m=[0m[::]:4443 [3mkind[0m[2m=[0m"quic"
-relay-1  | [2m2026-12-25T08:22:54.730541Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
+relay-1  | [2m2026-12-26T08:22:49.381332Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
+relay-1  | [2m2026-12-26T08:22:49.381348Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
+relay-1  | [2m2026-12-26T08:22:49.381612Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m3129459251602312
+relay-1  | [2m2026-12-26T08:22:49.381669Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m listening [3maddr[0m[2m=[0m[::]:4443 [3mkind[0m[2m=[0m"quic"
+relay-1  | [2m2026-12-26T08:22:49.381775Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
  Container runner-upstream-relay-1 Healthy 
  Container runner-upstream-test-client-1 Starting 
  Container runner-upstream-test-client-1 Started 
-relay-1  | [2m2026-12-25T08:23:00.348996Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51351 [3msession[0m[2m=[0m"eeaef8bc87628530cd7be2e4b809b193" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1  | [2m2026-12-25T08:23:00.349114Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51351 [3msession[0m[2m=[0m"eeaef8bc87628530cd7be2e4b809b193" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1  | [2m2026-12-26T08:22:55.065011Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46033 [3msession[0m[2m=[0m"44910d9bcbdc86e8263773660bcb4c9d" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1  | [2m2026-12-26T08:22:55.065133Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46033 [3msession[0m[2m=[0m"44910d9bcbdc86e8263773660bcb4c9d" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
 test-client-1  | MoQT Draft 22 SETUP complete (7 options)
-relay-1        | [2m2026-12-25T08:23:00.349595Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51351 [3msession[0m[2m=[0m"eeaef8bc87628530cd7be2e4b809b193" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-25T08:23:00.349662Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51351 [3msession[0m[2m=[0m"eeaef8bc87628530cd7be2e4b809b193" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m0 [3merr[0m[2m=[0mcancelled
-relay-1        | [2m2026-12-25T08:23:00.373453Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44746 [3msession[0m[2m=[0m"b58a1bff5d51607a5e454db65557ca6b" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-25T08:23:00.373509Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44746 [3msession[0m[2m=[0m"b58a1bff5d51607a5e454db65557ca6b" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-26T08:22:55.065648Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46033 [3msession[0m[2m=[0m"44910d9bcbdc86e8263773660bcb4c9d" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.065731Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46033 [3msession[0m[2m=[0m"44910d9bcbdc86e8263773660bcb4c9d" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m0 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.085152Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:53768 [3msession[0m[2m=[0m"d3db9899ba39b5eaad1ab4f6dc46bbda" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.085201Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:53768 [3msession[0m[2m=[0m"d3db9899ba39b5eaad1ab4f6dc46bbda" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
 test-client-1  | MoQT Draft 22 SETUP complete (7 options)
-relay-1        | [2m2026-12-25T08:23:00.374149Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44746 [3msession[0m[2m=[0m"b58a1bff5d51607a5e454db65557ca6b" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-25T08:23:00.374219Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44746 [3msession[0m[2m=[0m"b58a1bff5d51607a5e454db65557ca6b" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m1 [3merr[0m[2m=[0mcancelled
-relay-1        | [2m2026-12-25T08:23:00.423575Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49517 [3msession[0m[2m=[0m"61e5dae6e156d6627a3d6c5dbda6022f" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-25T08:23:00.423633Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49517 [3msession[0m[2m=[0m"61e5dae6e156d6627a3d6c5dbda6022f" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-26T08:22:55.085817Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:53768 [3msession[0m[2m=[0m"d3db9899ba39b5eaad1ab4f6dc46bbda" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.085870Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:53768 [3msession[0m[2m=[0m"d3db9899ba39b5eaad1ab4f6dc46bbda" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m1 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.104858Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:57345 [3msession[0m[2m=[0m"b46fb010ef1a3f4aa9ee118337a9afbb" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.104902Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:57345 [3msession[0m[2m=[0m"b46fb010ef1a3f4aa9ee118337a9afbb" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
 test-client-1  | MoQT Draft 22 SETUP complete (7 options)
-relay-1        | [2m2026-12-25T08:23:00.424256Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49517 [3msession[0m[2m=[0m"61e5dae6e156d6627a3d6c5dbda6022f" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-25T08:23:00.424325Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49517 [3msession[0m[2m=[0m"61e5dae6e156d6627a3d6c5dbda6022f" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m2 [3merr[0m[2m=[0mcancelled
-relay-1        | [2m2026-12-25T08:23:00.447513Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37266 [3msession[0m[2m=[0m"bbce38438a068835012e12b98bc10aac" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-25T08:23:00.447562Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37266 [3msession[0m[2m=[0m"bbce38438a068835012e12b98bc10aac" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-26T08:22:55.105460Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:57345 [3msession[0m[2m=[0m"b46fb010ef1a3f4aa9ee118337a9afbb" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.105519Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:57345 [3msession[0m[2m=[0m"b46fb010ef1a3f4aa9ee118337a9afbb" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m2 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.124818Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37541 [3msession[0m[2m=[0m"54430472bab73e7f26451f59e77ae23c" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.124871Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37541 [3msession[0m[2m=[0m"54430472bab73e7f26451f59e77ae23c" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
 test-client-1  | MoQT Draft 22 SETUP complete (7 options)
-relay-1        | [2m2026-12-25T08:23:00.467283Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:53965 [3msession[0m[2m=[0m"0639cb521cb7a92160681b667e3fff4d" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-25T08:23:00.467363Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:53965 [3msession[0m[2m=[0m"0639cb521cb7a92160681b667e3fff4d" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-26T08:22:55.143063Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54440 [3msession[0m[2m=[0m"be7cb04b95f0e8b08d7f8271ef2f2940" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.143132Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54440 [3msession[0m[2m=[0m"be7cb04b95f0e8b08d7f8271ef2f2940" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
 test-client-1  | MoQT Draft 22 SETUP complete (7 options)
-relay-1        | [2m2026-12-25T08:23:00.509008Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:53965 [3msession[0m[2m=[0m"0639cb521cb7a92160681b667e3fff4d" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-25T08:23:00.509102Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:53965 [3msession[0m[2m=[0m"0639cb521cb7a92160681b667e3fff4d" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m4 [3merr[0m[2m=[0mcancelled
-relay-1        | [2m2026-12-25T08:23:00.515433Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37266 [3msession[0m[2m=[0m"bbce38438a068835012e12b98bc10aac" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-25T08:23:00.515500Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37266 [3msession[0m[2m=[0m"bbce38438a068835012e12b98bc10aac" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m3 [3merr[0m[2m=[0mcancelled
-relay-1        | [2m2026-12-25T08:23:00.539343Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:34063 [3msession[0m[2m=[0m"0387638bd4f5ed54c56c6c56c74f0419" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-25T08:23:00.539404Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:34063 [3msession[0m[2m=[0m"0387638bd4f5ed54c56c6c56c74f0419" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-26T08:22:55.194723Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54440 [3msession[0m[2m=[0m"be7cb04b95f0e8b08d7f8271ef2f2940" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.194814Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54440 [3msession[0m[2m=[0m"be7cb04b95f0e8b08d7f8271ef2f2940" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m4 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.197161Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37541 [3msession[0m[2m=[0m"54430472bab73e7f26451f59e77ae23c" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.197227Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37541 [3msession[0m[2m=[0m"54430472bab73e7f26451f59e77ae23c" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m3 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.216424Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:58834 [3msession[0m[2m=[0m"cf972dd57129ef7826b0875f516a000a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.216482Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:58834 [3msession[0m[2m=[0m"cf972dd57129ef7826b0875f516a000a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
 test-client-1  | MoQT Draft 22 SETUP complete (7 options)
-relay-1        | [2m2026-12-25T08:23:00.557198Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44567 [3msession[0m[2m=[0m"fd5dc0f4c7ab1a0e1d18cc7340c34eb3" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-25T08:23:00.557250Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44567 [3msession[0m[2m=[0m"fd5dc0f4c7ab1a0e1d18cc7340c34eb3" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-26T08:22:55.234097Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44057 [3msession[0m[2m=[0m"d6da605e9ed2d25dc7b3f01597b42ee5" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.234142Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44057 [3msession[0m[2m=[0m"d6da605e9ed2d25dc7b3f01597b42ee5" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
 test-client-1  | MoQT Draft 22 SETUP complete (7 options)
-relay-1        | [2m2026-12-25T08:23:00.620374Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56300 [3msession[0m[2m=[0m"1b08a59114f298964e9cfab878ca017b" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-25T08:23:00.620455Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56300 [3msession[0m[2m=[0m"1b08a59114f298964e9cfab878ca017b" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+relay-1        | [2m2026-12-26T08:22:55.300532Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:43838 [3msession[0m[2m=[0m"cea9354a58a93ca1de2273f3e6506731" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.300604Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:43838 [3msession[0m[2m=[0m"cea9354a58a93ca1de2273f3e6506731" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
 test-client-1  | MoQT Draft 22 SETUP complete (7 options)
-relay-1        | [2m2026-12-25T08:23:00.661818Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56300 [3msession[0m[2m=[0m"1b08a59114f298964e9cfab878ca017b" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-25T08:23:00.661994Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56300 [3msession[0m[2m=[0m"1b08a59114f298964e9cfab878ca017b" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m7 [3merr[0m[2m=[0mcancelled
-relay-1        | [2m2026-12-25T08:23:00.668381Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44567 [3msession[0m[2m=[0m"fd5dc0f4c7ab1a0e1d18cc7340c34eb3" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-25T08:23:00.668510Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44567 [3msession[0m[2m=[0m"fd5dc0f4c7ab1a0e1d18cc7340c34eb3" [3mimplementation[0m[2m=[0m"moq-mbt/0.7.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m6 [3merr[0m[2m=[0mcancelled
- Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+relay-1        | [2m2026-12-26T08:22:55.341881Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:43838 [3msession[0m[2m=[0m"cea9354a58a93ca1de2273f3e6506731" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.342074Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:43838 [3msession[0m[2m=[0m"cea9354a58a93ca1de2273f3e6506731" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m7 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.344325Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44057 [3msession[0m[2m=[0m"d6da605e9ed2d25dc7b3f01597b42ee5" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.344436Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44057 [3msession[0m[2m=[0m"d6da605e9ed2d25dc7b3f01597b42ee5" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m6 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.346566Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:58834 [3msession[0m[2m=[0m"cf972dd57129ef7826b0875f516a000a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.346635Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:58834 [3msession[0m[2m=[0m"cf972dd57129ef7826b0875f516a000a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m5 [3merr[0m[2m=[0mcancelled
+test-client-1  | publish-namespace-multi-publisher-retention: Failure: src/cmd/track_probe/interop_scenarios.mbt:425:13-427:14@OJII3/moq-mbt FAILED: relay withdrew a namespace that another publisher still advertises
+relay-1        | [2m2026-12-26T08:22:55.365357Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44601 [3msession[0m[2m=[0m"c361b70b0147c50962019ff05c096c0e" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.365415Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44601 [3msession[0m[2m=[0m"c361b70b0147c50962019ff05c096c0e" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:55.365950Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44601 [3msession[0m[2m=[0m"c361b70b0147c50962019ff05c096c0e" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.366000Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44601 [3msession[0m[2m=[0m"c361b70b0147c50962019ff05c096c0e" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m8 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.385138Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:55848 [3msession[0m[2m=[0m"10f1ef42cefeafaffae0666ce8ae849a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.385180Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:55848 [3msession[0m[2m=[0m"10f1ef42cefeafaffae0666ce8ae849a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:55.385713Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:55848 [3msession[0m[2m=[0m"10f1ef42cefeafaffae0666ce8ae849a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.385758Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:55848 [3msession[0m[2m=[0m"10f1ef42cefeafaffae0666ce8ae849a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m9 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.408738Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49709 [3msession[0m[2m=[0m"a2ddb10e0d1f9ee5c85649c666250a27" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.408783Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49709 [3msession[0m[2m=[0m"a2ddb10e0d1f9ee5c85649c666250a27" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:55.426284Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m11 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46028 [3msession[0m[2m=[0m"dc34ab823b7f305f4192b640028c4dc0" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.426333Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m11 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46028 [3msession[0m[2m=[0m"dc34ab823b7f305f4192b640028c4dc0" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:55.447716Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m11 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46028 [3msession[0m[2m=[0m"dc34ab823b7f305f4192b640028c4dc0" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.447884Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m11 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46028 [3msession[0m[2m=[0m"dc34ab823b7f305f4192b640028c4dc0" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m11 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.450152Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49709 [3msession[0m[2m=[0m"a2ddb10e0d1f9ee5c85649c666250a27" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.450259Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49709 [3msession[0m[2m=[0m"a2ddb10e0d1f9ee5c85649c666250a27" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m10 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.494748Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m12 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35530 [3msession[0m[2m=[0m"93bc300669c146588a79a2dde13d9edf" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.494805Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m12 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35530 [3msession[0m[2m=[0m"93bc300669c146588a79a2dde13d9edf" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:55.513035Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m13 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44031 [3msession[0m[2m=[0m"5267a8fad4f30ba487c5819dac07e408" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.513104Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m13 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44031 [3msession[0m[2m=[0m"5267a8fad4f30ba487c5819dac07e408" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:55.513714Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m13 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44031 [3msession[0m[2m=[0m"5267a8fad4f30ba487c5819dac07e408" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.513812Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m13 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44031 [3msession[0m[2m=[0m"5267a8fad4f30ba487c5819dac07e408" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m13 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.515678Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m12 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35530 [3msession[0m[2m=[0m"93bc300669c146588a79a2dde13d9edf" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.515728Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m12 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35530 [3msession[0m[2m=[0m"93bc300669c146588a79a2dde13d9edf" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m12 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.534046Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m14 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47908 [3msession[0m[2m=[0m"c918b6722fc549da5c4cd4bad6a5915a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.534103Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m14 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47908 [3msession[0m[2m=[0m"c918b6722fc549da5c4cd4bad6a5915a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:55.601355Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m15 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49975 [3msession[0m[2m=[0m"31ecee75794f76cc09360e4d2b8d5ff6" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.601424Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m15 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49975 [3msession[0m[2m=[0m"31ecee75794f76cc09360e4d2b8d5ff6" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:55.632439Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m15 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49975 [3msession[0m[2m=[0m"31ecee75794f76cc09360e4d2b8d5ff6" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.632514Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m15 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49975 [3msession[0m[2m=[0m"31ecee75794f76cc09360e4d2b8d5ff6" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m15 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:55.633776Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m14 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47908 [3msession[0m[2m=[0m"c918b6722fc549da5c4cd4bad6a5915a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.633887Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m14 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47908 [3msession[0m[2m=[0m"c918b6722fc549da5c4cd4bad6a5915a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m14 [3merr[0m[2m=[0mcancelled
+test-client-1  | data-subgroup-basic: Failure: src/cmd/track_probe/data_subgroup.mbt:127:5-127:75@OJII3/moq-mbt FAILED: received group 3; expected groups 0 through 2
+relay-1        | [2m2026-12-26T08:22:55.704180Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m16 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37267 [3msession[0m[2m=[0m"a2fffdd1586a6fdcec38a15175923723" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.704243Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m16 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37267 [3msession[0m[2m=[0m"a2fffdd1586a6fdcec38a15175923723" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:55.704972Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m16 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37267 [3msession[0m[2m=[0m"a2fffdd1586a6fdcec38a15175923723" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:55.705028Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m16 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:37267 [3msession[0m[2m=[0m"a2fffdd1586a6fdcec38a15175923723" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m16 [3merr[0m[2m=[0mcancelled
+test-client-1  | publish-track-only: Failure: src/cmd/track_probe/interop_more.mbt:217:13-217:57@OJII3/moq-mbt FAILED: PUBLISH rejected: {
+test-client-1  |   code: 3,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes:
+test-client-1  |     [
+test-client-1  |       0x50,
+test-client-1  |       0x55,
+test-client-1  |       0x42,
+test-client-1  |       0x4c,
+test-client-1  |       0x49,
+test-client-1  |       0x53,
+test-client-1  |       0x48,
+test-client-1  |       0x20,
+test-client-1  |       0x69,
+test-client-1  |       0x73,
+test-client-1  |       0x20,
+test-client-1  |       0x6e,
+test-client-1  |       0x6f,
+test-client-1  |       0x74,
+test-client-1  |       0x20,
+test-client-1  |       0x73,
+test-client-1  |       0x75,
+test-client-1  |       0x70,
+test-client-1  |       0x70,
+test-client-1  |       0x6f,
+test-client-1  |       0x72,
+test-client-1  |       0x74,
+test-client-1  |       0x65,
+test-client-1  |       0x64,
+test-client-1  |     ]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+test-client-1  | TAP version 14
+test-client-1  | # moq-mbt 0.8.0 Draft 22 native client
+test-client-1  | # Relay: moqt://relay:4443
+test-client-1  | # Offered: moqt-22
+test-client-1  | 1..37
+test-client-1  | ok 1 - setup-only
+test-client-1  |   ---
+test-client-1  |   duration_ms: 24
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     client:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "70af52caa3be47a9"
+test-client-1  |   ...
+test-client-1  | ok 2 - announce-only
+test-client-1  |   ---
+test-client-1  |   duration_ms: 20
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "b578f8b098528516"
+test-client-1  |   ...
+test-client-1  | ok 3 - publish-namespace-done
+test-client-1  |   ---
+test-client-1  |   duration_ms: 20
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "e083c8a6beb906d5"
+test-client-1  |   ...
+test-client-1  | ok 4 - subscribe-namespace-lifecycle
+test-client-1  |   ---
+test-client-1  |   duration_ms: 91
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   test_spec_revision: 1
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "44058c23397c0538"
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "dfe3568cdc30d1e6"
+test-client-1  |   ...
+test-client-1  | not ok 5 - publish-namespace-multi-publisher-retention
+test-client-1  |   ---
+test-client-1  |   duration_ms: 149
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   test_spec_revision: 1
+test-client-1  |   sessions:
+test-client-1  |     observer:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "8556cfb6a3705ba3"
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "b935fc2e7c6a1a13"
+test-client-1  |     publisher_2:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "a26a604229c4f741"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_scenarios.mbt:425:13-427:14@OJII3/moq-mbt FAILED: relay withdrew a namespace that another publisher still advertises"
+test-client-1  |   ...
+test-client-1  | ok 6 - subscribe-error
+test-client-1  |   ---
+test-client-1  |   duration_ms: 20
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "345fdab8d2b6c8ef"
+test-client-1  |   ...
+test-client-1  | ok 7 - rendezvous-timeout
+test-client-1  |   ---
+test-client-1  |   duration_ms: 20
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "0a365367ea725f02"
+test-client-1  |   ...
+test-client-1  | ok 8 - announce-subscribe
+test-client-1  |   ---
+test-client-1  |   duration_ms: 65
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "ac367a0559779f8b"
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "a03a6a8f40d2ee0f"
+test-client-1  |   ...
+test-client-1  | ok 9 - subscribe-before-announce
+test-client-1  |   ---
+test-client-1  |   duration_ms: 64
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "19a21d4199a1970e"
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "0cde146d3a6ba1b6"
+test-client-1  |   ...
+test-client-1  | not ok 10 - data-subgroup-basic
+test-client-1  |   ---
+test-client-1  |   duration_ms: 119
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   test_spec_revision: 2
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "3ad2fde6dfc363ec"
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "19d70b0fa7411dd6"
+test-client-1  |   message: "Failure: src/cmd/track_probe/data_subgroup.mbt:127:5-127:75@OJII3/moq-mbt FAILED: received group 3; expected groups 0 through 2"
+test-client-1  |   ...
+test-client-1  | not ok 11 - publish-track-only
+test-client-1  |   ---
+relay-1        | [2m2026-12-26T08:22:55.724538Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m17 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54682 [3msession[0m[2m=[0m"8c1d8af03e231daf198052eb9e21a2e3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.724582Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m17 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54682 [3msession[0m[2m=[0m"8c1d8af03e231daf198052eb9e21a2e3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | publish-track-subscribe: Failure: src/cmd/track_probe/interop_fixture.mbt:917:9-917:53@OJII3/moq-mbt FAILED: PUBLISH rejected: {
+test-client-1  |   code: 3,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes:
+test-client-1  |     [
+test-client-1  |       0x50,
+test-client-1  |       0x55,
+test-client-1  |       0x42,
+test-client-1  |       0x4c,
+test-client-1  |       0x49,
+test-client-1  |       0x53,
+test-client-1  |       0x48,
+test-client-1  |       0x20,
+test-client-1  |       0x69,
+test-client-1  |       0x73,
+test-client-1  |       0x20,
+test-client-1  |       0x6e,
+test-client-1  |       0x6f,
+test-client-1  |       0x74,
+test-client-1  |       0x20,
+test-client-1  |       0x73,
+test-client-1  |       0x75,
+test-client-1  |       0x70,
+test-client-1  |       0x70,
+test-client-1  |       0x6f,
+test-client-1  |       0x72,
+test-client-1  |       0x74,
+test-client-1  |       0x65,
+test-client-1  |       0x64,
+test-client-1  |     ]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:55.742082Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m18 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51060 [3msession[0m[2m=[0m"129da7b59da48e319e4f72f2994c6ece" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.742124Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m18 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51060 [3msession[0m[2m=[0m"129da7b59da48e319e4f72f2994c6ece" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-subgroup-per-group-eog: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:55.807306Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m19 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33905 [3msession[0m[2m=[0m"f3e5932f101b277cc4db7725deeb013a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.807367Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m19 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33905 [3msession[0m[2m=[0m"f3e5932f101b277cc4db7725deeb013a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-subgroup-per-group-no-eog: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:55.825665Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m20 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51185 [3msession[0m[2m=[0m"0681afe77fe70ac2bddb45d662b75d10" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.825726Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m20 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51185 [3msession[0m[2m=[0m"0681afe77fe70ac2bddb45d662b75d10" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-subgroup-per-group-nonzero-start: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:55.844099Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m21 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59261 [3msession[0m[2m=[0m"102ef2200c71d5e2844014b90ec7d974" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.844152Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m21 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59261 [3msession[0m[2m=[0m"102ef2200c71d5e2844014b90ec7d974" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-subgroup-per-object: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:55.910689Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m22 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47603 [3msession[0m[2m=[0m"64e4468773d6d304ebe2e6351a13e6a1" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.910746Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m22 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47603 [3msession[0m[2m=[0m"64e4468773d6d304ebe2e6351a13e6a1" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-subgroup-per-object-sparse-ids: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+test-client-1  |   duration_ms: 72
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "9fa79c68255ed445"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_more.mbt:217:13-217:57@OJII3/moq-mbt FAILED: PUBLISH rejected: {\n  code: 3,\n  retry_interval: 0,\n  reason: <Bytes:\n    [\n      0x50,\n      0x55,\n      0x42,\n      0x4c,\n      0x49,\n      0x53,\n      0x48,\n      0x20,\n      0x69,\n      0x73,\n      0x20,\n      0x6e,\n      0x6f,\n      0x74,\n      0x20,\n      0x73,\n      0x75,\n      0x70,\n      0x70,\n      0x6f,\n      0x72,\n      0x74,\n      0x65,\n      0x64,\n    ]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 12 - publish-track-subscribe
+test-client-1  |   ---
+test-client-1  |   duration_ms: 18
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "947dc707f6241bff"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:917:9-917:53@OJII3/moq-mbt FAILED: PUBLISH rejected: {\n  code: 3,\n  retry_interval: 0,\n  reason: <Bytes:\n    [\n      0x50,\n      0x55,\n      0x42,\n      0x4c,\n      0x49,\n      0x53,\n      0x48,\n      0x20,\n      0x69,\n      0x73,\n      0x20,\n      0x6e,\n      0x6f,\n      0x74,\n      0x20,\n      0x73,\n      0x75,\n      0x70,\n      0x70,\n      0x6f,\n      0x72,\n      0x74,\n      0x65,\n      0x64,\n    ]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 13 - moq-test-subgroup-per-group-eog
+test-client-1  |   ---
+test-client-1  |   duration_ms: 17
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "c11e6e0037db2a66"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 14 - moq-test-subgroup-per-group-no-eog
+test-client-1  |   ---
+test-client-1  |   duration_ms: 65
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "b748c90031d33f61"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 15 - moq-test-subgroup-per-group-nonzero-start
+test-client-1  |   ---
+test-client-1  |   duration_ms: 19
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "f3b809f950b90c7b"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 16 - moq-test-subgroup-per-object
+test-client-1  |   ---
+test-client-1  |   duration_ms: 18
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "72721de1e03cb545"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 17 - moq-test-subgroup-per-object-sparse-ids
+test-client-1  |   ---
+test-client-1  |   duration_ms: 67
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "1eebc526d0ef02e3"
+relay-1        | [2m2026-12-26T08:22:55.928928Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m23 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33886 [3msession[0m[2m=[0m"48be9b2631eb1e7c69315f48b8c507d7" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.928993Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m23 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33886 [3msession[0m[2m=[0m"48be9b2631eb1e7c69315f48b8c507d7" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-two-subgroups-eog: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:55.995893Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m24 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54265 [3msession[0m[2m=[0m"bd23ed5a280355e47cc7aec480bdf6ff" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:55.995976Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m24 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54265 [3msession[0m[2m=[0m"bd23ed5a280355e47cc7aec480bdf6ff" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-two-subgroups-no-eog: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.015301Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m25 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:52843 [3msession[0m[2m=[0m"d62e10c3cf94d4bac6fbefe06d00afaa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.015386Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m25 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:52843 [3msession[0m[2m=[0m"d62e10c3cf94d4bac6fbefe06d00afaa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-datagram: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.033935Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m26 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59721 [3msession[0m[2m=[0m"ac74526bd46b6585667b5035f40c7f2b" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.033998Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m26 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59721 [3msession[0m[2m=[0m"ac74526bd46b6585667b5035f40c7f2b" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-datagram-nonzero-start: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.102179Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m27 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49507 [3msession[0m[2m=[0m"6100689e697c31def699c35187269f4f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.102266Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m27 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49507 [3msession[0m[2m=[0m"6100689e697c31def699c35187269f4f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-datagram-sparse-ids: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.129146Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m28 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51827 [3msession[0m[2m=[0m"66048338ad888e1a8f8d7a35440a1f94" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.129222Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m28 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51827 [3msession[0m[2m=[0m"66048338ad888e1a8f8d7a35440a1f94" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-datagram-eog: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.148283Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m29 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:45029 [3msession[0m[2m=[0m"80098f42da5676be763aac0fa44c9fc4" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.148346Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m29 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:45029 [3msession[0m[2m=[0m"80098f42da5676be763aac0fa44c9fc4" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-extensions: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.207275Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m30 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60286 [3msession[0m[2m=[0m"9d074a66dfde9c04c7eef399528494f3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.207356Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m30 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60286 [3msession[0m[2m=[0m"9d074a66dfde9c04c7eef399528494f3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-extensions-integer-only: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 18 - moq-test-two-subgroups-eog
+test-client-1  |   ---
+test-client-1  |   duration_ms: 18
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "d216e4a3ed2bb72e"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 19 - moq-test-two-subgroups-no-eog
+test-client-1  |   ---
+test-client-1  |   duration_ms: 67
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "77986dc7af7303fe"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 20 - moq-test-datagram
+test-client-1  |   ---
+test-client-1  |   duration_ms: 19
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "a2bba82398aa2fd3"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 21 - moq-test-datagram-nonzero-start
+test-client-1  |   ---
+test-client-1  |   duration_ms: 19
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "422b7965317517bb"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 22 - moq-test-datagram-sparse-ids
+test-client-1  |   ---
+test-client-1  |   duration_ms: 68
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "1dd14905a7bbfb58"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 23 - moq-test-datagram-eog
+test-client-1  |   ---
+test-client-1  |   duration_ms: 28
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "34cdedefd57b42dd"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 24 - moq-test-extensions
+test-client-1  |   ---
+test-client-1  |   duration_ms: 18
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "376ac5d53372c2d2"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 25 - moq-test-extensions-integer-only
+test-client-1  |   ---
+test-client-1  |   duration_ms: 59
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+relay-1        | [2m2026-12-26T08:22:56.226218Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m31 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39841 [3msession[0m[2m=[0m"d39ae15e1f106f4574c1d44bf627717d" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.226299Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m31 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39841 [3msession[0m[2m=[0m"d39ae15e1f106f4574c1d44bf627717d" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-extensions-variable-only: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.244689Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m32 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56106 [3msession[0m[2m=[0m"0c841a00371c8b29f239946fdbb315e9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.244748Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m32 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56106 [3msession[0m[2m=[0m"0c841a00371c8b29f239946fdbb315e9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-object-fragmentation: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.310340Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m33 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44483 [3msession[0m[2m=[0m"9086cf999f75b879a662697dccee67fa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.310409Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m33 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44483 [3msession[0m[2m=[0m"9086cf999f75b879a662697dccee67fa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-object-large-id: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.328887Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m34 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56846 [3msession[0m[2m=[0m"650e0901c19ba66d9da700b4c0906a09" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.328975Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m34 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56846 [3msession[0m[2m=[0m"650e0901c19ba66d9da700b4c0906a09" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-increments: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.395761Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m35 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44055 [3msession[0m[2m=[0m"e68fa0aec80514f729a8a8ce06c6fd44" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.395853Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m35 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44055 [3msession[0m[2m=[0m"e68fa0aec80514f729a8a8ce06c6fd44" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+test-client-1  | moq-test-forward-zero: Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {
+test-client-1  |   code: 2,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.415530Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m36 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46699 [3msession[0m[2m=[0m"aff44f6b0463fa08707927978075134f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.415583Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m36 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46699 [3msession[0m[2m=[0m"aff44f6b0463fa08707927978075134f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:56.437496Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m37 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49889 [3msession[0m[2m=[0m"bfc4b436ffb6bf1508366376d8433e2a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.437576Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m37 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49889 [3msession[0m[2m=[0m"bfc4b436ffb6bf1508366376d8433e2a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:56.448902Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m37 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49889 [3msession[0m[2m=[0m"bfc4b436ffb6bf1508366376d8433e2a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:56.448980Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m37 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49889 [3msession[0m[2m=[0m"bfc4b436ffb6bf1508366376d8433e2a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m37 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:56.451265Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m36 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46699 [3msession[0m[2m=[0m"aff44f6b0463fa08707927978075134f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:56.451394Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m36 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:46699 [3msession[0m[2m=[0m"aff44f6b0463fa08707927978075134f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m36 [3merr[0m[2m=[0mcancelled
+test-client-1  | publish-namespace-done-track: Failure: src/cmd/track_probe/interop_more.mbt:493:11-493:55@OJII3/moq-mbt FAILED: PUBLISH rejected: {
+test-client-1  |   code: 3,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes:
+test-client-1  |     [
+test-client-1  |       0x50,
+test-client-1  |       0x55,
+test-client-1  |       0x42,
+test-client-1  |       0x4c,
+test-client-1  |       0x49,
+test-client-1  |       0x53,
+test-client-1  |       0x48,
+test-client-1  |       0x20,
+test-client-1  |       0x69,
+test-client-1  |       0x73,
+test-client-1  |       0x20,
+test-client-1  |       0x6e,
+test-client-1  |       0x6f,
+test-client-1  |       0x74,
+test-client-1  |       0x20,
+test-client-1  |       0x73,
+test-client-1  |       0x75,
+test-client-1  |       0x70,
+test-client-1  |       0x70,
+test-client-1  |       0x6f,
+test-client-1  |       0x72,
+test-client-1  |       0x74,
+test-client-1  |       0x65,
+test-client-1  |       0x64,
+test-client-1  |     ]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+relay-1        | [2m2026-12-26T08:22:56.511186Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m38 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47997 [3msession[0m[2m=[0m"d10df495d6d4aa0c29f928ee04b160a9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.511252Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m38 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47997 [3msession[0m[2m=[0m"d10df495d6d4aa0c29f928ee04b160a9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:56.511837Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m38 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47997 [3msession[0m[2m=[0m"d10df495d6d4aa0c29f928ee04b160a9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:56.511890Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m38 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47997 [3msession[0m[2m=[0m"d10df495d6d4aa0c29f928ee04b160a9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m38 [3merr[0m[2m=[0mcancelled
+test-client-1  | subscribe-cancel-live: Failure: src/cmd/track_probe/interop_fixture.mbt:917:9-917:53@OJII3/moq-mbt FAILED: PUBLISH rejected: {
+test-client-1  |   code: 3,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes:
+test-client-1  |     [
+test-client-1  |       0x50,
+test-client-1  |       0x55,
+test-client-1  |       0x42,
+test-client-1  |       0x4c,
+test-client-1  |       0x49,
+test-client-1  |       0x53,
+test-client-1  |       0x48,
+test-client-1  |       0x20,
+test-client-1  |       0x69,
+test-client-1  |       0x73,
+test-client-1  |       0x20,
+test-client-1  |       0x6e,
+test-client-1  |       0x6f,
+test-client-1  |       0x74,
+test-client-1  |       0x20,
+test-client-1  |       0x73,
+test-client-1  |       0x75,
+test-client-1  |       0x70,
+test-client-1  |       0x70,
+test-client-1  |       0x6f,
+test-client-1  |       0x72,
+test-client-1  |       0x74,
+test-client-1  |       0x65,
+test-client-1  |       0x64,
+test-client-1  |     ]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "63d921666a894bc2"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 26 - moq-test-extensions-variable-only
+test-client-1  |   ---
+test-client-1  |   duration_ms: 19
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "7bbde33648e07fc3"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 27 - moq-test-object-fragmentation
+test-client-1  |   ---
+test-client-1  |   duration_ms: 19
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "49cd2b4cc5571d6c"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 28 - moq-test-object-large-id
+test-client-1  |   ---
+test-client-1  |   duration_ms: 65
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "425833c5f4fb2212"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 29 - moq-test-increments
+test-client-1  |   ---
+test-client-1  |   duration_ms: 19
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "b58807550821bf2a"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 30 - moq-test-forward-zero
+test-client-1  |   ---
+test-client-1  |   duration_ms: 67
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "a7c723bf45788c14"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:500:30-500:76@OJII3/moq-mbt FAILED: SUBSCRIBE rejected: {\n  code: 2,\n  retry_interval: 0,\n  reason: <Bytes: [0x75, 0x6e, 0x72, 0x6f, 0x75, 0x74, 0x61, 0x62, 0x6c, 0x65]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 31 - publish-namespace-done-track
+test-client-1  |   ---
+test-client-1  |   duration_ms: 57
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "15eb3e2d7ef8956c"
+test-client-1  |     observer:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "43540419f0b26ec9"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_more.mbt:493:11-493:55@OJII3/moq-mbt FAILED: PUBLISH rejected: {\n  code: 3,\n  retry_interval: 0,\n  reason: <Bytes:\n    [\n      0x50,\n      0x55,\n      0x42,\n      0x4c,\n      0x49,\n      0x53,\n      0x48,\n      0x20,\n      0x69,\n      0x73,\n      0x20,\n      0x6e,\n      0x6f,\n      0x74,\n      0x20,\n      0x73,\n      0x75,\n      0x70,\n      0x70,\n      0x6f,\n      0x72,\n      0x74,\n      0x65,\n      0x64,\n    ]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 32 - subscribe-cancel-live
+test-client-1  |   ---
+test-client-1  |   duration_ms: 60
+test-client-1  |   implementation_version: "0.8.0"
+relay-1        | [2m2026-12-26T08:22:56.531643Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m39 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33064 [3msession[0m[2m=[0m"cbfba788ad5438d8f0ae6b07fc3db07f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.531696Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m39 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33064 [3msession[0m[2m=[0m"cbfba788ad5438d8f0ae6b07fc3db07f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:56.599677Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m40 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:41410 [3msession[0m[2m=[0m"5213aa6e11b754f7df8360e537b60bc0" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.599759Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m40 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:41410 [3msession[0m[2m=[0m"5213aa6e11b754f7df8360e537b60bc0" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:56.847495Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m41 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35251 [3msession[0m[2m=[0m"7a4b1c0e098745533514fb60afd7b583" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:56.847578Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m41 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35251 [3msession[0m[2m=[0m"7a4b1c0e098745533514fb60afd7b583" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:57.323396Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m41 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35251 [3msession[0m[2m=[0m"7a4b1c0e098745533514fb60afd7b583" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:57.323499Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m41 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35251 [3msession[0m[2m=[0m"7a4b1c0e098745533514fb60afd7b583" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m41 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:57.326166Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m40 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:41410 [3msession[0m[2m=[0m"5213aa6e11b754f7df8360e537b60bc0" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:57.326240Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m40 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:41410 [3msession[0m[2m=[0m"5213aa6e11b754f7df8360e537b60bc0" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m40 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:57.327577Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m39 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33064 [3msession[0m[2m=[0m"cbfba788ad5438d8f0ae6b07fc3db07f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:57.327741Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m39 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33064 [3msession[0m[2m=[0m"cbfba788ad5438d8f0ae6b07fc3db07f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m39 [3merr[0m[2m=[0mcancelled
+test-client-1  | fetch: Failure: src/cmd/track_probe/interop_fixture.mbt:360:7-362:8@OJII3/moq-mbt FAILED: received an unexpected location group 6 object 0
+relay-1        | [2m2026-12-26T08:22:57.346777Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m42 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35958 [3msession[0m[2m=[0m"715801024070a6d1c6c918b114d96972" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:57.346849Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m42 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35958 [3msession[0m[2m=[0m"715801024070a6d1c6c918b114d96972" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:57.365186Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m43 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47516 [3msession[0m[2m=[0m"79942f4cea3de4a3fe128f219810ddd7" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:57.365232Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m43 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47516 [3msession[0m[2m=[0m"79942f4cea3de4a3fe128f219810ddd7" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:57.612852Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m44 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:34439 [3msession[0m[2m=[0m"5ee78fd269df8088358d2872116d848f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:57.612923Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m44 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:34439 [3msession[0m[2m=[0m"5ee78fd269df8088358d2872116d848f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:57.623808Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m44 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:34439 [3msession[0m[2m=[0m"5ee78fd269df8088358d2872116d848f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:57.623882Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m44 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:34439 [3msession[0m[2m=[0m"5ee78fd269df8088358d2872116d848f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m44 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:57.625966Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m43 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47516 [3msession[0m[2m=[0m"79942f4cea3de4a3fe128f219810ddd7" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:57.626125Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m43 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47516 [3msession[0m[2m=[0m"79942f4cea3de4a3fe128f219810ddd7" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m43 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:57.628289Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m42 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35958 [3msession[0m[2m=[0m"715801024070a6d1c6c918b114d96972" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:57.628456Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m42 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35958 [3msession[0m[2m=[0m"715801024070a6d1c6c918b114d96972" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m42 [3merr[0m[2m=[0mcancelled
+test-client-1  | fetch-descending: Failure: src/cmd/track_probe/interop_history.mbt:657:11-657:61@OJII3/moq-mbt FAILED: valid FETCH failed with code 3
+relay-1        | [2m2026-12-26T08:22:57.647940Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m45 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39129 [3msession[0m[2m=[0m"be6aa23ab956cdd3d31b71b03e02f1af" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:57.647988Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m45 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39129 [3msession[0m[2m=[0m"be6aa23ab956cdd3d31b71b03e02f1af" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:57.701471Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m46 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59059 [3msession[0m[2m=[0m"dee8d1f6ef4af44a1bbd27a4f942c6d9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:57.701548Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m46 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59059 [3msession[0m[2m=[0m"dee8d1f6ef4af44a1bbd27a4f942c6d9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:57.946606Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m47 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48845 [3msession[0m[2m=[0m"f55678d5d5ca481ac076fc30586149e8" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:57.946678Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m47 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48845 [3msession[0m[2m=[0m"f55678d5d5ca481ac076fc30586149e8" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:57.959566Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m47 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48845 [3msession[0m[2m=[0m"f55678d5d5ca481ac076fc30586149e8" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:57.959636Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m47 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48845 [3msession[0m[2m=[0m"f55678d5d5ca481ac076fc30586149e8" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m47 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:57.961700Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m46 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59059 [3msession[0m[2m=[0m"dee8d1f6ef4af44a1bbd27a4f942c6d9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:57.961845Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m46 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59059 [3msession[0m[2m=[0m"dee8d1f6ef4af44a1bbd27a4f942c6d9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m46 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:57.964079Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m45 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39129 [3msession[0m[2m=[0m"be6aa23ab956cdd3d31b71b03e02f1af" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:57.964239Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m45 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39129 [3msession[0m[2m=[0m"be6aa23ab956cdd3d31b71b03e02f1af" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m45 [3merr[0m[2m=[0mcancelled
+test-client-1  | fetch-error-recovery: Failure: src/cmd/track_probe/interop_history.mbt:649:13-651:14@OJII3/moq-mbt FAILED: invalid FETCH returned code 3; expected INVALID_RANGE (0x11)
+relay-1        | [2m2026-12-26T08:22:57.983991Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m48 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35828 [3msession[0m[2m=[0m"dbde5ee01f9e7fd8881c11c4178f9dc2" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:57.984037Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m48 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35828 [3msession[0m[2m=[0m"dbde5ee01f9e7fd8881c11c4178f9dc2" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:58.003173Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m49 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35923 [3msession[0m[2m=[0m"424c54b6cab596fd00fe363c9714846e" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:58.003243Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m49 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35923 [3msession[0m[2m=[0m"424c54b6cab596fd00fe363c9714846e" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:58.248873Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m50 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39849 [3msession[0m[2m=[0m"5cf2467bb78fc32484f51a9af9ebb88b" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:58.248958Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m50 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39849 [3msession[0m[2m=[0m"5cf2467bb78fc32484f51a9af9ebb88b" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:58.713637Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m50 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39849 [3msession[0m[2m=[0m"5cf2467bb78fc32484f51a9af9ebb88b" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:58.713748Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m50 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39849 [3msession[0m[2m=[0m"5cf2467bb78fc32484f51a9af9ebb88b" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m50 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:58.715589Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m49 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35923 [3msession[0m[2m=[0m"424c54b6cab596fd00fe363c9714846e" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:58.715661Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m49 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35923 [3msession[0m[2m=[0m"424c54b6cab596fd00fe363c9714846e" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m49 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-26T08:22:58.717025Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m48 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35828 [3msession[0m[2m=[0m"dbde5ee01f9e7fd8881c11c4178f9dc2" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:58.717232Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m48 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:35828 [3msession[0m[2m=[0m"dbde5ee01f9e7fd8881c11c4178f9dc2" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m48 [3merr[0m[2m=[0mcancelled
+test-client-1  | join: Failure: src/cmd/track_probe/interop_history.mbt:736:21-736:73@OJII3/moq-mbt FAILED: join live Object used an unexpected location
+relay-1        | [2m2026-12-26T08:22:58.736422Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m51 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54214 [3msession[0m[2m=[0m"37cb495573fe9fec2d638e6a0bd3b201" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mquic [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-26T08:22:58.736484Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m51 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54214 [3msession[0m[2m=[0m"37cb495573fe9fec2d638e6a0bd3b201" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-transport-22 [3mtransport[0m[2m=[0mquic
+test-client-1  | MoQT Draft 22 SETUP complete (7 options)
+relay-1        | [2m2026-12-26T08:22:58.737865Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m51 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54214 [3msession[0m[2m=[0m"37cb495573fe9fec2d638e6a0bd3b201" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:22:58.737961Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m51 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54214 [3msession[0m[2m=[0m"37cb495573fe9fec2d638e6a0bd3b201" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m51 [3merr[0m[2m=[0mcancelled
+test-client-1  | namespace-discovery: Failure: src/cmd/track_probe/interop_more.mbt:668:11-668:55@OJII3/moq-mbt FAILED: PUBLISH rejected: {
+test-client-1  |   code: 3,
+test-client-1  |   retry_interval: 0,
+test-client-1  |   reason: <Bytes:
+test-client-1  |     [
+test-client-1  |       0x50,
+test-client-1  |       0x55,
+test-client-1  |       0x42,
+test-client-1  |       0x4c,
+test-client-1  |       0x49,
+test-client-1  |       0x53,
+test-client-1  |       0x48,
+test-client-1  |       0x20,
+test-client-1  |       0x69,
+test-client-1  |       0x73,
+test-client-1  |       0x20,
+test-client-1  |       0x6e,
+test-client-1  |       0x6f,
+test-client-1  |       0x74,
+test-client-1  |       0x20,
+test-client-1  |       0x73,
+test-client-1  |       0x75,
+test-client-1  |       0x70,
+test-client-1  |       0x70,
+test-client-1  |       0x6f,
+test-client-1  |       0x72,
+test-client-1  |       0x74,
+test-client-1  |       0x65,
+test-client-1  |       0x64,
+test-client-1  |     ]>,
+test-client-1  |   redirect: <Bytes: []>,
+test-client-1  | }
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "9a2fb26e40948692"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:917:9-917:53@OJII3/moq-mbt FAILED: PUBLISH rejected: {\n  code: 3,\n  retry_interval: 0,\n  reason: <Bytes:\n    [\n      0x50,\n      0x55,\n      0x42,\n      0x4c,\n      0x49,\n      0x53,\n      0x48,\n      0x20,\n      0x69,\n      0x73,\n      0x20,\n      0x6e,\n      0x6f,\n      0x74,\n      0x20,\n      0x73,\n      0x75,\n      0x70,\n      0x70,\n      0x6f,\n      0x72,\n      0x74,\n      0x65,\n      0x64,\n    ]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+test-client-1  | not ok 33 - fetch
+test-client-1  |   ---
+test-client-1  |   duration_ms: 816
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "8ed0015d662386c7"
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "7edc2002dd0b148b"
+test-client-1  |     fetcher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "4f56c16b97647725"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_fixture.mbt:360:7-362:8@OJII3/moq-mbt FAILED: received an unexpected location group 6 object 0"
+test-client-1  |   ...
+test-client-1  | not ok 34 - fetch-descending
+test-client-1  |   ---
+test-client-1  |   duration_ms: 301
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "b9e0ac53331e9459"
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "426e2c2e1005a6fa"
+test-client-1  |     fetcher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "f2994cca2f9b6b41"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_history.mbt:657:11-657:61@OJII3/moq-mbt FAILED: valid FETCH failed with code 3"
+test-client-1  |   ...
+test-client-1  | not ok 35 - fetch-error-recovery
+test-client-1  |   ---
+test-client-1  |   duration_ms: 336
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "46e535d7aa0eeaa8"
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "81e0f70ae7acb089"
+test-client-1  |     fetcher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "b1a97e5a7750d723"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_history.mbt:649:13-651:14@OJII3/moq-mbt FAILED: invalid FETCH returned code 3; expected INVALID_RANGE (0x11)"
+test-client-1  |   ...
+test-client-1  | not ok 36 - join
+test-client-1  |   ---
+test-client-1  |   duration_ms: 752
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "a250ded060b4ebcb"
+test-client-1  |     subscriber:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "0ac3c9db55d8d469"
+test-client-1  |     joiner:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "6e4f0749dd763533"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_history.mbt:736:21-736:73@OJII3/moq-mbt FAILED: join live Object used an unexpected location"
+test-client-1  |   ...
+test-client-1  | not ok 37 - namespace-discovery
+test-client-1  |   ---
+test-client-1  |   duration_ms: 22
+test-client-1  |   implementation_version: "0.8.0"
+test-client-1  |   sessions:
+test-client-1  |     publisher:
+test-client-1  |       moqt_version: "moqt-22"
+test-client-1  |       transport: "quic"
+test-client-1  |       alpn: "moqt-22"
+test-client-1  |       quic_initial_destination_connection_id: "e875bb2ff0dc72e8"
+test-client-1  |   message: "Failure: src/cmd/track_probe/interop_more.mbt:668:11-668:55@OJII3/moq-mbt FAILED: PUBLISH rejected: {\n  code: 3,\n  retry_interval: 0,\n  reason: <Bytes:\n    [\n      0x50,\n      0x55,\n      0x42,\n      0x4c,\n      0x49,\n      0x53,\n      0x48,\n      0x20,\n      0x69,\n      0x73,\n      0x20,\n      0x6e,\n      0x6f,\n      0x74,\n      0x20,\n      0x73,\n      0x75,\n      0x70,\n      0x70,\n      0x6f,\n      0x72,\n      0x74,\n      0x65,\n      0x64,\n    ]>,\n  redirect: <Bytes: []>,\n}"
+test-client-1  |   ...
+[Ktest-client-1 exited with code 1
+ Compose Stopping Aborting on container exit...
  Container runner-upstream-test-client-1 Stopping 
  Container runner-upstream-test-client-1 Stopped 
  Container runner-upstream-relay-1 Stopping 
+relay-1        | [2m2026-12-26T08:22:58.947993Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m shutdown signal received; draining sessions (signal again to exit immediately) [3mwindow[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:22:58.948070Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m32 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56106 [3msession[0m[2m=[0m"0c841a00371c8b29f239946fdbb315e9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948208Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m27 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49507 [3msession[0m[2m=[0m"6100689e697c31def699c35187269f4f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948257Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m31 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39841 [3msession[0m[2m=[0m"d39ae15e1f106f4574c1d44bf627717d" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948297Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m35 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44055 [3msession[0m[2m=[0m"e68fa0aec80514f729a8a8ce06c6fd44" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948341Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m17 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54682 [3msession[0m[2m=[0m"8c1d8af03e231daf198052eb9e21a2e3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948386Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m23 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33886 [3msession[0m[2m=[0m"48be9b2631eb1e7c69315f48b8c507d7" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948419Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m28 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51827 [3msession[0m[2m=[0m"66048338ad888e1a8f8d7a35440a1f94" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948456Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m25 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:52843 [3msession[0m[2m=[0m"d62e10c3cf94d4bac6fbefe06d00afaa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948478Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m26 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59721 [3msession[0m[2m=[0m"ac74526bd46b6585667b5035f40c7f2b" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948500Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m33 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44483 [3msession[0m[2m=[0m"9086cf999f75b879a662697dccee67fa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948530Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m18 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51060 [3msession[0m[2m=[0m"129da7b59da48e319e4f72f2994c6ece" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948563Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m30 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60286 [3msession[0m[2m=[0m"9d074a66dfde9c04c7eef399528494f3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948599Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m34 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56846 [3msession[0m[2m=[0m"650e0901c19ba66d9da700b4c0906a09" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948628Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m24 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54265 [3msession[0m[2m=[0m"bd23ed5a280355e47cc7aec480bdf6ff" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948659Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m29 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:45029 [3msession[0m[2m=[0m"80098f42da5676be763aac0fa44c9fc4" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948681Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m19 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33905 [3msession[0m[2m=[0m"f3e5932f101b277cc4db7725deeb013a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948706Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m20 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51185 [3msession[0m[2m=[0m"0681afe77fe70ac2bddb45d662b75d10" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948732Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m21 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59261 [3msession[0m[2m=[0m"102ef2200c71d5e2844014b90ec7d974" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:22:58.948752Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m22 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47603 [3msession[0m[2m=[0m"64e4468773d6d304ebe2e6351a13e6a1" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m relay shutting down; draining session
+relay-1        | [2m2026-12-26T08:23:08.948774Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m32 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56106 [3msession[0m[2m=[0m"0c841a00371c8b29f239946fdbb315e9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session terminated [3merr[0m[2m=[0mtransport idle timeout
+relay-1        | [2m2026-12-26T08:23:08.949088Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m32 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56106 [3msession[0m[2m=[0m"0c841a00371c8b29f239946fdbb315e9" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m32
+relay-1        | [2m2026-12-26T08:23:08.949111Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m27 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49507 [3msession[0m[2m=[0m"6100689e697c31def699c35187269f4f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949139Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m27 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49507 [3msession[0m[2m=[0m"6100689e697c31def699c35187269f4f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949223Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m31 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39841 [3msession[0m[2m=[0m"d39ae15e1f106f4574c1d44bf627717d" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949232Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m31 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39841 [3msession[0m[2m=[0m"d39ae15e1f106f4574c1d44bf627717d" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949268Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m35 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44055 [3msession[0m[2m=[0m"e68fa0aec80514f729a8a8ce06c6fd44" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949277Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m35 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44055 [3msession[0m[2m=[0m"e68fa0aec80514f729a8a8ce06c6fd44" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949318Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m17 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54682 [3msession[0m[2m=[0m"8c1d8af03e231daf198052eb9e21a2e3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949327Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m17 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54682 [3msession[0m[2m=[0m"8c1d8af03e231daf198052eb9e21a2e3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949365Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m23 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33886 [3msession[0m[2m=[0m"48be9b2631eb1e7c69315f48b8c507d7" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949374Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m23 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33886 [3msession[0m[2m=[0m"48be9b2631eb1e7c69315f48b8c507d7" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949411Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m28 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51827 [3msession[0m[2m=[0m"66048338ad888e1a8f8d7a35440a1f94" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949420Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m28 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51827 [3msession[0m[2m=[0m"66048338ad888e1a8f8d7a35440a1f94" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949457Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m25 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:52843 [3msession[0m[2m=[0m"d62e10c3cf94d4bac6fbefe06d00afaa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949466Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m25 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:52843 [3msession[0m[2m=[0m"d62e10c3cf94d4bac6fbefe06d00afaa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949504Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m26 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59721 [3msession[0m[2m=[0m"ac74526bd46b6585667b5035f40c7f2b" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949513Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m26 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59721 [3msession[0m[2m=[0m"ac74526bd46b6585667b5035f40c7f2b" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949549Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m33 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44483 [3msession[0m[2m=[0m"9086cf999f75b879a662697dccee67fa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949558Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m33 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44483 [3msession[0m[2m=[0m"9086cf999f75b879a662697dccee67fa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949597Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m18 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51060 [3msession[0m[2m=[0m"129da7b59da48e319e4f72f2994c6ece" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949605Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m18 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51060 [3msession[0m[2m=[0m"129da7b59da48e319e4f72f2994c6ece" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949644Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m30 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60286 [3msession[0m[2m=[0m"9d074a66dfde9c04c7eef399528494f3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949654Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m30 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60286 [3msession[0m[2m=[0m"9d074a66dfde9c04c7eef399528494f3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949692Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m34 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56846 [3msession[0m[2m=[0m"650e0901c19ba66d9da700b4c0906a09" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949700Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m34 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56846 [3msession[0m[2m=[0m"650e0901c19ba66d9da700b4c0906a09" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949741Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m24 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54265 [3msession[0m[2m=[0m"bd23ed5a280355e47cc7aec480bdf6ff" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949749Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m24 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54265 [3msession[0m[2m=[0m"bd23ed5a280355e47cc7aec480bdf6ff" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949782Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m29 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:45029 [3msession[0m[2m=[0m"80098f42da5676be763aac0fa44c9fc4" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949790Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m29 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:45029 [3msession[0m[2m=[0m"80098f42da5676be763aac0fa44c9fc4" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949826Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m19 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33905 [3msession[0m[2m=[0m"f3e5932f101b277cc4db7725deeb013a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949833Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m19 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33905 [3msession[0m[2m=[0m"f3e5932f101b277cc4db7725deeb013a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949872Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m20 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51185 [3msession[0m[2m=[0m"0681afe77fe70ac2bddb45d662b75d10" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949878Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m20 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51185 [3msession[0m[2m=[0m"0681afe77fe70ac2bddb45d662b75d10" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949906Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m21 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59261 [3msession[0m[2m=[0m"102ef2200c71d5e2844014b90ec7d974" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949911Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m21 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59261 [3msession[0m[2m=[0m"102ef2200c71d5e2844014b90ec7d974" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949938Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m22 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47603 [3msession[0m[2m=[0m"64e4468773d6d304ebe2e6351a13e6a1" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::session[0m[2m:[0m peer did not leave before the GOAWAY deadline; closing [3mtimeout[0m[2m=[0m10s
+relay-1        | [2m2026-12-26T08:23:08.949945Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m22 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47603 [3msession[0m[2m=[0m"64e4468773d6d304ebe2e6351a13e6a1" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-26T08:23:08.949998Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m27 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49507 [3msession[0m[2m=[0m"6100689e697c31def699c35187269f4f" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m27
+relay-1        | [2m2026-12-26T08:23:08.950023Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m31 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:39841 [3msession[0m[2m=[0m"d39ae15e1f106f4574c1d44bf627717d" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m31
+relay-1        | [2m2026-12-26T08:23:08.950062Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m35 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44055 [3msession[0m[2m=[0m"e68fa0aec80514f729a8a8ce06c6fd44" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m35
+relay-1        | [2m2026-12-26T08:23:08.950088Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m17 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54682 [3msession[0m[2m=[0m"8c1d8af03e231daf198052eb9e21a2e3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m17
+relay-1        | [2m2026-12-26T08:23:08.950103Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m23 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33886 [3msession[0m[2m=[0m"48be9b2631eb1e7c69315f48b8c507d7" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m23
+relay-1        | [2m2026-12-26T08:23:08.950119Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m28 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51827 [3msession[0m[2m=[0m"66048338ad888e1a8f8d7a35440a1f94" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m28
+relay-1        | [2m2026-12-26T08:23:08.950132Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m25 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:52843 [3msession[0m[2m=[0m"d62e10c3cf94d4bac6fbefe06d00afaa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m25
+relay-1        | [2m2026-12-26T08:23:08.950146Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m26 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59721 [3msession[0m[2m=[0m"ac74526bd46b6585667b5035f40c7f2b" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m26
+relay-1        | [2m2026-12-26T08:23:08.950161Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m33 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44483 [3msession[0m[2m=[0m"9086cf999f75b879a662697dccee67fa" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m33
+relay-1        | [2m2026-12-26T08:23:08.950177Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m18 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51060 [3msession[0m[2m=[0m"129da7b59da48e319e4f72f2994c6ece" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m18
+relay-1        | [2m2026-12-26T08:23:08.950206Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m30 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60286 [3msession[0m[2m=[0m"9d074a66dfde9c04c7eef399528494f3" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m30
+relay-1        | [2m2026-12-26T08:23:08.950232Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m34 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56846 [3msession[0m[2m=[0m"650e0901c19ba66d9da700b4c0906a09" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m34
+relay-1        | [2m2026-12-26T08:23:08.950253Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m24 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:54265 [3msession[0m[2m=[0m"bd23ed5a280355e47cc7aec480bdf6ff" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m24
+relay-1        | [2m2026-12-26T08:23:08.950275Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m29 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:45029 [3msession[0m[2m=[0m"80098f42da5676be763aac0fa44c9fc4" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m29
+relay-1        | [2m2026-12-26T08:23:08.950296Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m19 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33905 [3msession[0m[2m=[0m"f3e5932f101b277cc4db7725deeb013a" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m19
+relay-1        | [2m2026-12-26T08:23:08.950313Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m20 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:51185 [3msession[0m[2m=[0m"0681afe77fe70ac2bddb45d662b75d10" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m20
+relay-1        | [2m2026-12-26T08:23:08.950338Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m21 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59261 [3msession[0m[2m=[0m"102ef2200c71d5e2844014b90ec7d974" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m21
+relay-1        | [2m2026-12-26T08:23:08.950359Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m22 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:47603 [3msession[0m[2m=[0m"64e4468773d6d304ebe2e6351a13e6a1" [3mimplementation[0m[2m=[0m"moq-mbt/0.8.0"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m22
+relay-1        | [2m2026-12-26T08:23:08.950358Z[0m [33m WARN[0m [2mmoq_relay::shutdown[0m[2m:[0m drain deadline force-closed sessions; exiting [3melapsed[0m[2m=[0m10.00233556s [3mforced[0m[2m=[0m19
  Container runner-upstream-relay-1 Stopped 
+[Krelay-1 exited with code 137
 
+make: *** [Makefile:86: test] Error 1

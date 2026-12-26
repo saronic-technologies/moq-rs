@@ -2,9 +2,9 @@
 [page] [video] rendering with Canvas2D: no adapter
 [page] Failed to establish a connection to https://fb.mvfst.net:9448/moq-relay: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_TLS_CERTIFICATE_UNKNOWN (TLS handshake failure (ENCRYPTION_HANDSHAKE) 46: certificate unknown. SSLErrorStack:[handshake.cc:320] error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED).
 [page] connection failed, not retrying: Error: no transport connected: WebSocket is disabled for this relay; Opening handshake failed.
-    at http://localhost:42035/assets/index-CkAgm7Oa.js:3:582931
-    at async rC (http://localhost:42035/assets/index-CkAgm7Oa.js:3:582790)
-    at async nC (http://localhost:42035/assets/index-CkAgm7Oa.js:3:581673)
-    at async zS (http://localhost:42035/assets/index-CkAgm7Oa.js:3:580009)
-    at async http://localhost:42035/assets/index-CkAgm7Oa.js:3:706799
-decoded 0 frames from smoke-rust-4275-24113.hang (vite)
+    at http://localhost:35171/assets/index-CkAgm7Oa.js:3:582931
+    at async rC (http://localhost:35171/assets/index-CkAgm7Oa.js:3:582790)
+    at async nC (http://localhost:35171/assets/index-CkAgm7Oa.js:3:581673)
+    at async zS (http://localhost:35171/assets/index-CkAgm7Oa.js:3:580009)
+    at async http://localhost:35171/assets/index-CkAgm7Oa.js:3:706799
+decoded 0 frames from smoke-rust-4061-559.hang (vite)

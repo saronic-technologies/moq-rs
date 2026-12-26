@@ -3,6 +3,6 @@
 [page] negotiated protocol: moq-lite-07
 [page] https://cdn.moq.dev:443 connected via WebTransport
 [page] https://cdn.moq.dev:443 negotiated ALPN: moq-lite-07
-[page] announced: remove= add=smoke-rust-4275-8684.hang
+[page] announced: remove= add=smoke-rust-4061-5984.hang
 [page] announced: synced prefixId=0 sessionClaims=0
-decoded 0 frames from smoke-rust-4275-8684.hang (vite)
+decoded 0 frames from smoke-rust-4061-5984.hang (vite)

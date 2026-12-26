@@ -1,10 +1,10 @@
-publishing smoke-js-web-4275-25375.hang (fake camera, vite) to https://aiomoqt-relay.marzresearch.net:4443/
+publishing smoke-js-web-4061-28253.hang (fake camera, vite) to https://aiomoqt-relay.marzresearch.net:4443/
 [page] negotiated protocol: moqt-22
 [page] https://aiomoqt-relay.marzresearch.net:4443 connected via WebTransport
 [page] https://aiomoqt-relay.marzresearch.net:4443 negotiated ALPN: moqt-22
-[page] peer SETUP options: vars=[0x6=16, 0xa11c1c=330247013100959752] bytes=[0x7:33B]
 [page] audio encoder delay opus 48000 312 samples
 [page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
-[page] publish ok: broadcast=smoke-js-web-4275-25375.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4275-25375.hang track=video
-[page] publish ok: broadcast=smoke-js-web-4275-25375.hang track=audio
+[page] peer SETUP options: vars=[0x6=16, 0xa11c1c=2145355680842075509] bytes=[0x7:31B]
+[page] publish ok: broadcast=smoke-js-web-4061-28253.hang track=catalog.json
+[page] publish ok: broadcast=smoke-js-web-4061-28253.hang track=audio
+[page] publish ok: broadcast=smoke-js-web-4061-28253.hang track=video

@@ -3,6 +3,6 @@
 [page] negotiated protocol: moqt-22
 [page] https://aiomoqt-relay.marzresearch.net:4443 connected via WebTransport
 [page] https://aiomoqt-relay.marzresearch.net:4443 negotiated ALPN: moqt-22
-[page] peer SETUP options: vars=[0x6=16, 0xa11c1c=5973609641057488152] bytes=[0x7:33B]
+[page] peer SETUP options: vars=[0x6=16, 0xa11c1c=2300140018657755773] bytes=[0x7:31B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-4275-28786.hang (vite)
+decoded 0 frames from smoke-rust-4061-3443.hang (vite)

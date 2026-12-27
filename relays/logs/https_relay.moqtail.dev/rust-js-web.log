@@ -4,17 +4,141 @@
 [page] https://relay.moqtail.dev:443 connected via WebTransport
 [page] https://relay.moqtail.dev:443 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[0x6=32, 0x8=0, 0x40b54=980118522272201067, 0x40b56=1] bytes=[0x7:22B]
-[page] announced: broadcast=moqtail/ch07 active=true
-[page] announced: broadcast=moqtail/ch03 active=true
-[page] subscribe_namespace written: requestId=0
-[page] announced: broadcast=moqtail/testsrc active=true
-[page] announced: broadcast=moqtail/ch02 active=true
-[page] announced: broadcast=moqtail/ch05 active=true
-[page] announced: broadcast=moqtail/ch04 active=true
-[page] announced: broadcast=moqtail/ch00 active=true
 [page] announced: broadcast=moqtail/ch01 active=true
-[page] announced: broadcast=moqtail/ch07_all active=true
-[page] announced: broadcast=moqtail/ch06 active=true
+[page] announced: broadcast=moqtail/ch07 active=true
+[page] subscribe_namespace written: requestId=0
 [page] announced: broadcast=moqtail/ch00_all active=true
+[page] announced: broadcast=moqtail/testsrc active=true
+[page] announced: broadcast=moqtail/ch05 active=true
+[page] announced: broadcast=moqtail/ch00 active=true
+[page] announced: broadcast=moqtail/ch04 active=true
+[page] announced: broadcast=moqtail/ch03 active=true
 [page] announced: broadcast=moqtail/ch07_vod active=true
-decoded 0 frames from smoke-rust-4061-27328.hang (vite)
+[page] announced: broadcast=moqtail/ch07_all active=true
+[page] announced: broadcast=moqtail/ch02 active=true
+[page] announced: broadcast=moqtail/ch06 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/b3b5f6fd/pub active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer1 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer2 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/err-range/7a9f62b4 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/err-range/7a9f62b4 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer3 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer4 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/err-range/7a9f62b4 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/err-range/ccf7d233 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/err-range/ccf7d233 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer1 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer1 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer1 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer2 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer2 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer2 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer3 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/err-range/ccf7d233 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer3 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer3 active=false
+[page] error processing bidi stream Stream: remote error: 0
+    at rn (http://localhost:36691/assets/index-BjMWKrAp.js:3:12400)
+    at http://localhost:36691/assets/index-BjMWKrAp.js:3:30087
+    at async #c (http://localhost:36691/assets/index-BjMWKrAp.js:3:30056)
+    at async #l (http://localhost:36691/assets/index-BjMWKrAp.js:3:30463)
+    at async Ni.decode (http://localhost:36691/assets/index-BjMWKrAp.js:3:31121)
+    at async #g (http://localhost:36691/assets/connection-CPoef7uh.js:1:127572)
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-a9b52523/peer4 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-next-group/261f0987 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-next-group/261f0987 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-next-group/261f0987 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/b3b5f6fd/pub rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-whole/ffd42e46 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-whole/ffd42e46 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-largest-object/a5aa699f active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-largest-object/a5aa699f rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-largest-object/a5aa699f active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-absolute-start/9904325f active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-absolute-start/9904325f rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-absolute-start/9904325f active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-whole/ffd42e46 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-absolute-range/05d627bd active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/b3b5f6fd/pub active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-absolute-range/05d627bd rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-absolute-range/05d627bd active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-partial/336231d0 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-partial/336231d0 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-delivery-absolute-start/abf6ca7a active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/f96d2eca/pub active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-delivery-absolute-start/abf6ca7a rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-partial/336231d0 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-delivery-absolute-start/abf6ca7a active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-delivery-absolute-range/c2be749a active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-descending/c542ba9d active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-delivery-absolute-range/c2be749a rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-descending/c542ba9d rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/filter-delivery-absolute-range/c2be749a active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-descending/c542ba9d active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/fill-last/c29d812a active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/fill-last/c29d812a rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-cache-only/7b64f57c active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-cache-only/7b64f57c rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-cache-only/7b64f57c active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/fill-last/c29d812a active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/f96d2eca/pub rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/fill-update/a5a5faf6 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/fill-update/a5a5faf6 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-live-edge/ddb6fcb3 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-live-edge/ddb6fcb3 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/f96d2eca/pub active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/fill-update/a5a5faf6 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-live-edge/ddb6fcb3 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p0 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/46b9c04a/pub active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer1 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer2 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer3 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p1 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer4 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer5 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer6 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/46b9c04a/pub rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p2 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer1 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer1 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer1 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer2 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer2 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer2 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer3 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer3 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer3 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer4 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer4 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer4 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer5 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer5 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer5 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/room-7aeaeeb9/peer6 active=false
+[page] error processing bidi stream Stream: remote error: 0
+    at rn (http://localhost:36691/assets/index-BjMWKrAp.js:3:12400)
+    at http://localhost:36691/assets/index-BjMWKrAp.js:3:30087
+    at async #c (http://localhost:36691/assets/index-BjMWKrAp.js:3:30056)
+    at async #l (http://localhost:36691/assets/index-BjMWKrAp.js:3:30463)
+    at async Ni.decode (http://localhost:36691/assets/index-BjMWKrAp.js:3:31121)
+    at async #g (http://localhost:36691/assets/connection-CPoef7uh.js:1:127572)
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/46b9c04a/pub active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-chat-stream/0b97888e active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/c6e2c5a1/pub active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p3 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-chat-stream/0b97888e active=false
+[page] announced: broadcast=moq-web-e2e/chat-datagram/fetch-chat-datagram/09ef8b12 active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p0 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p1 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p2 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-datagram/fetch-chat-datagram/09ef8b12 active=false
+[page] announced: broadcast=moq-web-e2e/chat-stream/fetch-chat-stream/6078f01c active=true
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p3 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p0 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p1 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p2 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p3 rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/e2e-fwd/c6e2c5a1/pub rerouted
+[page] announced: broadcast=moq-web-e2e/chat-stream/stream-credit/8ec9ee55/p3 active=false
+decoded 0 frames from smoke-rust-4267-13354.hang (vite)

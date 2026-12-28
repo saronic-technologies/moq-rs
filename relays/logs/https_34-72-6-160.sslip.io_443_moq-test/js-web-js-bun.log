@@ -1,9 +1,9 @@
 https://34-72-6-160.sslip.io:443 connected via WebTransport
 https://34-72-6-160.sslip.io:443 negotiated ALPN: moq-lite-06
 connected version=moq-lite-06
-announced: prefix=smoke-js-web-4267-17516.hang
+announced: prefix=smoke-js-web-4285-28218.hang
 announce: prefix=
-announced: broadcast=smoke-js-web-4267-17516.hang active=true identity=2f9608703fb8ee59aba72ac6f0376a85
+announced: broadcast=smoke-js-web-4285-28218.hang active=true identity=1b60ed737447477e1bb333e009158dce
 error: Subscription priority and order are unsupported; set them on each range
 probe stream error WebTransportError {
   source: "session",

@@ -1,11 +1,12 @@
 [page] No available adapters.
 [page] [video] rendering with Canvas2D: no adapter
-[page] negotiated protocol: moqt-18
-[page] https://relay.moqt.research.skyway.io:443 connected via WebTransport
-[page] https://relay.moqt.research.skyway.io:443 negotiated ALPN: moqt-18
-[page] peer SETUP options: vars=[] bytes=[0x7:8B, 0x1fff:0B]
-[page] subscribe_namespace written: requestId=0
-[page] subscribe_namespace error: SubscribeNamespace rejected: typeId=0x5
-[page] broadcast discovery failed; broadcasts resolve on request only. Error: SubscribeNamespace rejected: typeId=0x5
-    at http://localhost:33479/assets/connection-CPoef7uh.js:1:95914
-decoded 0 frames from smoke-js-web-4285-3855.hang (vite)
+[page] https://relay.moqt.research.skyway.io:443 WebTransport not open after 500ms; dialing a second
+[page] Failed to establish a connection to https://relay.moqt.research.skyway.io/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001427us. Timeout:4s num_undecryptable_packets: 0 {}).
+[page] Failed to establish a connection to https://relay.moqt.research.skyway.io/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4000730us. Timeout:4s num_undecryptable_packets: 0 {}).
+[page] connection failed, not retrying: Error: no transport connected: WebSocket is disabled for this relay; Opening handshake failed.
+    at http://localhost:46803/assets/index-BjMWKrAp.js:3:582931
+    at async rC (http://localhost:46803/assets/index-BjMWKrAp.js:3:582790)
+    at async nC (http://localhost:46803/assets/index-BjMWKrAp.js:3:581673)
+    at async zS (http://localhost:46803/assets/index-BjMWKrAp.js:3:580009)
+    at async http://localhost:46803/assets/index-BjMWKrAp.js:3:706799
+decoded 0 frames from smoke-js-web-4276-28109.hang (vite)

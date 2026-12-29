@@ -1,10 +1,12 @@
-publishing smoke-js-web-4285-3855.hang (fake camera, vite) to https://relay.moqt.research.skyway.io:443
+publishing smoke-js-web-4276-28109.hang (fake camera, vite) to https://relay.moqt.research.skyway.io:443
 [page] audio encoder delay opus 48000 312 samples
 [page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
-[page] negotiated protocol: moqt-18
-[page] https://relay.moqt.research.skyway.io:443 connected via WebTransport
-[page] https://relay.moqt.research.skyway.io:443 negotiated ALPN: moqt-18
-[page] peer SETUP options: vars=[] bytes=[0x7:8B, 0x1fff:0B]
-[page] announce refused: broadcast=smoke-js-web-4285-3855.hang error=unauthorized (code=1) namespace does not belong to the token's appId
-[page] announce refused: broadcast=smoke-js-web-4285-3855.hang error=unauthorized (code=1) namespace does not belong to the token's appId
-[page] announce refused: broadcast=smoke-js-web-4285-3855.hang error=unauthorized (code=1) namespace does not belong to the token's appId
+[page] https://relay.moqt.research.skyway.io:443 WebTransport not open after 500ms; dialing a second
+[page] Failed to establish a connection to https://relay.moqt.research.skyway.io/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001894us. Timeout:4s num_undecryptable_packets: 0 {}).
+[page] Failed to establish a connection to https://relay.moqt.research.skyway.io/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4000682us. Timeout:4s num_undecryptable_packets: 0 {}).
+[page] connection failed, not retrying: Error: no transport connected: WebSocket is disabled for this relay; Opening handshake failed.
+    at http://localhost:36033/assets/index-BjMWKrAp.js:3:582931
+    at async rC (http://localhost:36033/assets/index-BjMWKrAp.js:3:582790)
+    at async nC (http://localhost:36033/assets/index-BjMWKrAp.js:3:581673)
+    at async zS (http://localhost:36033/assets/index-BjMWKrAp.js:3:580009)
+    at async http://localhost:36033/assets/index-BjMWKrAp.js:3:706799

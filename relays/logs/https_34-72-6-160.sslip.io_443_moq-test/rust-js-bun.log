@@ -1,10 +1,10 @@
 https://34-72-6-160.sslip.io:443 connected via WebTransport
 https://34-72-6-160.sslip.io:443 negotiated ALPN: moq-lite-06
 connected version=moq-lite-06
-announced: prefix=smoke-rust-4276-1478.hang
+announced: prefix=smoke-rust-4047-16545.hang
 announce: prefix=
 error: timed out waiting for data
-probe stream error WebTransportError {
+broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
   source: "session",
   streamErrorCode: null,
   code: 0,
@@ -37,7 +37,7 @@ probe stream error WebTransportError {
   DATA_CLONE_ERR: 25,
   toString: [Function: toString],
 }
-broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
+probe stream error WebTransportError {
   source: "session",
   streamErrorCode: null,
   code: 0,

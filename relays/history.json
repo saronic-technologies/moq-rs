@@ -1,7 +1,7 @@
 [
   {
-    "generated": "2026-12-29T08:29:59Z",
-    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/52478211977",
+    "generated": "2026-12-30T08:29:22Z",
+    "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/52708330723",
     "endpoints": {
       "moqt://aiomoqt-relay.marzresearch.net:4443": {
         "ok": false,

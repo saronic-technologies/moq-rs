@@ -3,6 +3,6 @@ https://moq-ng.cloudflare.mediaoverquic.com:443 negotiated ALPN: moqt-22
 peer SETUP options: vars=[0x4=4096, 0x8=16] bytes=[0x7:29B]
 connected version=moq-transport-22
 subscribe_namespace written: requestId=0
-announced: broadcast=smoke-js-web-4276-4667.hang active=true
+announced: broadcast=smoke-js-web-4047-13924.hang active=true
 error: Subscription priority and order are unsupported; set them on each range
-announced: broadcast=smoke-js-web-4276-4667.hang active=false
+announced: broadcast=smoke-js-web-4047-13924.hang active=false

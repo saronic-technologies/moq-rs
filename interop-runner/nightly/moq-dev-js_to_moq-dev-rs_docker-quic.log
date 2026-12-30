@@ -4,22 +4,22 @@ Running interop tests...
   Relay:  moq-interop-relay:local
   Client: ghcr.io/englishm/moq-interop-runner-moq-dev-js-client:latest
   URL:    moqt://relay:4443
-time="2026-12-29T08:23:05Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-29T08:23:05Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-29T08:23:05Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
-time="2026-12-29T08:23:05Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
-time="2026-12-29T08:23:05Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
+time="2026-12-30T08:25:31Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-30T08:25:31Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-30T08:25:31Z" level=warning msg="The \"PORT\" variable is not set. Defaulting to a blank string."
+time="2026-12-30T08:25:31Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
+time="2026-12-30T08:25:31Z" level=warning msg="The \"HEX\" variable is not set. Defaulting to a blank string."
  Container runner-upstream-test-client-1 Recreate 
  Container runner-upstream-test-client-1 Recreated 
 Attaching to relay-1, test-client-1
  Container runner-upstream-relay-1 Starting 
  Container runner-upstream-relay-1 Started 
  Container runner-upstream-relay-1 Waiting 
-relay-1  | [2m2026-12-29T08:23:06.035835Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
-relay-1  | [2m2026-12-29T08:23:06.035851Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
-relay-1  | [2m2026-12-29T08:23:06.036072Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m3313925541641362
-relay-1  | [2m2026-12-29T08:23:06.036116Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m listening [3maddr[0m[2m=[0m[::]:4443 [3mkind[0m[2m=[0m"quic"
-relay-1  | [2m2026-12-29T08:23:06.036228Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
+relay-1  | [2m2026-12-30T08:25:31.610380Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
+relay-1  | [2m2026-12-30T08:25:31.610402Z[0m [33m WARN[0m [2mmoq_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
+relay-1  | [2m2026-12-30T08:25:31.610703Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m2882139651515139
+relay-1  | [2m2026-12-30T08:25:31.610766Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m listening [3maddr[0m[2m=[0m[::]:4443 [3mkind[0m[2m=[0m"quic"
+relay-1  | [2m2026-12-30T08:25:31.610881Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m no cluster peers configured; running standalone
  Container runner-upstream-relay-1 Healthy 
  Container runner-upstream-test-client-1 Starting 
  Container runner-upstream-test-client-1 Started 
@@ -31,69 +31,69 @@ test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
 test-client-1  | ok 1 - setup-only
 test-client-1  |   ---
-test-client-1  |   duration_ms: 99
+test-client-1  |   duration_ms: 115
 test-client-1  |   ...
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
-relay-1        | [2m2026-12-29T08:23:11.958286Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48191 [3msession[0m[2m=[0m"5bfa81a28b7e23d2117e572393189061"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:11.958422Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48191 [3msession[0m[2m=[0m"5bfa81a28b7e23d2117e572393189061"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
+relay-1        | [2m2026-12-30T08:25:37.687944Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:40794 [3msession[0m[2m=[0m"0fdedc323e56ac5e9c65c163c9abd202"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:37.688117Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:40794 [3msession[0m[2m=[0m"0fdedc323e56ac5e9c65c163c9abd202"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
 test-client-1  | announce: prefix=
-test-client-1  | announce: broadcast=moq-test/interop active=true identity=36738571cfc55eeb572c69667dc6ebbd
+test-client-1  | announce: broadcast=moq-test/interop active=true identity=cb3135736e046cec83acee7ff0f68bbe
 test-client-1  | announce: broadcast=moq-test/interop active=false
-relay-1        | [2m2026-12-29T08:23:12.458391Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48191 [3msession[0m[2m=[0m"5bfa81a28b7e23d2117e572393189061"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-29T08:23:12.458540Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48191 [3msession[0m[2m=[0m"5bfa81a28b7e23d2117e572393189061"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m0 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-30T08:25:38.188150Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:40794 [3msession[0m[2m=[0m"0fdedc323e56ac5e9c65c163c9abd202"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-30T08:25:38.188450Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m0 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:40794 [3msession[0m[2m=[0m"0fdedc323e56ac5e9c65c163c9abd202"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m0 [3merr[0m[2m=[0mcancelled
 test-client-1  | ok 2 - announce-only
 test-client-1  |   ---
-test-client-1  |   duration_ms: 507
+test-client-1  |   duration_ms: 566
 test-client-1  |   ...
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
-relay-1        | [2m2026-12-29T08:23:12.462856Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:45210 [3msession[0m[2m=[0m"e254174bb152412427aa9a705d2199fd"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:12.462939Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:45210 [3msession[0m[2m=[0m"e254174bb152412427aa9a705d2199fd"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
+relay-1        | [2m2026-12-30T08:25:38.193134Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59612 [3msession[0m[2m=[0m"f139f236f66d6a12601cc1bf9380ae8d"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:38.193215Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59612 [3msession[0m[2m=[0m"f139f236f66d6a12601cc1bf9380ae8d"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
 test-client-1  | announce: prefix=
-test-client-1  | announce: broadcast=moq-test/interop active=true identity=bea4e9e71d5a09abe0b6a904ed380387
+test-client-1  | announce: broadcast=moq-test/interop active=true identity=a608a9dcf81b43252408c98eb612086f
 test-client-1  | announce: broadcast=moq-test/interop active=false
 test-client-1  | ok 3 - publish-namespace-done
-relay-1        | [2m2026-12-29T08:23:13.164545Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:45210 [3msession[0m[2m=[0m"e254174bb152412427aa9a705d2199fd"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-29T08:23:13.164689Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:45210 [3msession[0m[2m=[0m"e254174bb152412427aa9a705d2199fd"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m1 [3merr[0m[2m=[0mcancelled
 test-client-1  |   ---
-test-client-1  |   duration_ms: 706
+test-client-1  |   duration_ms: 707
 test-client-1  |   ...
+relay-1        | [2m2026-12-30T08:25:38.895635Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59612 [3msession[0m[2m=[0m"f139f236f66d6a12601cc1bf9380ae8d"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-30T08:25:38.895797Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m1 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59612 [3msession[0m[2m=[0m"f139f236f66d6a12601cc1bf9380ae8d"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m1 [3merr[0m[2m=[0mcancelled
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
-test-client-1  | announced: prefix=moq-test/interop/subscribe-namespace-lifecycle/421767c89bfea6fe6e5b0763815de20c
-relay-1        | [2m2026-12-29T08:23:13.172465Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33206 [3msession[0m[2m=[0m"c059508e750b7caa87acb63965bb0d77"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:13.172557Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33206 [3msession[0m[2m=[0m"c059508e750b7caa87acb63965bb0d77"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
-test-client-1  | announce: prefix=
+test-client-1  | announced: prefix=moq-test/interop/subscribe-namespace-lifecycle/5400921da58046895fa719992fc91458
+relay-1        | [2m2026-12-30T08:25:38.904642Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49271 [3msession[0m[2m=[0m"2595ee4915b6f6031b213767de92d754"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:38.904738Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49271 [3msession[0m[2m=[0m"2595ee4915b6f6031b213767de92d754"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
-relay-1        | [2m2026-12-29T08:23:13.178551Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50075 [3msession[0m[2m=[0m"d93fade0288856473582090df1367927"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:13.178646Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50075 [3msession[0m[2m=[0m"d93fade0288856473582090df1367927"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
 test-client-1  | announce: prefix=
-test-client-1  | announce: broadcast=moq-test/interop/subscribe-namespace-lifecycle/421767c89bfea6fe6e5b0763815de20c active=true identity=036eb63cde43b89631cb5984571c9b87
-test-client-1  | announced: broadcast=moq-test/interop/subscribe-namespace-lifecycle/421767c89bfea6fe6e5b0763815de20c active=true identity=c9102f49b209f46da0147789d605c84c
-test-client-1  | announce: broadcast=moq-test/interop/subscribe-namespace-lifecycle/421767c89bfea6fe6e5b0763815de20c active=false
-test-client-1  | announced: broadcast=moq-test/interop/subscribe-namespace-lifecycle/421767c89bfea6fe6e5b0763815de20c active=false
-relay-1        | [2m2026-12-29T08:23:13.182773Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50075 [3msession[0m[2m=[0m"d93fade0288856473582090df1367927"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-29T08:23:13.182908Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50075 [3msession[0m[2m=[0m"d93fade0288856473582090df1367927"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m3 [3merr[0m[2m=[0mcancelled
-relay-1        | [2m2026-12-29T08:23:13.182943Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33206 [3msession[0m[2m=[0m"c059508e750b7caa87acb63965bb0d77"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-29T08:23:13.183003Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33206 [3msession[0m[2m=[0m"c059508e750b7caa87acb63965bb0d77"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m2 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-30T08:25:38.910860Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:38894 [3msession[0m[2m=[0m"fa5468d197343324955fefaadd0e11b3"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:38.910977Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:38894 [3msession[0m[2m=[0m"fa5468d197343324955fefaadd0e11b3"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
+test-client-1  | announce: prefix=
+test-client-1  | announce: broadcast=moq-test/interop/subscribe-namespace-lifecycle/5400921da58046895fa719992fc91458 active=true identity=e688c81f09938c30cc7f9ddc5ee4aea4
+test-client-1  | announced: broadcast=moq-test/interop/subscribe-namespace-lifecycle/5400921da58046895fa719992fc91458 active=true identity=1e7b14ba647b1d67a39a87c21620c99c
+test-client-1  | announce: broadcast=moq-test/interop/subscribe-namespace-lifecycle/5400921da58046895fa719992fc91458 active=false
+test-client-1  | announced: broadcast=moq-test/interop/subscribe-namespace-lifecycle/5400921da58046895fa719992fc91458 active=false
+relay-1        | [2m2026-12-30T08:25:38.915888Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:38894 [3msession[0m[2m=[0m"fa5468d197343324955fefaadd0e11b3"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-30T08:25:38.916094Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m3 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:38894 [3msession[0m[2m=[0m"fa5468d197343324955fefaadd0e11b3"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m3 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-30T08:25:38.916154Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49271 [3msession[0m[2m=[0m"2595ee4915b6f6031b213767de92d754"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-30T08:25:38.916277Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m2 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49271 [3msession[0m[2m=[0m"2595ee4915b6f6031b213767de92d754"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m2 [3merr[0m[2m=[0mcancelled
 test-client-1  | ok 4 - subscribe-namespace-lifecycle
 test-client-1  |   ---
-test-client-1  |   duration_ms: 18
+test-client-1  |   duration_ms: 21
 test-client-1  |   test_spec_revision: 1
 test-client-1  |   ...
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
 test-client-1  | announced: prefix=nonexistent/namespace
-relay-1        | [2m2026-12-29T08:23:13.188125Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49609 [3msession[0m[2m=[0m"99dfea35a9e6c76cba0ef4c40b4f473f"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:13.188190Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49609 [3msession[0m[2m=[0m"99dfea35a9e6c76cba0ef4c40b4f473f"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
+relay-1        | [2m2026-12-30T08:25:38.923125Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60654 [3msession[0m[2m=[0m"aabcc77c84b1c3227ac30b58e9d214df"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:38.923224Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60654 [3msession[0m[2m=[0m"aabcc77c84b1c3227ac30b58e9d214df"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
 test-client-1  | announce: prefix=
-relay-1        | [2m2026-12-29T08:23:13.490910Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49609 [3msession[0m[2m=[0m"99dfea35a9e6c76cba0ef4c40b4f473f"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-29T08:23:13.491043Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:49609 [3msession[0m[2m=[0m"99dfea35a9e6c76cba0ef4c40b4f473f"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m4 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-30T08:25:39.226232Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60654 [3msession[0m[2m=[0m"aabcc77c84b1c3227ac30b58e9d214df"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-30T08:25:39.226392Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m4 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60654 [3msession[0m[2m=[0m"aabcc77c84b1c3227ac30b58e9d214df"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m4 [3merr[0m[2m=[0mcancelled
 test-client-1  | ok 5 - subscribe-error
 test-client-1  |   ---
-test-client-1  |   duration_ms: 308
+test-client-1  |   duration_ms: 310
 test-client-1  |   ...
 test-client-1  | broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
 test-client-1  |   source: "session",
@@ -130,95 +130,29 @@ test-client-1  |   toString: [Function: toString],
 test-client-1  | }
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
-relay-1        | [2m2026-12-29T08:23:13.496276Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60152 [3msession[0m[2m=[0m"7dd46de25dcf872c6aab358be4db42bc"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:13.496356Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60152 [3msession[0m[2m=[0m"7dd46de25dcf872c6aab358be4db42bc"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
+relay-1        | [2m2026-12-30T08:25:39.232455Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59084 [3msession[0m[2m=[0m"80f46d6c0b4fafd0264122157b042acc"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:39.232542Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59084 [3msession[0m[2m=[0m"80f46d6c0b4fafd0264122157b042acc"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
 test-client-1  | announce: prefix=
-test-client-1  | announce: broadcast=moq-test/interop active=true identity=999465831440f70842f1793fbee82f05
+test-client-1  | announce: broadcast=moq-test/interop active=true identity=78a9692edf57c97090e0e3c8330cbdea
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
 test-client-1  | announced: prefix=moq-test/interop
-relay-1        | [2m2026-12-29T08:23:13.802141Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:57517 [3msession[0m[2m=[0m"088160e170c94173d789f122aa230fb4"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:13.802259Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:57517 [3msession[0m[2m=[0m"088160e170c94173d789f122aa230fb4"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
-test-client-1  | announced: broadcast=moq-test/interop active=true identity=78c6fdc04aac56e05ea570622e5fc314
-test-client-1  | subscribe start: id=0 broadcast=moq-test/interop track=test-track
+relay-1        | [2m2026-12-30T08:25:39.538801Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:52705 [3msession[0m[2m=[0m"f91168e7af8aa8bd89319476e8ddd0ad"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:39.538899Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:52705 [3msession[0m[2m=[0m"f91168e7af8aa8bd89319476e8ddd0ad"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
 test-client-1  | announce: prefix=
-test-client-1  | track info: broadcast=moq-test/interop track=test-track
-test-client-1  | subscribe ok: id=0 broadcast=moq-test/interop track=test-track
-test-client-1  | announce: broadcast=moq-test/interop active=false
-test-client-1  | publish unknown: broadcast=moq-test/interop
-relay-1        | [2m2026-12-29T08:23:13.824532Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60152 [3msession[0m[2m=[0m"7dd46de25dcf872c6aab358be4db42bc"[1m}[0m[2m:[0m [2mmoq_net::lite::subscriber[0m[2m:[0m subscribe error [3mbroadcast[0m[2m=[0mmoq-test/interop [3mtrack[0m[2m=[0mtest-track [3merr[0m[2m=[0mnot found
-relay-1        | [2m2026-12-29T08:23:13.824676Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:57517 [3msession[0m[2m=[0m"088160e170c94173d789f122aa230fb4"[1m}[0m[2m:[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed error [3mbroadcast[0m[2m=[0mmoq-test/interop [3mtrack[0m[2m=[0mtest-track [3merr[0m[2m=[0mnot found
-relay-1        | [2m2026-12-29T08:23:13.824743Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60152 [3msession[0m[2m=[0m"7dd46de25dcf872c6aab358be4db42bc"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-29T08:23:13.824807Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:60152 [3msession[0m[2m=[0m"7dd46de25dcf872c6aab358be4db42bc"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m5 [3merr[0m[2m=[0mcancelled
-test-client-1  | announced: broadcast=moq-test/interop active=false
-test-client-1  | subscribe error: id=0 broadcast=moq-test/interop track=test-track error=remote error: 51
-relay-1        | [2m2026-12-29T08:23:13.827806Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:57517 [3msession[0m[2m=[0m"088160e170c94173d789f122aa230fb4"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-test-client-1  | ok 6 - announce-subscribe
-test-client-1  |   ---
-test-client-1  |   duration_ms: 337
-test-client-1  |   ...
-relay-1        | [2m2026-12-29T08:23:13.827976Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:57517 [3msession[0m[2m=[0m"088160e170c94173d789f122aa230fb4"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m6 [3merr[0m[2m=[0mcancelled
-test-client-1  | broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
-test-client-1  |   source: "session",
-test-client-1  |   streamErrorCode: null,
-test-client-1  |   code: 0,
-test-client-1  |   name: "WebTransportError",
-test-client-1  |   message: "connection error: closed",
-test-client-1  |   INDEX_SIZE_ERR: 1,
-test-client-1  |   DOMSTRING_SIZE_ERR: 2,
-test-client-1  |   HIERARCHY_REQUEST_ERR: 3,
-test-client-1  |   WRONG_DOCUMENT_ERR: 4,
-test-client-1  |   INVALID_CHARACTER_ERR: 5,
-test-client-1  |   NO_DATA_ALLOWED_ERR: 6,
-test-client-1  |   NO_MODIFICATION_ALLOWED_ERR: 7,
-test-client-1  |   NOT_FOUND_ERR: 8,
-test-client-1  |   NOT_SUPPORTED_ERR: 9,
-test-client-1  |   INUSE_ATTRIBUTE_ERR: 10,
-test-client-1  |   INVALID_STATE_ERR: 11,
-test-client-1  |   SYNTAX_ERR: 12,
-test-client-1  |   INVALID_MODIFICATION_ERR: 13,
-test-client-1  |   NAMESPACE_ERR: 14,
-test-client-1  |   INVALID_ACCESS_ERR: 15,
-test-client-1  |   VALIDATION_ERR: 16,
-test-client-1  |   TYPE_MISMATCH_ERR: 17,
-test-client-1  |   SECURITY_ERR: 18,
-test-client-1  |   NETWORK_ERR: 19,
-test-client-1  |   ABORT_ERR: 20,
-test-client-1  |   URL_MISMATCH_ERR: 21,
-test-client-1  |   QUOTA_EXCEEDED_ERR: 22,
-test-client-1  |   TIMEOUT_ERR: 23,
-test-client-1  |   INVALID_NODE_TYPE_ERR: 24,
-test-client-1  |   DATA_CLONE_ERR: 25,
-test-client-1  |   toString: [Function: toString],
-test-client-1  | }
-test-client-1  | https://relay:4443 connected via WebTransport
-test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
-test-client-1  | announced: prefix=moq-test/interop
-relay-1        | [2m2026-12-29T08:23:13.831585Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48946 [3msession[0m[2m=[0m"ab83f45b0200c23ce0b536ce3d2866c6"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:13.831643Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48946 [3msession[0m[2m=[0m"ab83f45b0200c23ce0b536ce3d2866c6"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
-test-client-1  | announce: prefix=
-test-client-1  | https://relay:4443 connected via WebTransport
-test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
-relay-1        | [2m2026-12-29T08:23:14.335565Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50327 [3msession[0m[2m=[0m"1fbe77d0950f1176f14d00eb77d33c14"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:14.335688Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50327 [3msession[0m[2m=[0m"1fbe77d0950f1176f14d00eb77d33c14"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
-test-client-1  | announce: prefix=
-test-client-1  | announce: broadcast=moq-test/interop active=true identity=a4a9386deffc5c33dbfb5e2081d26aed
-test-client-1  | announced: broadcast=moq-test/interop active=true identity=643cfa5d934ca140762aab61a404b1b8
+test-client-1  | announced: broadcast=moq-test/interop active=true identity=5a5e0f0ab0738b9e41ed19fd6986ea5c
 test-client-1  | subscribe start: id=0 broadcast=moq-test/interop track=test-track
 test-client-1  | track info: broadcast=moq-test/interop track=test-track
 test-client-1  | publish ok: broadcast=moq-test/interop track=test-track
 test-client-1  | subscribe ok: id=0 broadcast=moq-test/interop track=test-track
 test-client-1  | announce: broadcast=moq-test/interop active=false
 test-client-1  | announced: broadcast=moq-test/interop active=false
-test-client-1  | ok 7 - subscribe-before-announce
+test-client-1  | ok 6 - announce-subscribe
 test-client-1  |   ---
-test-client-1  |   duration_ms: 722
+test-client-1  |   duration_ms: 546
 test-client-1  |   ...
-relay-1        | [2m2026-12-29T08:23:14.549349Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48946 [3msession[0m[2m=[0m"ab83f45b0200c23ce0b536ce3d2866c6"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-29T08:23:14.549563Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:48946 [3msession[0m[2m=[0m"ab83f45b0200c23ce0b536ce3d2866c6"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m7 [3merr[0m[2m=[0mcancelled
-test-client-1  | publish cancelled: broadcast=moq-test/interop track=test-track
-relay-1        | [2m2026-12-29T08:23:14.551553Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50327 [3msession[0m[2m=[0m"1fbe77d0950f1176f14d00eb77d33c14"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-29T08:23:14.551866Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50327 [3msession[0m[2m=[0m"1fbe77d0950f1176f14d00eb77d33c14"[1m}[0m[2m:[0m [2mmoq_net::model::track[0m[2m:[0m track::Producer dropped without finish() or abort() [3mtrack[0m[2m=[0mtest-track
+relay-1        | [2m2026-12-30T08:25:39.772795Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:52705 [3msession[0m[2m=[0m"f91168e7af8aa8bd89319476e8ddd0ad"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-30T08:25:39.772905Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m6 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:52705 [3msession[0m[2m=[0m"f91168e7af8aa8bd89319476e8ddd0ad"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m6 [3merr[0m[2m=[0mcancelled
 test-client-1  | broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
 test-client-1  |   source: "session",
 test-client-1  |   streamErrorCode: null,
@@ -252,38 +186,104 @@ test-client-1  |   INVALID_NODE_TYPE_ERR: 24,
 test-client-1  |   DATA_CLONE_ERR: 25,
 test-client-1  |   toString: [Function: toString],
 test-client-1  | }
-relay-1        | [2m2026-12-29T08:23:14.552054Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50327 [3msession[0m[2m=[0m"1fbe77d0950f1176f14d00eb77d33c14"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m8 [3merr[0m[2m=[0mcancelled
 test-client-1  | subscribe error: id=0 broadcast=moq-test/interop track=test-track error=remote error: 0 (connection error: closed)
+test-client-1  | publish cancelled: broadcast=moq-test/interop track=test-track
 test-client-1  | https://relay:4443 connected via WebTransport
+relay-1        | [2m2026-12-30T08:25:39.778333Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59084 [3msession[0m[2m=[0m"80f46d6c0b4fafd0264122157b042acc"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-30T08:25:39.778726Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59084 [3msession[0m[2m=[0m"80f46d6c0b4fafd0264122157b042acc"[1m}[0m[2m:[0m [2mmoq_net::model::track[0m[2m:[0m track::Producer dropped without finish() or abort() [3mtrack[0m[2m=[0mtest-track
+relay-1        | [2m2026-12-30T08:25:39.778795Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m5 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:59084 [3msession[0m[2m=[0m"80f46d6c0b4fafd0264122157b042acc"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m5 [3merr[0m[2m=[0mcancelled
 test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
-relay-1        | [2m2026-12-29T08:23:14.555106Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33069 [3msession[0m[2m=[0m"c976b4b3dcafde7120f7e8795c9540ab"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:14.555190Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33069 [3msession[0m[2m=[0m"c976b4b3dcafde7120f7e8795c9540ab"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
+test-client-1  | announced: prefix=moq-test/interop
+relay-1        | [2m2026-12-30T08:25:39.780304Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50929 [3msession[0m[2m=[0m"bfee2f6b679fcc95c8f35f4bfa15984b"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:39.780374Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50929 [3msession[0m[2m=[0m"bfee2f6b679fcc95c8f35f4bfa15984b"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
 test-client-1  | announce: prefix=
 test-client-1  | https://relay:4443 connected via WebTransport
 test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
-test-client-1  | announced: prefix=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e
-test-client-1  | announce: broadcast=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e active=true identity=60a2394170c302d9d169d559577b44a8
-relay-1        | [2m2026-12-29T08:23:14.559677Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:55796 [3msession[0m[2m=[0m"3606bbb87320061e915fe570bd7dea19"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
-relay-1        | [2m2026-12-29T08:23:14.559738Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:55796 [3msession[0m[2m=[0m"3606bbb87320061e915fe570bd7dea19"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
+relay-1        | [2m2026-12-30T08:25:40.286522Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56217 [3msession[0m[2m=[0m"23189440694d6613e19072d9e233c5cc"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:40.286611Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56217 [3msession[0m[2m=[0m"23189440694d6613e19072d9e233c5cc"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
 test-client-1  | announce: prefix=
-test-client-1  | announced: broadcast=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e active=true identity=509cae9d031ea8cc4907728d8d54b8d4
-test-client-1  | subscribe start: id=0 broadcast=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | track info: broadcast=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | publish ok: broadcast=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | subscribe ok: id=0 broadcast=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | publish done: broadcast=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | announce: broadcast=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e active=false
-test-client-1  | subscribe close: id=0 broadcast=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
-test-client-1  | announced: broadcast=moq-test/data-subgroup-basic/2baa791e02eaf34f8af804775e41f67e active=false
-relay-1        | [2m2026-12-29T08:23:14.652673Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33069 [3msession[0m[2m=[0m"c976b4b3dcafde7120f7e8795c9540ab"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-29T08:23:14.652918Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:33069 [3msession[0m[2m=[0m"c976b4b3dcafde7120f7e8795c9540ab"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m9 [3merr[0m[2m=[0mcancelled
-relay-1        | [2m2026-12-29T08:23:14.652984Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:55796 [3msession[0m[2m=[0m"3606bbb87320061e915fe570bd7dea19"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
-relay-1        | [2m2026-12-29T08:23:14.653062Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:55796 [3msession[0m[2m=[0m"3606bbb87320061e915fe570bd7dea19"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m10 [3merr[0m[2m=[0mcancelled
+test-client-1  | announce: broadcast=moq-test/interop active=true identity=beacec0087aa5565bfcb67ee675b7d9f
+test-client-1  | announced: broadcast=moq-test/interop active=true identity=6509e1c13e56d8080262a3319781a6b9
+test-client-1  | subscribe start: id=0 broadcast=moq-test/interop track=test-track
+test-client-1  | track info: broadcast=moq-test/interop track=test-track
+test-client-1  | subscribe ok: id=0 broadcast=moq-test/interop track=test-track
+test-client-1  | announce: broadcast=moq-test/interop active=false
+test-client-1  | publish unknown: broadcast=moq-test/interop
+test-client-1  | announced: broadcast=moq-test/interop active=false
+relay-1        | [2m2026-12-30T08:25:40.297005Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56217 [3msession[0m[2m=[0m"23189440694d6613e19072d9e233c5cc"[1m}[0m[2m:[0m [2mmoq_net::lite::subscriber[0m[2m:[0m subscribe error [3mbroadcast[0m[2m=[0mmoq-test/interop [3mtrack[0m[2m=[0mtest-track [3merr[0m[2m=[0mnot found
+relay-1        | [2m2026-12-30T08:25:40.297186Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50929 [3msession[0m[2m=[0m"bfee2f6b679fcc95c8f35f4bfa15984b"[1m}[0m[2m:[0m [2mmoq_net::lite::publisher[0m[2m:[0m subscribed error [3mbroadcast[0m[2m=[0mmoq-test/interop [3mtrack[0m[2m=[0mtest-track [3merr[0m[2m=[0mnot found
+relay-1        | [2m2026-12-30T08:25:40.297267Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56217 [3msession[0m[2m=[0m"23189440694d6613e19072d9e233c5cc"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-30T08:25:40.297333Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m8 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:56217 [3msession[0m[2m=[0m"23189440694d6613e19072d9e233c5cc"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m8 [3merr[0m[2m=[0mcancelled
+test-client-1  | ok 7 - subscribe-before-announce
+relay-1        | [2m2026-12-30T08:25:40.297877Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50929 [3msession[0m[2m=[0m"bfee2f6b679fcc95c8f35f4bfa15984b"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-30T08:25:40.297980Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m7 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:50929 [3msession[0m[2m=[0m"bfee2f6b679fcc95c8f35f4bfa15984b"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m7 [3merr[0m[2m=[0mcancelled
+test-client-1  |   ---
+test-client-1  |   duration_ms: 525
+test-client-1  |   ...
+test-client-1  | subscribe error: id=0 broadcast=moq-test/interop track=test-track error=remote error: 51
+test-client-1  | broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
+test-client-1  |   source: "session",
+test-client-1  |   streamErrorCode: null,
+test-client-1  |   code: 0,
+test-client-1  |   name: "WebTransportError",
+test-client-1  |   message: "connection error: closed",
+test-client-1  |   INDEX_SIZE_ERR: 1,
+test-client-1  |   DOMSTRING_SIZE_ERR: 2,
+test-client-1  |   HIERARCHY_REQUEST_ERR: 3,
+test-client-1  |   WRONG_DOCUMENT_ERR: 4,
+test-client-1  |   INVALID_CHARACTER_ERR: 5,
+test-client-1  |   NO_DATA_ALLOWED_ERR: 6,
+test-client-1  |   NO_MODIFICATION_ALLOWED_ERR: 7,
+test-client-1  |   NOT_FOUND_ERR: 8,
+test-client-1  |   NOT_SUPPORTED_ERR: 9,
+test-client-1  |   INUSE_ATTRIBUTE_ERR: 10,
+test-client-1  |   INVALID_STATE_ERR: 11,
+test-client-1  |   SYNTAX_ERR: 12,
+test-client-1  |   INVALID_MODIFICATION_ERR: 13,
+test-client-1  |   NAMESPACE_ERR: 14,
+test-client-1  |   INVALID_ACCESS_ERR: 15,
+test-client-1  |   VALIDATION_ERR: 16,
+test-client-1  |   TYPE_MISMATCH_ERR: 17,
+test-client-1  |   SECURITY_ERR: 18,
+test-client-1  |   NETWORK_ERR: 19,
+test-client-1  |   ABORT_ERR: 20,
+test-client-1  |   URL_MISMATCH_ERR: 21,
+test-client-1  |   QUOTA_EXCEEDED_ERR: 22,
+test-client-1  |   TIMEOUT_ERR: 23,
+test-client-1  |   INVALID_NODE_TYPE_ERR: 24,
+test-client-1  |   DATA_CLONE_ERR: 25,
+test-client-1  |   toString: [Function: toString],
+test-client-1  | }
+test-client-1  | https://relay:4443 connected via WebTransport
+test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
+relay-1        | [2m2026-12-30T08:25:40.305135Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44197 [3msession[0m[2m=[0m"a51e76451b69100eb9f3636adf25597c"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:40.305235Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44197 [3msession[0m[2m=[0m"a51e76451b69100eb9f3636adf25597c"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
+test-client-1  | announce: prefix=
+test-client-1  | https://relay:4443 connected via WebTransport
+test-client-1  | https://relay:4443 negotiated ALPN: moq-lite-06
+test-client-1  | announced: prefix=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260
+test-client-1  | announce: broadcast=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260 active=true identity=64d4c9a0d07241c2b0ed8760ed4f1ce7
+relay-1        | [2m2026-12-30T08:25:40.310560Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44656 [3msession[0m[2m=[0m"fc7b40e6559d3a21c2bc14c50c726b13"[1m}[0m[2m:[0m [2mmoq_relay::cluster[0m[2m:[0m session accepted [3mtransport[0m[2m=[0mwebtransport [3mrequest.role[0m[2m=[0mNone [3mtier[0m[2m=[0m [3mroot[0m[2m=[0mPath("") [3mpublish[0m[2m=[0mSome(Patterns([Pattern("**")])) [3msubscribe[0m[2m=[0mSome(Patterns([Pattern("**")]))
+relay-1        | [2m2026-12-30T08:25:40.310643Z[0m [32m INFO[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44656 [3msession[0m[2m=[0m"fc7b40e6559d3a21c2bc14c50c726b13"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m negotiated [3mversion[0m[2m=[0mmoq-lite-06 [3mtransport[0m[2m=[0mwebtransport
+test-client-1  | announce: prefix=
+test-client-1  | announced: broadcast=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260 active=true identity=06729455cfbb2bb7ff2c7273fb5e017f
+test-client-1  | subscribe start: id=0 broadcast=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | track info: broadcast=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | publish ok: broadcast=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | subscribe ok: id=0 broadcast=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | publish done: broadcast=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | announce: broadcast=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260 active=false
+test-client-1  | subscribe close: id=0 broadcast=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260/moq-test-00/0/0/0/2/4/5/64/32/2/1/1/0/-1/-1/0 track=track
+test-client-1  | announced: broadcast=moq-test/data-subgroup-basic/7a5f757ce54761a44962cdfb7cab3260 active=false
 test-client-1  | ok 8 - data-subgroup-basic
 test-client-1  |   ---
-test-client-1  |   duration_ms: 103
+relay-1        | [2m2026-12-30T08:25:40.497577Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44197 [3msession[0m[2m=[0m"a51e76451b69100eb9f3636adf25597c"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+relay-1        | [2m2026-12-30T08:25:40.497678Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44656 [3msession[0m[2m=[0m"fc7b40e6559d3a21c2bc14c50c726b13"[1m}[0m[2m:[0m [2mmoq_net::lite::session[0m[2m:[0m session error [3merr[0m[2m=[0mno error
+test-client-1  |   duration_ms: 200
 test-client-1  |   test_spec_revision: 2
 test-client-1  |   ...
+relay-1        | [2m2026-12-30T08:25:40.498059Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m9 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44197 [3msession[0m[2m=[0m"a51e76451b69100eb9f3636adf25597c"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m9 [3merr[0m[2m=[0mcancelled
+relay-1        | [2m2026-12-30T08:25:40.498194Z[0m [33m WARN[0m [1mconn[0m[1m{[0m[3mid[0m[2m=[0m10 [3mremote[0m[2m=[0m[::ffff:172.18.0.3]:44656 [3msession[0m[2m=[0m"fc7b40e6559d3a21c2bc14c50c726b13"[1m}[0m[2m:[0m [2mmoq_relay::connection[0m[2m:[0m connection closed [3mid[0m[2m=[0m10 [3merr[0m[2m=[0mcancelled
 test-client-1  | broadcast discovery failed; broadcasts resolve on request only. WebTransportError {
 test-client-1  |   source: "session",
 test-client-1  |   streamErrorCode: null,
@@ -322,8 +322,8 @@ test-client-1  | }
  Container runner-upstream-test-client-1 Stopping 
  Container runner-upstream-test-client-1 Stopped 
  Container runner-upstream-relay-1 Stopping 
-relay-1        | [2m2026-12-29T08:23:14.784742Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m shutdown signal received; draining sessions (signal again to exit immediately) [3mwindow[0m[2m=[0m10s
-relay-1        | [2m2026-12-29T08:23:14.784765Z[0m [32m INFO[0m [2mmoq_relay::shutdown[0m[2m:[0m drain ended with every session gone; exiting [3melapsed[0m[2m=[0m896ns
+relay-1        | [2m2026-12-30T08:25:40.657948Z[0m [32m INFO[0m [2mmoq_relay::relay[0m[2m:[0m shutdown signal received; draining sessions (signal again to exit immediately) [3mwindow[0m[2m=[0m10s
+relay-1        | [2m2026-12-30T08:25:40.657977Z[0m [32m INFO[0m [2mmoq_relay::shutdown[0m[2m:[0m drain ended with every session gone; exiting [3melapsed[0m[2m=[0m651ns
  Container runner-upstream-relay-1 Stopped 
 [Krelay-1 exited with code 0
 

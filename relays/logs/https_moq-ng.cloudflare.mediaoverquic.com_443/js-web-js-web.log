@@ -5,18 +5,18 @@
 [page] https://moq-ng.cloudflare.mediaoverquic.com:443 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[0x4=4096, 0x8=16] bytes=[0x7:29B]
 [page] subscribe_namespace written: requestId=0
-[page] announced: broadcast=smoke-js-web-4047-13924.hang active=true
-[page] subscribe start: id=2 broadcast=smoke-js-web-4047-13924.hang track=catalog.json
-[page] subscribe written: id=2 broadcast=smoke-js-web-4047-13924.hang track=catalog.json
-[page] subscribe ok: id=2 broadcast=smoke-js-web-4047-13924.hang track=catalog.json
-[page] received catalog hang smoke-js-web-4047-13924.hang {video: Object, audio: Object, sync: Object}
-[page] subscribe start: id=4 broadcast=smoke-js-web-4047-13924.hang track=audio
-[page] subscribe start: id=6 broadcast=smoke-js-web-4047-13924.hang track=video
-[page] join head: group=383 objects=1
-[page] subscribe written: id=4 broadcast=smoke-js-web-4047-13924.hang track=audio
-[page] subscribe written: id=6 broadcast=smoke-js-web-4047-13924.hang track=video
-[page] subscribe ok: id=6 broadcast=smoke-js-web-4047-13924.hang track=video
-[page] subscribe ok: id=4 broadcast=smoke-js-web-4047-13924.hang track=audio
-[page] join head: group=217599 objects=1
-[page] join head: group=400000 objects=346301
-decoded 0 frames from smoke-js-web-4047-13924.hang (vite)
+[page] announced: broadcast=smoke-js-web-4049-27960.hang active=true
+[page] subscribe start: id=2 broadcast=smoke-js-web-4049-27960.hang track=catalog.json
+[page] subscribe written: id=2 broadcast=smoke-js-web-4049-27960.hang track=catalog.json
+[page] subscribe ok: id=2 broadcast=smoke-js-web-4049-27960.hang track=catalog.json
+[page] received catalog hang smoke-js-web-4049-27960.hang {video: Object, audio: Object, sync: Object}
+[page] subscribe start: id=4 broadcast=smoke-js-web-4049-27960.hang track=audio
+[page] subscribe start: id=6 broadcast=smoke-js-web-4049-27960.hang track=video
+[page] join head: group=345 objects=1
+[page] subscribe written: id=4 broadcast=smoke-js-web-4049-27960.hang track=audio
+[page] subscribe written: id=6 broadcast=smoke-js-web-4049-27960.hang track=video
+[page] subscribe ok: id=6 broadcast=smoke-js-web-4049-27960.hang track=video
+[page] subscribe ok: id=4 broadcast=smoke-js-web-4049-27960.hang track=audio
+[page] join head: group=185099 objects=1
+[page] join head: group=361900 objects=350001
+decoded 0 frames from smoke-js-web-4049-27960.hang (vite)

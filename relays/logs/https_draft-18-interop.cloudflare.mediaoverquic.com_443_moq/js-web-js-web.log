@@ -5,10 +5,14 @@
 [page] https://draft-18-interop.cloudflare.mediaoverquic.com:443 negotiated ALPN: moqt-18
 [page] peer SETUP options: vars=[] bytes=[]
 [page] subscribe_namespace written: requestId=0
-[page] announced: broadcast=smoke-js-web-4047-29231.hang active=true
-[page] announced: broadcast=smoke-js-web-4047-29231.hang active=false
-[page] announced: broadcast=smoke-js-web-4047-29231.hang active=true
-[page] subscribe start: id=2 broadcast=smoke-js-web-4047-29231.hang track=catalog.json
-[page] announced: broadcast=smoke-js-web-4047-29231.hang active=false
-[page] subscribe error: id=2 broadcast=smoke-js-web-4047-29231.hang track=catalog.json error=broadcast identity retired
-decoded 0 frames from smoke-js-web-4047-29231.hang (vite)
+[page] announced: broadcast=smoke-js-web-4049-9662.hang active=true
+[page] announced: broadcast=smoke-js-web-4049-9662.hang active=false
+[page] announced: broadcast=smoke-js-web-4049-9662.hang active=true
+[page] subscribe start: id=2 broadcast=smoke-js-web-4049-9662.hang track=catalog.json
+[page] announced: broadcast=smoke-js-web-4049-9662.hang active=false
+[page] subscribe error: id=2 broadcast=smoke-js-web-4049-9662.hang track=catalog.json error=broadcast identity retired
+[page] announced: broadcast=smoke-js-web-4049-9662.hang active=true
+[page] subscribe start: id=4 broadcast=smoke-js-web-4049-9662.hang track=catalog.json
+[page] announced: broadcast=smoke-js-web-4049-9662.hang active=false
+[page] subscribe error: id=4 broadcast=smoke-js-web-4049-9662.hang track=catalog.json error=broadcast identity retired
+decoded 0 frames from smoke-js-web-4049-9662.hang (vite)

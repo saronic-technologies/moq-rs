@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T08:29:22Z",
-  "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/52708330723",
+  "generated": "2026-12-31T08:29:17Z",
+  "run_url": "https://github.com/saronic-technologies/moq-rs/actions/runs/52928209465",
   "registry": "https://raw.githubusercontent.com/englishm/moq-interop-runner/main/implementations.json",
   "pairs": [
     "rust → rust",
@@ -498,7 +498,7 @@
           "status": "FAIL",
           "pub_version": "moq-transport-18",
           "sub_version": "moq-transport-18",
-          "reason": "connected, nothing subscribed: catalog not served, waiting for the next identity err=moq: unroutable path=smoke-js-web-4047-29231.hang format=Hang",
+          "reason": "connected, nothing subscribed: catalog not served, waiting for the next identity err=moq: unroutable path=smoke-js-web-4049-9662.hang format=Hang",
           "sub_log": "https_draft-18-interop.cloudflare.mediaoverquic.com_443_moq/js-web-rust.log",
           "pub_log": "https_draft-18-interop.cloudflare.mediaoverquic.com_443_moq/pub-js-web.log"
         },
@@ -506,7 +506,7 @@
           "status": "FAIL",
           "pub_version": "moq-transport-18",
           "sub_version": "moq-transport-18",
-          "reason": "no SUBSCRIBE_OK for catalog.json: subscribe error: id=2 broadcast=smoke-js-web-4047-29231.hang track=catalog.json error=broadcast identity retired",
+          "reason": "no SUBSCRIBE_OK for catalog.json: subscribe error: id=2 broadcast=smoke-js-web-4049-9662.hang track=catalog.json error=broadcast identity retired",
           "sub_log": "https_draft-18-interop.cloudflare.mediaoverquic.com_443_moq/js-web-js-web.log",
           "pub_log": "https_draft-18-interop.cloudflare.mediaoverquic.com_443_moq/pub-js-web.log"
         },
@@ -918,7 +918,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: failed to verify TLS certificate: invalid peer certificate: certificate expired: verification time 1798618868 (UNIX), but certificate is not valid after 1798130728 (488140 seconds ago)",
+          "reason": "not connected: failed to verify TLS certificate: invalid peer certificate: certificate expired: verification time 1798705265 (UNIX), but certificate is not valid after 1798130728 (574537 seconds ago)",
           "sub_log": "https_fb.mvfst.net_9448_moq-relay/rust-rust.log",
           "pub_log": "https_fb.mvfst.net_9448_moq-relay/pub-rust.log"
         },
@@ -934,7 +934,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: error: no transport connected: connection error: the cryptographic handshake failed: error 45: invalid peer certificate: certificate expired: verification time 1798618868 (UNIX), but certificate is not valid after 1798130728 ",
+          "reason": "not connected: error: no transport connected: connection error: the cryptographic handshake failed: error 45: invalid peer certificate: certificate expired: verification time 1798705265 (UNIX), but certificate is not valid after 1798130728 ",
           "sub_log": "https_fb.mvfst.net_9448_moq-relay/rust-js-bun.log",
           "pub_log": "https_fb.mvfst.net_9448_moq-relay/pub-rust.log"
         },
@@ -942,7 +942,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: failed to verify TLS certificate: invalid peer certificate: certificate expired: verification time 1798618899 (UNIX), but certificate is not valid after 1798130728 (488171 seconds ago)",
+          "reason": "not connected: failed to verify TLS certificate: invalid peer certificate: certificate expired: verification time 1798705296 (UNIX), but certificate is not valid after 1798130728 (574568 seconds ago)",
           "sub_log": "https_fb.mvfst.net_9448_moq-relay/js-web-rust.log",
           "pub_log": "https_fb.mvfst.net_9448_moq-relay/pub-js-web.log"
         },
@@ -958,7 +958,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: error: no transport connected: connection error: the cryptographic handshake failed: error 45: invalid peer certificate: certificate expired: verification time 1798618899 (UNIX), but certificate is not valid after 1798130728 ",
+          "reason": "not connected: error: no transport connected: connection error: the cryptographic handshake failed: error 45: invalid peer certificate: certificate expired: verification time 1798705296 (UNIX), but certificate is not valid after 1798130728 ",
           "sub_log": "https_fb.mvfst.net_9448_moq-relay/js-web-js-bun.log",
           "pub_log": "https_fb.mvfst.net_9448_moq-relay/pub-js-web.log"
         }
@@ -977,7 +977,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: failed to verify TLS certificate: invalid peer certificate: certificate expired: verification time 1798618930 (UNIX), but certificate is not valid after 1798130728 (488202 seconds ago)",
+          "reason": "not connected: failed to verify TLS certificate: invalid peer certificate: certificate expired: verification time 1798705327 (UNIX), but certificate is not valid after 1798130728 (574599 seconds ago)",
           "sub_log": "moqt_fb.mvfst.net_9448_moq-relay/rust-rust.log",
           "pub_log": "moqt_fb.mvfst.net_9448_moq-relay/pub-rust.log"
         }
@@ -1004,7 +1004,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: Failed to establish a connection to https://quichemoq.dev/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4002120us. Timeout:4s num_undecryptable_packets: 0 {}).",
+          "reason": "not connected: Failed to establish a connection to https://quichemoq.dev/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001491us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_quichemoq.dev_443/rust-js-web.log",
           "pub_log": "https_quichemoq.dev_443/pub-rust.log"
         },
@@ -1028,7 +1028,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: Failed to establish a connection to https://quichemoq.dev/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001212us. Timeout:4s num_undecryptable_packets: 0 {}).",
+          "reason": "not connected: Failed to establish a connection to https://quichemoq.dev/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001308us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_quichemoq.dev_443/js-web-js-web.log",
           "pub_log": "https_quichemoq.dev_443/pub-js-web.log"
         },
@@ -1295,7 +1295,7 @@
           "status": "FAIL",
           "pub_version": "moq-transport-22",
           "sub_version": "moq-transport-22",
-          "reason": "no SUBSCRIBE_OK for catalog.json: subscribe error: id=2 broadcast=smoke-js-web-4047-30634.hang track=catalog.json error=SUBSCRIBE error: not_supported (code=3) ",
+          "reason": "no SUBSCRIBE_OK for catalog.json: subscribe error: id=2 broadcast=smoke-js-web-4049-1508.hang track=catalog.json error=SUBSCRIBE error: not_supported (code=3) ",
           "sub_log": "https_interop-k7m2-prestage.ove.us-phoenix-1.oci.oraclecloud.com_4443_interop/js-web-js-web.log",
           "pub_log": "https_interop-k7m2-prestage.ove.us-phoenix-1.oci.oraclecloud.com_4443_interop/pub-js-web.log"
         },
@@ -1330,7 +1330,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: Failed to establish a connection to https://relay.moqt.research.skyway.io/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4002176us. Timeout:4s num_undecryptable_packets: 0 {}).",
+          "reason": "not connected: Failed to establish a connection to https://relay.moqt.research.skyway.io/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001691us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_relay.moqt.research.skyway.io_443/rust-js-web.log",
           "pub_log": "https_relay.moqt.research.skyway.io_443/pub-rust.log"
         },
@@ -1354,7 +1354,7 @@
           "status": "FAIL",
           "pub_version": "",
           "sub_version": "",
-          "reason": "not connected: Failed to establish a connection to https://relay.moqt.research.skyway.io/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001842us. Timeout:4s num_undecryptable_packets: 0 {}).",
+          "reason": "not connected: Failed to establish a connection to https://relay.moqt.research.skyway.io/: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT (No recent network activity after 4001504us. Timeout:4s num_undecryptable_packets: 0 {}).",
           "sub_log": "https_relay.moqt.research.skyway.io_443/js-web-js-web.log",
           "pub_log": "https_relay.moqt.research.skyway.io_443/pub-js-web.log"
         },

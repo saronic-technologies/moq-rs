@@ -1,28 +1,30 @@
-publishing smoke-js-web-4049-9628.hang (fake camera, vite) to https://cdn.moq.dev/anon
+publishing smoke-js-web-3981-26640.hang (fake camera, vite) to https://cdn.moq.dev/anon
 [page] negotiated protocol: moq-lite-07
 [page] https://cdn.moq.dev:443 connected via WebTransport
 [page] https://cdn.moq.dev:443 negotiated ALPN: moq-lite-07
 [page] audio encoder delay opus 48000 312 samples
 [page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
-[page] announce: broadcast=smoke-js-web-4049-9628.hang active=true identity=c67dca013aa6e8fd022a574d2b510c10
-[page] track info: broadcast=smoke-js-web-4049-9628.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4049-9628.hang track=catalog.json
-[page] publish ok: broadcast=smoke-js-web-4049-9628.hang track=audio
-[page] publish ok: broadcast=smoke-js-web-4049-9628.hang track=video
-[page] track info: broadcast=smoke-js-web-4049-9628.hang track=video
-[page] track info: broadcast=smoke-js-web-4049-9628.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=catalog.json
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=catalog.json
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=audio
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=video
-[page] subscribe update: broadcast=smoke-js-web-4049-9628.hang track=video
+[page] announce: broadcast=smoke-js-web-3981-26640.hang active=true identity=ac94462eb17c7893dd0557b9f239ecfb
+[page] publish ok: broadcast=smoke-js-web-3981-26640.hang track=catalog.json
+[page] track info: broadcast=smoke-js-web-3981-26640.hang track=catalog.json
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=catalog.json
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=catalog.json
+[page] track info: broadcast=smoke-js-web-3981-26640.hang track=video
+[page] publish ok: broadcast=smoke-js-web-3981-26640.hang track=video
+[page] publish ok: broadcast=smoke-js-web-3981-26640.hang track=audio
+[page] track info: broadcast=smoke-js-web-3981-26640.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=catalog.json
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=catalog.json
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=audio
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=video
+[page] subscribe update: broadcast=smoke-js-web-3981-26640.hang track=audio

@@ -1,15 +1,9 @@
-[2m2026-12-31T08:13:54.494767Z[0m [32m INFO[0m [2mmoq_relay::cache[0m[2m:[0m cache governor enabled [3mcapacity[0m[2m=[0mNone [3mheadroom[0m[2m=[0m1675834982 [3mpressure[0m[2m=[0m["/sys/fs/cgroup/system.slice/hosted-compute-agent.service/memory.pressure", "/proc/pressure/memory"]
-[2m2026-12-31T08:13:54.494901Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m8486476140057009
-[2m2026-12-31T08:13:54.498322Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
-[2m2026-12-31T08:13:54.498343Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
-[2m2026-12-31T08:13:54.498734Z[0m [32m INFO[0m [2mmoq[0m[2m:[0m publisher identity [3midentity[0m[2m=[0m26b7e858b242de7ab2b73259fc57dbe7
-[2m2026-12-31T08:13:54.500317Z[0m [32m INFO[0m [2mmoq_net::reconnect[0m[2m:[0m connecting [3mpeer[0m[2m=[0mhttps://draft-18-interop.cloudflare.mediaoverquic.com
-[2m2026-12-31T08:13:54.750273Z[0m [32m INFO[0m [2mmoq_tokio::client[0m[2m:[0m connected [3mversion[0m[2m=[0mmoq-transport-18 [3mtransport[0m[2m=[0mwebtransport
-[2m2026-12-31T08:13:54.750317Z[0m [32m INFO[0m [2mmoq_tokio::connection[0m[2m:[0m connected [3mpeer[0m[2m=[0mhttps://draft-18-interop.cloudflare.mediaoverquic.com [3mtransport[0m[2m=[0mwebtransport
-[2m2026-12-31T08:13:55.640014Z[0m [33m WARN[0m [2mmoq::follow[0m[2m:[0m catalog not served, waiting for the next identity [3merr[0m[2m=[0mmoq: unroutable [3mpath[0m[2m=[0msmoke-js-web-4049-9662.hang [3mformat[0m[2m=[0mHang
-[2m2026-12-31T08:13:55.640072Z[0m [32m INFO[0m [2mmoq::follow[0m[2m:[0m offline, waiting for it to return [3mpath[0m[2m=[0msmoke-js-web-4049-9662.hang
-[2m2026-12-31T08:14:00.704009Z[0m [33m WARN[0m [2mmoq::follow[0m[2m:[0m catalog not served, waiting for the next identity [3merr[0m[2m=[0mmoq: unroutable [3mpath[0m[2m=[0msmoke-js-web-4049-9662.hang [3mformat[0m[2m=[0mHang
-[2m2026-12-31T08:14:00.704067Z[0m [32m INFO[0m [2mmoq::follow[0m[2m:[0m offline, waiting for it to return [3mpath[0m[2m=[0msmoke-js-web-4049-9662.hang
-[2m2026-12-31T08:14:10.767987Z[0m [33m WARN[0m [2mmoq::follow[0m[2m:[0m catalog not served, waiting for the next identity [3merr[0m[2m=[0mmoq: unroutable [3mpath[0m[2m=[0msmoke-js-web-4049-9662.hang [3mformat[0m[2m=[0mHang
-[2m2026-12-31T08:14:10.768042Z[0m [32m INFO[0m [2mmoq::follow[0m[2m:[0m offline, waiting for it to return [3mpath[0m[2m=[0msmoke-js-web-4049-9662.hang
-[2m2026-12-31T08:14:24.494488Z[0m [33m WARN[0m [2mmoq_net::ietf::session[0m[2m:[0m session error [3merr[0m[2m=[0mprotocol violation
+[2m2027-01-01T08:13:52.758728Z[0m [32m INFO[0m [2mmoq_relay::cache[0m[2m:[0m cache governor enabled [3mcapacity[0m[2m=[0mNone [3mheadroom[0m[2m=[0m1675940249 [3mpressure[0m[2m=[0m["/sys/fs/cgroup/system.slice/hosted-compute-agent.service/memory.pressure", "/proc/pressure/memory"]
+[2m2027-01-01T08:13:52.758856Z[0m [32m INFO[0m [2mmoq_relay::cluster[0m[2m:[0m cluster initialized [3mhop_id[0m[2m=[0m8251753186502014
+[2m2027-01-01T08:13:52.762626Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP receive buffer is smaller than requested; raise `net.core.rmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m1048576
+[2m2027-01-01T08:13:52.762648Z[0m [33m WARN[0m [2mkuic_sock::bind[0m[2m:[0m UDP send buffer is smaller than requested; raise `net.core.wmem_max` or expect packet loss under load [3mwanted[0m[2m=[0m8388608 [3mgranted[0m[2m=[0m4194304
+[2m2027-01-01T08:13:52.763065Z[0m [32m INFO[0m [2mmoq[0m[2m:[0m publisher identity [3midentity[0m[2m=[0m7fe82107ed03ed388ae8d5fe2b9bdbca
+[2m2027-01-01T08:13:52.763749Z[0m [32m INFO[0m [2mmoq_net::reconnect[0m[2m:[0m connecting [3mpeer[0m[2m=[0mhttps://draft-18-interop.cloudflare.mediaoverquic.com
+[2m2027-01-01T08:13:52.877336Z[0m [33m WARN[0m [2mmoq_tokio::client[0m[2m:[0m QUIC connection failed [3merr[0m[2m=[0maborted by peer: the server refused to accept a new connection
+[2m2027-01-01T08:13:52.877391Z[0m [31mERROR[0m [2mmoq_tokio::connection[0m[2m:[0m connection loop exited [3merr[0m[2m=[0maborted by peer: the server refused to accept a new connection
+Error: aborted by peer: the server refused to accept a new connection

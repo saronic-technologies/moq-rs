@@ -1,10 +1,10 @@
-publishing smoke-js-web-4049-9662.hang (fake camera, vite) to https://draft-18-interop.cloudflare.mediaoverquic.com:443/moq
+publishing smoke-js-web-3981-9476.hang (fake camera, vite) to https://draft-18-interop.cloudflare.mediaoverquic.com:443/moq
 [page] audio encoder delay opus 48000 312 samples
 [page] encoding audio {codec: opus, sampleRate: 48000, numberOfChannels: 2, bitrate: 64000, opus: Object}
 [page] negotiated protocol: moqt-18
 [page] https://draft-18-interop.cloudflare.mediaoverquic.com:443 connected via WebTransport
 [page] https://draft-18-interop.cloudflare.mediaoverquic.com:443 negotiated ALPN: moqt-18
 [page] peer SETUP options: vars=[] bytes=[]
-[page] announce refused: broadcast=smoke-js-web-4049-9662.hang error=uninterested (code=32) done
-[page] announce refused: broadcast=smoke-js-web-4049-9662.hang error=uninterested (code=32) done
-[page] announce refused: broadcast=smoke-js-web-4049-9662.hang error=uninterested (code=32) done
+[page] announce refused: broadcast=smoke-js-web-3981-9476.hang error=uninterested (code=32) done
+[page] announce refused: broadcast=smoke-js-web-3981-9476.hang error=uninterested (code=32) done
+[page] announce refused: broadcast=smoke-js-web-3981-9476.hang error=uninterested (code=32) done

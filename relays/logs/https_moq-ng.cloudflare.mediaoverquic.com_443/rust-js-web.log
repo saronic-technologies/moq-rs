@@ -1,4 +1,3 @@
-[page] https://moq-ng.cloudflare.mediaoverquic.com:443 WebTransport not open after 500ms; dialing a second
 [page] No available adapters.
 [page] [video] rendering with Canvas2D: no adapter
 [page] negotiated protocol: moqt-22
@@ -6,4 +5,4 @@
 [page] https://moq-ng.cloudflare.mediaoverquic.com:443 negotiated ALPN: moqt-22
 [page] peer SETUP options: vars=[0x4=4096, 0x8=16] bytes=[0x7:29B]
 [page] subscribe_namespace written: requestId=0
-decoded 0 frames from smoke-rust-3981-8721.hang (vite)
+decoded 0 frames from smoke-rust-3995-6780.hang (vite)
